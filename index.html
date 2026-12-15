@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>艾默生智库 Demo · 对话式查询</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
@@ -2379,6 +2379,15 @@ html&gt;body{padding:0}&lt;/style&gt;
 #emerson-dam .ed-parsed-fields dt{color:var(--ed-muted)}
 #emerson-dam .ed-parsed-fields dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:800px){#emerson-dam .ed-workspace-query-row{grid-template-columns:1fr}#emerson-dam .ed-query-actions{justify-content:flex-end}#emerson-dam .ed-library-filter{max-width:100%;margin-left:0}#emerson-dam .ed-library-filter input{width:160px}#emerson-dam .ed-reply-actions{max-width:none}}
+#emerson-dam .ed-file-reading{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+#emerson-dam .ed-file-reading small{color:#906219}
+#emerson-dam .ed-reading-dialog{width:min(800px,94vw);overflow:auto;max-height:calc(var(--ed-host-viewport,100dvh) - 54px)}
+#emerson-dam .ed-reading-dialog h2{font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+#emerson-dam .ed-reading-dialog .ed-parsed-fields{margin:16px 0;padding-bottom:16px;border-bottom:1px solid var(--ed-line)}
+#emerson-dam .ed-reading-dialog .ed-parsed-fields div{font-size:12px}
+#emerson-dam .ed-reading-dialog .ed-section-title{margin-bottom:9px}
+#emerson-dam .ed-parsed-body{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:calc(var(--ed-host-viewport,100dvh) * .42);background:#f6f9fc;padding:16px;border-radius:5px}
+#emerson-dam .ed-reading-dialog details{margin-top:15px;font-size:12px;line-height:1.9;color:var(--ed-muted)}
 
 #emerson-dam .ed-bulk-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 #emerson-dam .ed-bulk-counts button{display:flex;align-items:center;gap:12px;padding:12px;background:var(--ed-bg);border:1px solid var(--ed-line);border-radius:5px;text-align:left;cursor:pointer;color:var(--ed-text)}
@@ -2475,7 +2484,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     refreshCatalogNavigation();symbols();
   }
-  function eligibleList(){return assets.filter(a=&gt;(role!==&#x27;sales&#x27;||safe(a))&amp;&amp;(view!==&#x27;pending&#x27;||[&#x27;pending&#x27;,&#x27;review&#x27;,&#x27;rejected&#x27;].includes(a.status))&amp;&amp;(!filter.status||a.status===filter.status)&amp;&amp;(!filter.security||a.security===filter.security)&amp;&amp;(!filter.source||a.source===filter.source)&amp;&amp;(!filter.bu||(a.bus||[a.bu]).includes(filter.bu))&amp;&amp;(!filter.type||(filter.type===&#x27;待分类&#x27;?!a.type:a.type===filter.type))&amp;&amp;(!filter.q||[a.title,a.summary,a.brand,a.bu,a.product,a.type,a.file].join(&#x27; &#x27;).toLowerCase().includes(filter.q.toLowerCase())));}
+  function eligibleList(){return assets.filter(a=&gt;(role!==&#x27;sales&#x27;||safe(a))&amp;&amp;(view!==&#x27;pending&#x27;||[&#x27;pending&#x27;,&#x27;review&#x27;,&#x27;rejected&#x27;].includes(a.status))&amp;&amp;(!filter.status||a.status===filter.status)&amp;&amp;(!filter.security||a.security===filter.security)&amp;&amp;(!filter.source||a.source===filter.source)&amp;&amp;(!filter.bu||(a.bus||[a.bu]).includes(filter.bu))&amp;&amp;(!filter.type||(filter.type===&#x27;待分类&#x27;?!a.type:a.type===filter.type))&amp;&amp;(!filter.q||[a.title,a.summary,a.brand,a.bu,a.product,a.type,a.file,a.localParsed?batchJobs[a.batchKey]?.text||&#x27;&#x27;:&#x27;&#x27;].join(&#x27; &#x27;).toLowerCase().includes(filter.q.toLowerCase())));}
   function renderList(){
     const allRows=eligibleList(),total=allRows.length,pages=Math.max(1,Math.ceil(total/25)),work=content.querySelector(&#x27;#ed-work&#x27;);workspacePage=Math.min(workspacePage,pages);const rows=allRows.slice((workspacePage-1)*25,workspacePage*25);
     work.innerHTML=(view===&#x27;pending&#x27;?&#x27;&lt;div class=&quot;ed-note&quot;&gt;上传人补全资料并提交审批；管理员审核通过后，内容才可检索和同步。&lt;/div&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;form id=&quot;ed-filter&quot; class=&quot;ed-filters&quot;&gt;&#x27;+field(&#x27;q&#x27;,&#x27;搜索资料&#x27;,filter.q)+select(&#x27;security&#x27;,&#x27;安全等级&#x27;,[&#x27;Public&#x27;,&#x27;内部&#x27;],filter.security)+(role!==&#x27;sales&#x27;?select(&#x27;status&#x27;,&#x27;入库状态&#x27;,Object.values(statusNames),(statusNames[filter.status]||&#x27;&#x27;)):&#x27;&#x27;)+select(&#x27;bu&#x27;,&#x27;业务单元&#x27;,[&#x27;FMP&#x27;,&#x27;自动化解决方案&#x27;,&#x27;市场部&#x27;],filter.bu||&#x27;&#x27;)+select(&#x27;source&#x27;,&#x27;内容来源&#x27;,[&#x27;中国区原创&#x27;,&#x27;内部资料&#x27;,&#x27;Global DAM&#x27;,&#x27;官网公开资料&#x27;],filter.source||&#x27;&#x27;)+select(&#x27;type&#x27;,&#x27;资料分类（内容类型）&#x27;,categoryOptions,filter.type||&#x27;&#x27;)+&#x27;&lt;div class=&quot;ed-actions&quot;&gt;&lt;button class=&quot;ed-button primary cursor-interaction&quot; type=&quot;submit&quot; data-action=&quot;form-submit&quot;&gt;搜索&lt;/button&gt;&#x27;+button(&#x27;重置&#x27;,&#x27;reset&#x27;)+&#x27;&lt;/div&gt;&lt;/form&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;&#x27;+ (rows.length?&#x27;&lt;table class=&quot;ed-table&quot;&gt;&lt;colgroup&gt;&#x27;+(role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;col style=&quot;width:39%&quot;&gt;&lt;col style=&quot;width:13%&quot;&gt;&lt;col style=&quot;width:12%&quot;&gt;&lt;col style=&quot;width:14%&quot;&gt;&lt;col&gt;&lt;col style=&quot;width:45px&quot;&gt;&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;&#x27;+(role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ed-select-all&quot; aria-label=&quot;选择当前结果&quot; &#x27;+(rows.length&amp;&amp;rows.every(a=&gt;selected.has(a.id))?&#x27;checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;th&gt;内容名称&lt;/th&gt;&lt;th&gt;版本&lt;/th&gt;&lt;th&gt;安全等级&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th&gt;更新日期&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+rows.map(a=&gt;&#x27;&lt;tr&gt;&#x27;+(role===&#x27;admin&#x27;?&#x27;&lt;td class=&quot;ed-selection&quot;&gt;&lt;input type=&quot;checkbox&quot; data-select=&quot;&#x27;+a.id+&#x27;&quot; aria-label=&quot;选择 &#x27;+esc(a.title)+&#x27;&quot; &#x27;+(selected.has(a.id)?&#x27;checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;/td&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;td class=&quot;ed-title-cell&quot;&gt;&lt;div class=&quot;ed-name&quot;&gt;&lt;span class=&quot;ed-file &#x27;+(a.type===&#x27;微信文章&#x27;?&#x27;article&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+esc(a.file.split(&#x27;.&#x27;).pop().toUpperCase().slice(0,4))+&#x27;&lt;/span&gt;&lt;div&gt;&#x27;+link(esc(a.title),&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)+&#x27;&lt;div class=&quot;ed-meta&quot;&gt;&#x27;+esc(a.type)+&#x27; / &#x27;+esc(a.brand)+&#x27; / &#x27;+esc(a.bu)+&#x27;&lt;/div&gt;&#x27;+(a.parentId?&#x27;&lt;span class=&quot;ed-tag blue&quot;&gt;新版本待审批&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;&lt;td data-label=&quot;版本&quot;&gt;&#x27;+esc(a.version)+&#x27;&lt;/td&gt;&lt;td data-label=&quot;权限&quot;&gt;&#x27;+(a.security?&#x27;&lt;span class=&quot;ed-tag &#x27;+(a.security===&#x27;Public&#x27;?&#x27;blue&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+esc(a.security)+&#x27;&lt;/span&gt;&#x27;:&#x27;&lt;span class=&quot;ed-tag wait&quot;&gt;待补充&lt;/span&gt;&#x27;)+&#x27;&lt;/td&gt;&lt;td data-label=&quot;状态&quot;&gt;&#x27;+stateTag(a)+&#x27;&lt;/td&gt;&lt;td data-label=&quot;更新&quot;&gt;&lt;span class=&quot;ed-meta&quot;&gt;&#x27;+a.date.slice(5)+&#x27;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&#x27;+link(a.status===&#x27;review&#x27;?&#x27;审批&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;补充&#x27;:&#x27;详情&#x27;,a.status===&#x27;review&#x27;?&#x27;approval&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;review&#x27;:&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&#x27;:&#x27;&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;没有符合条件的资料&lt;/h3&gt;&lt;p&gt;试试其他关键词，或清空筛选条件。&lt;/p&gt;&#x27;+button(&#x27;清空筛选&#x27;,&#x27;reset&#x27;)+&#x27;&lt;/div&gt;&#x27;)+&#x27;&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 &#x27;+total+&#x27; 条资料&#x27;+(role===&#x27;sales&#x27;?&#x27; · 仅显示可对外取用的当前版本&#x27;:&#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;span&gt;第 &#x27;+workspacePage+&#x27; / &#x27;+pages+&#x27; 页&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;&#x27;+button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,&#x27;data-page=&quot;&#x27;+(workspacePage-1)+&#x27;&quot; &#x27;+(workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;))+button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,&#x27;data-page=&quot;&#x27;+(workspacePage+1)+&#x27;&quot; &#x27;+(workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;))+&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&#x27;;
@@ -2572,7 +2581,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderIngest(){
     const work=content.querySelector(&#x27;#ed-work&#x27;);
     const running=ingestState===&#x27;running&#x27;,failed=ingestState===&#x27;failed&#x27;;
-    work.innerHTML=&#x27;&lt;section class=&quot;ed-ingest&quot;&gt;&lt;div class=&quot;ed-ingest-title&quot;&gt;&lt;div&gt;&lt;h2&gt;上传资料，AI 解析后核对入库&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;自动提取内容并分类，关键使用权限由上传人确认，管理员审核后统一分发。&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag wait&quot;&gt;解析流程演示&lt;/span&gt;&lt;/div&gt;&#x27;+ingestSteps(running||failed?1:0)+&#x27;&lt;div class=&quot;ed-ingest-grid&quot;&gt;&lt;section class=&quot;ed-panel&quot;&gt;&lt;div class=&quot;ed-section&quot;&gt;&lt;h3&gt;1. 选择需要管理的资料&lt;/h3&gt;&lt;div class=&quot;ed-ingest-file&quot;&gt;&lt;span class=&quot;ed-file&quot;&gt;&#x27;+(ingestFile?esc(ingestFile.name.split(&#x27;.&#x27;).pop().toUpperCase()):&#x27;PDF&#x27;)+&#x27;&lt;/span&gt;&lt;div&gt;&lt;h3&gt;&#x27;+esc(ingestFile?ingestFile.name:&#x27;1700和2700型安装手册.pdf&#x27;)+&#x27;&lt;/h3&gt;&lt;p class=&quot;ed-sub&quot;&gt;&#x27;+(ingestFile?&#x27;本地文件已选择，尚未读取或上传。&#x27;:&#x27;来自客户 PPT 的安装手册预填示例；非实时解析该 PDF。&#x27;)+&#x27;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ed-form-grid two ed-agent-fields&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&#x27;+label(&#x27;解析 Agent&#x27;)+&#x27;&lt;input readonly value=&quot;文档总结助手&quot;&gt;&lt;/label&gt;&lt;label class=&quot;ed-field&quot;&gt;&#x27;+label(&#x27;文件信息&#x27;)+&#x27;&lt;input readonly value=&quot;&#x27;+esc(ingestFile?((ingestFile.type||&#x27;类型待识别&#x27;)+&#x27; / &#x27;+(ingestFile.size/1048576).toFixed(2)+&#x27; MB&#x27;):&#x27;application/pdf / 7.5 MB（客户 PPT 示例）&#x27;)+&#x27;&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;&#x27;+button(&#x27;使用安装手册示例&#x27;,&#x27;ingest-sample&#x27;,false,running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&lt;label class=&quot;ed-ingest-file-picker&quot;&gt;选择附件（支持批量）&lt;input id=&quot;ed-ingest-file&quot; type=&quot;file&quot; multiple accept=&quot;.pdf,.pptx,.docx,.txt&quot; &#x27;+(running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ed-section&quot;&gt;&lt;h3&gt;2. AI 解析与分类&lt;/h3&gt;&#x27;+(ingestFile?&#x27;&lt;div class=&quot;ed-note warning&quot;&gt;当前 Demo 未连接真实 AI 解析服务。本地文件不会套用示例结果，可先手工录入，或切换示例体验完整解析流程。&lt;/div&gt;&#x27;+button(&#x27;手工录入此文件&#x27;,&#x27;ingest-manual&#x27;,true):&#x27;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;评审场景&lt;/span&gt;&lt;select id=&quot;ed-ingest-scenario&quot; &#x27;+(running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+[[&#x27;success&#x27;,&#x27;正常解析&#x27;],[&#x27;missing&#x27;,&#x27;版本号无法识别&#x27;],[&#x27;failed&#x27;,&#x27;解析失败&#x27;]].map(([v,t])=&gt;&#x27;&lt;option value=&quot;&#x27;+v+&#x27;&quot; &#x27;+(ingestScenario===v?&#x27;selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+t+&#x27;&lt;/option&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&lt;/label&gt;&#x27;+(running?&#x27;&lt;div class=&quot;ed-ingest-progress&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;h3&gt;正在演示：&#x27;+ingestStages[ingestStep]+&#x27;&lt;/h3&gt;&lt;ul&gt;&#x27;+ingestStages.map((s,i)=&gt;&#x27;&lt;li class=&quot;&#x27;+(i&lt;=ingestStep?&#x27;current&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+icon(i&lt;ingestStep?&#x27;check-circle&#x27;:i===ingestStep?&#x27;loader-circle&#x27;:&#x27;circle&#x27;)+s+&#x27;&lt;/li&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/ul&gt;&lt;p class=&quot;ed-sub&quot;&gt;此进度用于评审交互，不代表模型正在运行。&lt;/p&gt;&lt;/div&gt;&#x27;+button(&#x27;取消解析演示&#x27;,&#x27;ingest-cancel&#x27;):failed?&#x27;&lt;div class=&quot;ed-note warning&quot; role=&quot;alert&quot;&gt;&lt;strong&gt;解析失败（演示状态）&lt;/strong&gt;&lt;p&gt;示例原因：无法提取可识别文字。正式系统应保留原文件、记录错误，并允许重试或人工补录。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;&#x27;+button(&#x27;重试解析演示&#x27;,&#x27;ingest-retry&#x27;,true)+button(&#x27;手工补录&#x27;,&#x27;ingest-manual&#x27;)+&#x27;&lt;/div&gt;&#x27;:&#x27;&lt;p class=&quot;ed-sub ed-ingest-caption&quot;&gt;提取品牌、BU、产品线、内容类型、语言、版本号及摘要。无法识别的字段留空，供人工补充。&lt;/p&gt;&#x27;+button(icon(&#x27;sparkles&#x27;)+&#x27;开始 AI 解析（演示）&#x27;,&#x27;ingest-start&#x27;,true)))+&#x27;&lt;/div&gt;&lt;/section&gt;&lt;aside class=&quot;ed-ingest-guide&quot;&gt;&lt;h3&gt;解析后需要核对什么&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;AI 辅助预填&lt;/dt&gt;&lt;dd&gt;品牌、业务单元、产品线、内容类型、语言、版本号、内容摘要。&lt;/dd&gt;&lt;dt&gt;人工必选&lt;/dt&gt;&lt;dd&gt;安全等级、内容来源、允许发布的渠道。Public 与 Global DAM 分属不同字段。&lt;/dd&gt;&lt;dt&gt;提交后&lt;/dt&gt;&lt;dd&gt;通知管理员审批。审批通过后，才能检索和同步到资料中心及外部渠道。&lt;/dd&gt;&lt;/dl&gt;&lt;details&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;查看解析提示词要求（示例）&lt;/summary&gt;&lt;p&gt;演示样例展示 AI 预填；本地附件由浏览器读取正文并按已确认关键词分类，不调用 AI。无可靠依据的字段留空，不猜测。不得替用户决定安全等级、内容来源及发布范围。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;生产环境需配置客户确认的完整提示词与字典。本演示展示固定样例结果。&lt;/p&gt;&lt;/details&gt;&lt;div class=&quot;ed-note&quot;&gt;&lt;strong&gt;先入库，再检索与生成&lt;/strong&gt;&lt;p&gt;已审核资料可在“检索与生成”中使用，继续生成 PPT 或图文。&lt;/p&gt;&#x27;+button(&#x27;返回智库查询&#x27;,&#x27;nav&#x27;,false,&#x27;data-view=&quot;search&quot;&#x27;)+&#x27;&lt;/div&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/section&gt;&#x27;;
+    work.innerHTML=&#x27;&lt;section class=&quot;ed-ingest&quot;&gt;&lt;div class=&quot;ed-ingest-title&quot;&gt;&lt;div&gt;&lt;h2&gt;上传资料，AI 解析后核对入库&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;自动提取内容并分类，关键使用权限由上传人确认，管理员审核后统一分发。&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag wait&quot;&gt;解析流程演示&lt;/span&gt;&lt;/div&gt;&#x27;+ingestSteps(running||failed?1:0)+&#x27;&lt;div class=&quot;ed-ingest-grid&quot;&gt;&lt;section class=&quot;ed-panel&quot;&gt;&lt;div class=&quot;ed-section&quot;&gt;&lt;h3&gt;1. 选择需要管理的资料&lt;/h3&gt;&lt;div class=&quot;ed-ingest-file&quot;&gt;&lt;span class=&quot;ed-file&quot;&gt;&#x27;+(ingestFile?esc(ingestFile.name.split(&#x27;.&#x27;).pop().toUpperCase()):&#x27;PDF&#x27;)+&#x27;&lt;/span&gt;&lt;div&gt;&lt;h3&gt;&#x27;+esc(ingestFile?ingestFile.name:&#x27;1700和2700型安装手册.pdf&#x27;)+&#x27;&lt;/h3&gt;&lt;p class=&quot;ed-sub&quot;&gt;&#x27;+(ingestFile?&#x27;本地文件已选择，尚未读取或上传。&#x27;:&#x27;来自客户 PPT 的安装手册预填示例；非实时解析该 PDF。&#x27;)+&#x27;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ed-form-grid two ed-agent-fields&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&#x27;+label(&#x27;解析 Agent&#x27;)+&#x27;&lt;input readonly value=&quot;文档总结助手&quot;&gt;&lt;/label&gt;&lt;label class=&quot;ed-field&quot;&gt;&#x27;+label(&#x27;文件信息&#x27;)+&#x27;&lt;input readonly value=&quot;&#x27;+esc(ingestFile?((ingestFile.type||&#x27;类型待识别&#x27;)+&#x27; / &#x27;+(ingestFile.size/1048576).toFixed(2)+&#x27; MB&#x27;):&#x27;application/pdf / 7.5 MB（客户 PPT 示例）&#x27;)+&#x27;&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;&#x27;+button(&#x27;使用安装手册示例&#x27;,&#x27;ingest-sample&#x27;,false,running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&lt;label class=&quot;ed-ingest-file-picker&quot;&gt;选择附件（支持批量）&lt;input id=&quot;ed-ingest-file&quot; type=&quot;file&quot; multiple accept=&quot;&#x27;+attachmentAccept+&#x27;&quot; &#x27;+(running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ed-section&quot;&gt;&lt;h3&gt;2. AI 解析与分类&lt;/h3&gt;&#x27;+(ingestFile?&#x27;&lt;div class=&quot;ed-note warning&quot;&gt;当前 Demo 未连接真实 AI 解析服务。本地文件不会套用示例结果，可先手工录入，或切换示例体验完整解析流程。&lt;/div&gt;&#x27;+button(&#x27;手工录入此文件&#x27;,&#x27;ingest-manual&#x27;,true):&#x27;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;评审场景&lt;/span&gt;&lt;select id=&quot;ed-ingest-scenario&quot; &#x27;+(running?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+[[&#x27;success&#x27;,&#x27;正常解析&#x27;],[&#x27;missing&#x27;,&#x27;版本号无法识别&#x27;],[&#x27;failed&#x27;,&#x27;解析失败&#x27;]].map(([v,t])=&gt;&#x27;&lt;option value=&quot;&#x27;+v+&#x27;&quot; &#x27;+(ingestScenario===v?&#x27;selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+t+&#x27;&lt;/option&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&lt;/label&gt;&#x27;+(running?&#x27;&lt;div class=&quot;ed-ingest-progress&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;h3&gt;正在演示：&#x27;+ingestStages[ingestStep]+&#x27;&lt;/h3&gt;&lt;ul&gt;&#x27;+ingestStages.map((s,i)=&gt;&#x27;&lt;li class=&quot;&#x27;+(i&lt;=ingestStep?&#x27;current&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+icon(i&lt;ingestStep?&#x27;check-circle&#x27;:i===ingestStep?&#x27;loader-circle&#x27;:&#x27;circle&#x27;)+s+&#x27;&lt;/li&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/ul&gt;&lt;p class=&quot;ed-sub&quot;&gt;此进度用于评审交互，不代表模型正在运行。&lt;/p&gt;&lt;/div&gt;&#x27;+button(&#x27;取消解析演示&#x27;,&#x27;ingest-cancel&#x27;):failed?&#x27;&lt;div class=&quot;ed-note warning&quot; role=&quot;alert&quot;&gt;&lt;strong&gt;解析失败（演示状态）&lt;/strong&gt;&lt;p&gt;示例原因：无法提取可识别文字。正式系统应保留原文件、记录错误，并允许重试或人工补录。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;&#x27;+button(&#x27;重试解析演示&#x27;,&#x27;ingest-retry&#x27;,true)+button(&#x27;手工补录&#x27;,&#x27;ingest-manual&#x27;)+&#x27;&lt;/div&gt;&#x27;:&#x27;&lt;p class=&quot;ed-sub ed-ingest-caption&quot;&gt;提取品牌、BU、产品线、内容类型、语言、版本号及摘要。无法识别的字段留空，供人工补充。&lt;/p&gt;&#x27;+button(icon(&#x27;sparkles&#x27;)+&#x27;开始 AI 解析（演示）&#x27;,&#x27;ingest-start&#x27;,true)))+&#x27;&lt;/div&gt;&lt;/section&gt;&lt;aside class=&quot;ed-ingest-guide&quot;&gt;&lt;h3&gt;解析后需要核对什么&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;AI 辅助预填&lt;/dt&gt;&lt;dd&gt;品牌、业务单元、产品线、内容类型、语言、版本号、内容摘要。&lt;/dd&gt;&lt;dt&gt;人工必选&lt;/dt&gt;&lt;dd&gt;安全等级、内容来源、允许发布的渠道。Public 与 Global DAM 分属不同字段。&lt;/dd&gt;&lt;dt&gt;提交后&lt;/dt&gt;&lt;dd&gt;通知管理员审批。审批通过后，才能检索和同步到资料中心及外部渠道。&lt;/dd&gt;&lt;/dl&gt;&lt;details&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;查看解析提示词要求（示例）&lt;/summary&gt;&lt;p&gt;演示样例展示 AI 预填；本地附件由浏览器读取正文并按已确认关键词分类，不调用 AI。无可靠依据的字段留空，不猜测。不得替用户决定安全等级、内容来源及发布范围。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;生产环境需配置客户确认的完整提示词与字典。本演示展示固定样例结果。&lt;/p&gt;&lt;/details&gt;&lt;div class=&quot;ed-note&quot;&gt;&lt;strong&gt;先入库，再检索与生成&lt;/strong&gt;&lt;p&gt;已审核资料可在“检索与生成”中使用，继续生成 PPT 或图文。&lt;/p&gt;&#x27;+button(&#x27;返回智库查询&#x27;,&#x27;nav&#x27;,false,&#x27;data-view=&quot;search&quot;&#x27;)+&#x27;&lt;/div&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/section&gt;&#x27;;
   }
   function prepareIngestEdit(){
     returnView=&#x27;ingest&#x27;;
@@ -3139,6 +3148,224 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   root.addEventListener(&#x27;submit&#x27;,e=&gt;{if(e.target.id===&#x27;ed-audit-filter&#x27;&amp;&amp;role!==&#x27;sales&#x27;){e.preventDefault();auditPage=1;const fd=new FormData(e.target);auditQuery=String(fd.get(&#x27;query&#x27;)||&#x27;&#x27;).trim();auditAction=String(fd.get(&#x27;action&#x27;)||&#x27;&#x27;);renderAudit();}});
 
+  const attachmentAccept=&#x27;.pdf,.docx,.pptx,.txt,.png,.jpg,.jpeg,.webp,.bmp,.gif,.wav,.mp3,.m4a,.aac,.ogg,.flac,.mp4,.mov,.webm,.m4v&#x27;;
+  const imageType=/\.(png|jpe?g|webp|bmp|gif)$/i,videoType=/\.(mp4|mov|webm|m4v)$/i;
+  function timeLimit(promise,ms,message){
+    let timer;
+    const timeout=new Promise((_,reject)=&gt;{timer=setTimeout(()=&gt;reject(new Error(message)),ms);});
+    return Promise.race([promise,timeout]).finally(()=&gt;clearTimeout(timer));
+  }
+  function progressJob(j,message){
+    if(!j)return;
+    j.stage=message;
+    for(const el of content.querySelectorAll(&#x27;[data-job-stage=&quot;&#x27;+j.index+&#x27;&quot;]&#x27;))el.textContent=message;
+  }
+  async function mediaBundle(kind,j){
+    const channel=new MessageChannel(),port=channel.port1;
+    const label=kind===&#x27;speech&#x27;?&#x27;中文语音识别&#x27;:&#x27;图片文字识别&#x27;;
+    const error=label+&#x27;资源加载失败，请检查网络后重试。&#x27;;
+    progressJob(j,&#x27;正在加载&#x27;+label+&#x27;资源…&#x27;);
+    const result=new Promise((resolve,reject)=&gt;{
+      port.onmessage=({data})=&gt;{
+        if(data.progress)progressJob(j,&#x27;正在加载&#x27;+label+&#x27;资源 &#x27;+data.progress);
+        else if(data.error)reject(new Error(error));
+        else resolve(data.buffers);
+      };
+      window.parent.postMessage({type:&#x27;emerson-resources&#x27;,kind},&#x27;*&#x27;,[channel.port2]);
+    });
+    try{
+      const buffers=await timeLimit(result,160000,error);
+      return await JSZip.loadAsync(await new Blob(buffers).arrayBuffer());
+    }finally{port.close();}
+  }
+  function scriptBlob(parts){return URL.createObjectURL(new Blob(parts,{type:&#x27;application/javascript&#x27;}));}
+  async function loadMediaScript(data){
+    const url=scriptBlob([data]),script=document.createElement(&#x27;script&#x27;);
+    try{await new Promise((resolve,reject)=&gt;{script.onload=resolve;script.onerror=()=&gt;reject(new Error(&#x27;无法加载本地识别组件。&#x27;));script.src=url;document.head.appendChild(script);});}
+    finally{script.remove();URL.revokeObjectURL(url);}
+  }
+  let ocrEngine,speechEngine;
+  async function createOCR(j){
+    const bundle=await mediaBundle(&#x27;ocr&#x27;,j),file=name=&gt;bundle.file(name).async(&#x27;uint8array&#x27;);
+    if(!globalThis.Tesseract)await loadMediaScript(await file(&#x27;ocr.js&#x27;));
+    const urls=[];
+    try{
+      // Keep the OCR worker self-contained, including the two local language packs.
+      const languages={};
+      for(const lang of [&#x27;chi_sim&#x27;,&#x27;eng&#x27;]){
+        const url=URL.createObjectURL(new Blob([await file(lang+&#x27;.gz&#x27;)]));
+        languages[lang+&#x27;.traineddata.gz&#x27;]=url;urls.push(url);
+      }
+      const hook=&#x27;const localPacks=&#x27;+JSON.stringify(languages)+&#x27;;const fetchLocal=self.fetch.bind(self);self.fetch=(u,o)=&gt;fetchLocal(localPacks[String(u).split(&quot;/&quot;).pop()]||u,o);\n&#x27;;
+      const workerPath=scriptBlob([hook,await file(&#x27;core.js&#x27;),&#x27;\n;&#x27;,await file(&#x27;worker.js&#x27;)]);urls.push(workerPath);
+      const worker=await timeLimit(Tesseract.createWorker(&#x27;chi_sim+eng&#x27;,1,{workerPath,workerBlobURL:false,cacheMethod:&#x27;none&#x27;,langPath:&#x27;https://ocr.invalid&#x27;,errorHandler:()=&gt;{}}),45000,&#x27;图片文字识别启动超时。&#x27;);
+      await worker.setParameters({tessedit_pageseg_mode:&#x27;6&#x27;});
+      return worker;
+    }finally{urls.forEach(u=&gt;URL.revokeObjectURL(u));}
+  }
+  async function recognizeCanvas(canvas,j,label){
+    if(!canvas.width||!canvas.height)return &#x27;&#x27;;
+    const engine=await (ocrEngine??=createOCR(j)).catch(e=&gt;{ocrEngine=null;throw e;});
+    progressJob(j,&#x27;正在识别&#x27;+label+&#x27;…&#x27;);
+    try{
+      const {data}=await timeLimit(engine.recognize(canvas),90000,&#x27;图片文字识别超时。&#x27;);
+      return data.text.replace(/(?&lt;=[\u3400-\u9fff]) +(?=[\u3400-\u9fff])/g,&#x27;&#x27;).replace(/[ \t]+\n/g,&#x27;\n&#x27;).trim();
+    }catch(e){ocrEngine=null;engine.terminate();throw e;}
+  }
+  async function readImage(blob,j,label){
+    const image=await createImageBitmap(blob);
+    try{
+      const scale=Math.min(2.2,2600/Math.max(image.width,image.height),Math.sqrt(5400000/(image.width*image.height)));
+      const canvas=document.createElement(&#x27;canvas&#x27;);canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+      const ctx=canvas.getContext(&#x27;2d&#x27;);ctx.fillStyle=&#x27;white&#x27;;ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      return await recognizeCanvas(canvas,j,label);
+    }finally{image.close();}
+  }
+  async function createSpeech(j){
+    const zip=await mediaBundle(&#x27;speech&#x27;,j);
+    if(!globalThis.Vosk)await loadMediaScript(await zip.file(&#x27;speech.js&#x27;).async(&#x27;uint8array&#x27;));
+    const url=URL.createObjectURL(await zip.file(&#x27;model.tar.gz&#x27;).async(&#x27;blob&#x27;));
+    progressJob(j,&#x27;正在启动中文语音识别…&#x27;);
+    try{return await timeLimit(Vosk.createModel(url,-1),60000,&#x27;语音识别启动超时。&#x27;);}
+    finally{URL.revokeObjectURL(url);}
+  }
+  const mediaTime=seconds=&gt;Math.floor(seconds/60)+&#x27;:&#x27;+String(Math.floor(seconds%60)).padStart(2,&#x27;0&#x27;);
+  async function speechText(file,j){
+    progressJob(j,&#x27;正在读取音轨…&#x27;);
+    const decoder=new OfflineAudioContext(1,1,16000);
+    const audio=await decoder.decodeAudioData(await file.arrayBuffer()).catch(()=&gt;{throw new Error(&#x27;未检测到可解码音轨，请尝试 WAV 或 MP3。&#x27;);});
+    if(audio.duration&gt;1800)throw new Error(&#x27;音轨超过 30 分钟，请分段上传。&#x27;);
+    const samples=audio.getChannelData(0);
+    if(!samples.some(x=&gt;Math.abs(x)&gt;.001))throw new Error(&#x27;音轨静音，未检测到语音。&#x27;);
+    const model=await (speechEngine??=createSpeech(j)).catch(e=&gt;{speechEngine=null;throw e||new Error(&#x27;中文识别启动失败。&#x27;);});
+    const rec=new model.KaldiRecognizer(16000),results=[];
+    try{
+      let end=0,finish=false;
+      const run=new Promise((resolve,reject)=&gt;{
+        const advance=msg=&gt;{
+          const text=msg?.result?.text;
+          if(text)results.push(text.replace(/(?&lt;=[\u3400-\u9fff]) +(?=[\u3400-\u9fff])/g,&#x27;&#x27;));
+          if(finish)return resolve();
+          if(end===samples.length){finish=true;rec.retrieveFinalResult();return;}
+          const start=end;end=Math.min(end+32000,samples.length);
+          progressJob(j,&#x27;中文转写 &#x27;+mediaTime(start/16000)+&#x27; / &#x27;+mediaTime(audio.duration));
+          rec.acceptWaveformFloat(samples.slice(start,end),16000);
+        };
+        rec.on(&#x27;result&#x27;,advance);rec.on(&#x27;partialresult&#x27;,advance);rec.on(&#x27;error&#x27;,()=&gt;reject(new Error(&#x27;音轨转写失败，请重试。&#x27;)));
+        advance();
+      });
+      await timeLimit(run,Math.max(60000,audio.duration*2000),&#x27;语音识别超时，请分段上传。&#x27;);
+      if(!results.length)throw new Error(&#x27;未识别到清晰的普通话语音。&#x27;);
+      return {text:results.join(&#x27;\n&#x27;),location:&#x27;中文语音转写 · &#x27;+mediaTime(audio.duration)};
+    }finally{rec.remove();}
+  }
+  async function videoText(file,j){
+    const parts=[],notes=[],video=document.createElement(&#x27;video&#x27;),url=URL.createObjectURL(file);
+    video.muted=true;video.preload=&#x27;auto&#x27;;video.playsInline=true;
+    function waitFor(event,action){
+      return timeLimit(new Promise((resolve,reject)=&gt;{video[&#x27;on&#x27;+event]=resolve;video.onerror=()=&gt;reject(new Error(&#x27;浏览器无法解码视频画面。&#x27;));action();}),15000,&#x27;视频画面读取超时。&#x27;);
+    }
+    let count=0;
+    try{
+      await waitFor(&#x27;loadeddata&#x27;,()=&gt;{video.src=url;});
+      if(!video.videoWidth)throw new Error(&#x27;未检测到视频画面。&#x27;);
+      const duration=video.duration;
+      const frames=Number.isFinite(duration)?Math.max(1,Math.min(8,Math.ceil(duration/4))):1;
+      const c=document.createElement(&#x27;canvas&#x27;),scale=Math.min(2,1920/Math.max(video.videoWidth,video.videoHeight));
+      c.width=video.videoWidth*scale;c.height=video.videoHeight*scale;
+      const seen=new Set();
+      for(let i=0;i&lt;frames;i++){
+        const t=Number.isFinite(duration)?duration*(i+.5)/frames:0;
+        if(t&gt;0)await waitFor(&#x27;seeked&#x27;,()=&gt;{video.currentTime=t;});
+        c.getContext(&#x27;2d&#x27;).drawImage(video,0,0,c.width,c.height);
+        const text=await recognizeCanvas(c,j,&#x27;视频画面 &#x27;+(i+1)+&#x27; / &#x27;+frames);count++;
+        if(text&amp;&amp;!seen.has(text)){seen.add(text);parts.push(&#x27;【画面 &#x27;+mediaTime(t)+&#x27;】\n&#x27;+text);}
+      }
+    }catch(e){notes.push(e.message);}
+    finally{video.removeAttribute(&#x27;src&#x27;);video.load();URL.revokeObjectURL(url);}
+    if(count&amp;&amp;!parts.length)notes.push(&#x27;抽取的画面中未识别到文字。&#x27;);
+    try{const track=await speechText(file,j);parts.unshift(&#x27;【&#x27;+track.location+&#x27;】\n&#x27;+track.text);}
+    catch(e){notes.push(e.message);}
+    if(!parts.length)throw new Error(notes.join(&#x27; &#x27;)||&#x27;视频未识别到文字或语音。&#x27;);
+    return {text:parts.join(&#x27;\n\n&#x27;),location:&#x27;视频解析 · 抽取 &#x27;+count+&#x27; 帧&#x27;,notes};
+  }
+
+  async function readOfficeText(file,kind,j){
+    const zip=await JSZip.loadAsync(await file.arrayBuffer());
+    const names=kind===&#x27;docx&#x27;?[&#x27;word/document.xml&#x27;]:Object.keys(zip.files).filter(n=&gt;/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=&gt;Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+    if(!names.length||names.some(n=&gt;!zip.file(n)))throw new Error(&#x27;附件不是有效的 &#x27;+kind.toUpperCase()+&#x27; 文档。&#x27;);
+    if(names.length&gt;200||names.reduce((n,k)=&gt;n+(zip.file(k)._data?.uncompressedSize||0),0)&gt;20*1048576)throw new Error(&#x27;文档正文超出演示读取范围（200 页 / 20 MB XML），请拆分。&#x27;);
+    const parts=[],notes=[];
+    for(const name of names){
+      const xml=new DOMParser().parseFromString(await zip.file(name).async(&#x27;string&#x27;),&#x27;application/xml&#x27;);
+      if(xml.querySelector(&#x27;parsererror&#x27;))throw new Error(&#x27;附件正文损坏，无法读取。&#x27;);
+      parts.push(Array.from(xml.getElementsByTagNameNS(&#x27;*&#x27;,&#x27;p&#x27;)).map(p=&gt;Array.from(p.getElementsByTagNameNS(&#x27;*&#x27;,&#x27;t&#x27;)).map(n=&gt;n.textContent).join(&#x27;&#x27;)).join(&#x27;\n&#x27;));
+    }
+    const images=Object.keys(zip.files).filter(n=&gt;/^(word|ppt)\/media\/[^/]+$/i.test(n)&amp;&amp;imageType.test(n));
+    let read=0;
+    for(const [i,name] of images.entries()){
+      const label=&#x27;内嵌图片 &#x27;+(i+1);
+      try{
+        const item=zip.file(name);
+        if(item._data?.uncompressedSize&gt;30*1048576)throw new Error(&#x27;图片超过 30 MB。&#x27;);
+        const text=await readImage(await item.async(&#x27;blob&#x27;),j,label);
+        if(text){parts.push(&#x27;【&#x27;+label+&#x27;】\n&#x27;+text);read++;}
+        else notes.push(label+&#x27; 未识别到文字。&#x27;);
+      }catch(e){notes.push(label+&#x27; 读取失败，&#x27;+(e.message||&#x27;请检查图片格式。&#x27;));}
+    }
+    return {text:parts.join(&#x27;\n&#x27;),location:(kind===&#x27;docx&#x27;?&#x27;Word 正文&#x27;:&#x27;PPT 正文 · &#x27;+names.length+&#x27; 张&#x27;)+(images.length?&#x27; · 图片文字 &#x27;+read+&#x27;/&#x27;+images.length:&#x27;&#x27;),notes};
+  }
+  async function readPdfText(file,j){
+    const pdfjs=await globalThis.ED_LOAD_PDF();
+    const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,useSystemFonts:true});
+    const pages=[],notes=[];
+    let count=0;
+    try{
+      const pdf=await task.promise;
+      if(pdf.numPages&gt;200)throw new Error(&#x27;PDF 超过 200 页，请拆分。&#x27;);
+      const ops=new Set([pdfjs.OPS.paintImageXObject,pdfjs.OPS.paintInlineImageXObject,pdfjs.OPS.paintImageXObjectRepeat]);
+      for(let i=1;i&lt;=pdf.numPages;i++){
+        const page=await pdf.getPage(i);
+        try{
+          const body=await page.getTextContent();
+          const text=body.items.map(t=&gt;(t.str||&#x27;&#x27;)+(t.hasEOL?&#x27;\n&#x27;:&#x27; &#x27;)).join(&#x27;&#x27;).trim();
+          if(text)pages.push(text);
+          const list=await page.getOperatorList();
+          if(!list.fnArray.length||text&amp;&amp;!list.fnArray.some(code=&gt;ops.has(code)))continue;
+          const base=page.getViewport({scale:1}),viewport=page.getViewport({scale:Math.min(3,2600/Math.max(base.width,base.height))});
+          const canvas=document.createElement(&#x27;canvas&#x27;);canvas.width=viewport.width;canvas.height=viewport.height;
+          const label=&#x27;PDF 第 &#x27;+i+&#x27; 页图片&#x27;;
+          try{
+            await page.render({canvasContext:canvas.getContext(&#x27;2d&#x27;),viewport}).promise;
+            const ocr=await recognizeCanvas(canvas,j,label),flat=text.replace(/\s/g,&#x27;&#x27;);
+            const extra=ocr.split(&#x27;\n&#x27;).filter(s=&gt;s.trim()&amp;&amp;!flat.includes(s.replace(/\s/g,&#x27;&#x27;))).join(&#x27;\n&#x27;);
+            if(extra){pages.push(&#x27;【&#x27;+label+&#x27;】\n&#x27;+extra);count++;}
+            else if(!text)notes.push(label+&#x27; 未识别到文字。&#x27;);
+          }catch(e){notes.push(label+&#x27; 识别失败，&#x27;+(e.message||&#x27;请重试。&#x27;));}
+        }finally{page.cleanup();}
+      }
+      return {text:pages.join(&#x27;\n&#x27;),location:&#x27;PDF · &#x27;+pdf.numPages+&#x27; 页&#x27;+(count?&#x27; · 图片文字 &#x27;+count+&#x27; 页&#x27;:&#x27;&#x27;),notes};
+    }finally{await task.destroy();}
+  }
+  async function readAttachment(file,j){
+    const ext=file.name.toLowerCase().split(&#x27;.&#x27;).pop();
+    if(!attachmentAccept.split(&#x27;,&#x27;).includes(&#x27;.&#x27;+ext))throw new Error(&#x27;暂不支持该格式。可上传图片、PDF、Word（DOCX）、PPTX、TXT、音频或视频。&#x27;);
+    if(!file.size)throw new Error(&#x27;附件为空，请重新选择。&#x27;);
+    if(file.size&gt;30*1048576)throw new Error(&#x27;单文件超过 30 MB，请拆分后上传。&#x27;);
+    let result;
+    if(ext===&#x27;txt&#x27;)result={text:await file.text(),location:&#x27;TXT 正文（UTF-8）&#x27;};
+    else if([&#x27;docx&#x27;,&#x27;pptx&#x27;].includes(ext))result=await readOfficeText(file,ext,j);
+    else if(ext===&#x27;pdf&#x27;)result=await readPdfText(file,j);
+    else if(imageType.test(file.name))result={text:await readImage(file,j,&#x27;图片文字&#x27;),location:&#x27;图片文字识别 · &#x27;+ext.toUpperCase()};
+    else if(videoType.test(file.name))result=await videoText(file,j);
+    else result=await speechText(file,j);
+    result.text=result.text.replace(/\u0000/g,&#x27;&#x27;).trim();
+    if(!result.text)throw new Error(result.notes?.join(&#x27; &#x27;)||&#x27;没有可提取的正文。OCR 未读到文字，请检查清晰度或手工补录。&#x27;);
+    if(result.text.length&gt;200000)throw new Error(&#x27;正文超过 20 万字符，请拆分后重新处理。&#x27;);
+    return result;
+  }
+
   let rulesVersion=1,ruleDocument=&#x27;尚未导入规则文档&#x27;,ruleImportError=&#x27;&#x27;,batchRun=0,batchRunning=false,rulesDirty=false,rulesOpen=false;
   let classificationRules=[
     {contains:&#x27;1700|2700|MicroMotion|高准&#x27;,field:&#x27;brand&#x27;,value:&#x27;MicroMotion&#x27;},
@@ -3164,36 +3391,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderBatch(target){
     const work=target||content.querySelector(&#x27;#ed-work&#x27;);
     work.innerHTML=`&lt;section class=&quot;ed-panel&quot;&gt;${batchHeaderHtml()}${batchJobs.length?batchRowsHtml():&#x27;&#x27;}&lt;div class=&quot;ed-section&quot;&gt;&lt;details class=&quot;ed-rule-config&quot; ${rulesOpen?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;分类规则与字段映射 · 规则 V${rulesVersion}&lt;/summary&gt;&lt;div class=&quot;ed-form-grid two&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;导入规则文档&#x27;)}&lt;input id=&quot;ed-rule-file&quot; type=&quot;file&quot; accept=&quot;.txt,.docx&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;span class=&quot;ed-sub&quot;&gt;读取原文后，请人工核对下方关键词映射。&lt;/span&gt;&lt;/label&gt;&lt;div&gt;&lt;p&gt;${esc(ruleDocument)}&lt;/p&gt;&lt;p class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;${esc(ruleImportError)}&lt;/p&gt;&lt;/div&gt;&lt;label class=&quot;ed-field wide&quot;&gt;${label(&#x27;规则原文 / 提示词要求&#x27;)}&lt;textarea id=&quot;ed-rule-text&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${esc(ruleText)}&lt;/textarea&gt;&lt;/label&gt;&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;本地按已确认的关键词规则分类；AI 理解规则文档尚未接入。文件名与正文的分类冲突时进入异常清单；无正文命中时可采用明确的文件名分类。&lt;/p&gt;&lt;div class=&quot;ed-rule-rows&quot;&gt;${classificationRules.map((r,i)=&gt;`&lt;div class=&quot;ed-rule-row&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;文件名或正文包含，多个词用 | 分隔&#x27;)}&lt;input data-rule-row=&quot;${i}&quot; data-rule-key=&quot;contains&quot; value=&quot;${esc(r.contains)}&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;/label&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;填入字段&#x27;)}&lt;select data-rule-row=&quot;${i}&quot; data-rule-key=&quot;field&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${Object.entries(ruleFields).map(([k,v])=&gt;`&lt;option value=&quot;${k}&quot; ${r.field===k?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${v}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;字典值&#x27;)}&lt;select data-rule-row=&quot;${i}&quot; data-rule-key=&quot;value&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${ruleOptions(r.field).map(v=&gt;`&lt;option ${v===r.value?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${esc(v)}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;${button(&#x27;删除&#x27;,&#x27;wf-rule-remove&#x27;,false,`data-index=&quot;${i}&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;增加规则&#x27;,&#x27;wf-rule-add&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}${button(&#x27;确认并保存规则&#x27;,&#x27;wf-rule-save&#x27;,true,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;&lt;/section&gt;`;
-  }
-  async function readOfficeText(file,kind){
-    const zip=await globalThis.JSZip.loadAsync(await file.arrayBuffer());
-    const names=kind===&#x27;docx&#x27;?[&#x27;word/document.xml&#x27;]:Object.keys(zip.files).filter(n=&gt;/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=&gt;Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
-    if(!names.length||names.some(n=&gt;!zip.file(n)))throw new Error(&#x27;附件不是有效的 &#x27;+kind.toUpperCase()+&#x27; 文档。&#x27;);
-    if(names.length&gt;200||names.reduce((n,k)=&gt;n+(zip.file(k)._data?.uncompressedSize||0),0)&gt;20*1048576)throw new Error(&#x27;文档正文超出演示读取范围（200 页 / 20 MB XML），请拆分或手工补录。&#x27;);
-    const parts=[];
-    for(const name of names){
-      const xml=new DOMParser().parseFromString(await zip.file(name).async(&#x27;string&#x27;),&#x27;application/xml&#x27;);
-      if(xml.querySelector(&#x27;parsererror&#x27;))throw new Error(&#x27;附件正文损坏，无法读取。&#x27;);
-      parts.push(Array.from(xml.getElementsByTagNameNS(&#x27;*&#x27;,&#x27;p&#x27;)).map(p=&gt;Array.from(p.getElementsByTagNameNS(&#x27;*&#x27;,&#x27;t&#x27;)).map(n=&gt;n.textContent).join(&#x27;&#x27;)).join(&#x27;\n&#x27;));
-    }
-    return {text:parts.join(&#x27;\n&#x27;),location:kind===&#x27;docx&#x27;?&#x27;Word 正文；不含图片与扫描内容&#x27;:`PPT 正文，共 ${names.length} 张幻灯片；不含图片与备注`};
-  }
-  async function readAttachment(file){
-    if(!/\.(pdf|docx|pptx|txt)$/i.test(file.name))throw new Error(&#x27;不支持此文件格式，请使用 PDF、DOCX、PPTX 或 TXT。&#x27;);
-    if(!file.size)throw new Error(&#x27;附件为空，请重新选择。&#x27;);
-    if(file.size&gt;30*1048576)throw new Error(&#x27;单文件超过 30 MB 演示上限，请拆分或手工补录。&#x27;);
-    let result;
-    if(/\.txt$/i.test(file.name))result={text:await file.text(),location:&#x27;TXT 正文（UTF-8）&#x27;};
-    else if(/\.(docx|pptx)$/i.test(file.name))result=await readOfficeText(file,file.name.split(&#x27;.&#x27;).pop().toLowerCase());
-    else{
-      const pdfjs=await globalThis.ED_LOAD_PDF();
-      const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,useSystemFonts:true});
-      try{const pdf=await task.promise;if(pdf.numPages&gt;200)throw new Error(&#x27;PDF 超过 200 页演示范围，请拆分或手工补录。&#x27;);const pages=[];for(let i=1;i&lt;=pdf.numPages;i++){const page=await pdf.getPage(i),body=await page.getTextContent();pages.push(body.items.map(t=&gt;t.str||&#x27;&#x27;).join(&#x27; &#x27;));page.cleanup();}result={text:pages.join(&#x27;\n&#x27;),location:`PDF 文本层，共 ${pdf.numPages} 页；未执行 OCR`};}finally{await task.destroy();}
-    }
-    result.text=result.text.replace(/\u0000/g,&#x27;&#x27;).trim();
-    if(!result.text)throw new Error(&#x27;没有可提取的正文。扫描件或图片型附件需 OCR，也可手工补录。&#x27;);
-    if(result.text.length&gt;200000)throw new Error(&#x27;正文超过 20 万字符演示范围，请拆分后重新处理。&#x27;);
-    return result;
   }
   async function importRuleDocument(file){
     ruleImportError=&#x27;&#x27;;
@@ -3221,25 +3418,25 @@ html&gt;body{padding:0}&lt;/style&gt;
     batchRunning=true;const run=++batchRun;let nextAssetId=Math.max(...assets.map(a=&gt;a.id),0)+1,lastPaint=0;if(view===&#x27;assets&#x27;)refreshWorkspaceData();else draw();
     for(const [jobIndex,j] of batchJobs.entries()){
       if(j.state!==&#x27;queued&#x27;)continue;if(run!==batchRun)return;
-      j.state=&#x27;processing&#x27;;if(Date.now()-lastPaint&gt;200){if(view===&#x27;assets&#x27;)refreshWorkspaceData();lastPaint=Date.now();await new Promise(r=&gt;setTimeout(r,0));}
+      j.index=jobIndex;j.stage=&#x27;正在读取附件…&#x27;;j.state=&#x27;processing&#x27;;if(Date.now()-lastPaint&gt;200){if(view===&#x27;assets&#x27;)refreshWorkspaceData();lastPaint=Date.now();await new Promise(r=&gt;setTimeout(r,0));}
       try{
         if(run!==batchRun)return;
-        if(j.local){const result=await readAttachment(j.attachment);if(run!==batchRun)return;j.text=result.text;j.location=result.location;}
+        if(j.local){const result=await readAttachment(j.attachment,j);if(run!==batchRun)return;j.text=result.text;j.location=result.location;j.notes=result.notes||[];}
         else if(!j.text)throw new Error(&#x27;示例扫描件没有可读文本，需 OCR 或人工补录。&#x27;);
         if(run!==batchRun)return;
         j.ruleVersion=rulesVersion;const match=classifyAttachment(j.file,j.text);j.evidence=match.evidence;
         const values=match.values,id=j.asset||nextAssetId++,old=j.asset?find(id):null;
         if(old&amp;&amp;![&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(old.status)){j.state=&#x27;review&#x27;;continue;}
         const before=auditSnapshot(old),version=(j.file.replace(/\.[^.]+$/,&#x27;&#x27;).replace(/_/g,&#x27; &#x27;)+&#x27; &#x27;+j.text).match(/\b(?:Rev[A-Za-z0-9.-]+|V\d+(?:\.\d+)*)\b/i)?.[0]||&#x27;V1.0&#x27;;
-        const record={id,title:j.file.replace(/\.[^.]+$/,&#x27;&#x27;),file:j.file,fileBytes:j.size,brand:values.brand.length===1?values.brand[0]:&#x27;&#x27;,bu:values.bu.join(&#x27;、&#x27;),bus:values.bu,product:values.product.join(&#x27;、&#x27;),products:values.product,type:values.type.length===1?values.type[0]:&#x27;&#x27;,lang:/[\u4e00-\u9fff]/.test(j.text)?&#x27;中文&#x27;:/[a-z]/i.test(j.text)?&#x27;英文&#x27;:&#x27;&#x27;,version,summary:j.text.slice(0,800),security:&#x27;&#x27;,source:&#x27;&#x27;,channels:[],status:&#x27;pending&#x27;,date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),owner:j.uploader===&#x27;admin&#x27;?&#x27;内容管理员&#x27;:&#x27;BU Marketing&#x27;,ownerRole:j.uploader||&#x27;bu&#x27;,history:old?.history||[],manual:true,models:conversationModels(j.file+&#x27; &#x27;+j.text),localParsed:!!j.local,batchKey:jobIndex,ruleVersion:rulesVersion,location:j.location||&#x27;固定演示样例&#x27;,classificationEvidence:j.evidence,excerpts:conversationTextExcerpts(j.text,j.location||&#x27;固定演示样例&#x27;)};
+        const record={id,title:j.file.replace(/\.[^.]+$/,&#x27;&#x27;),file:j.file,fileBytes:j.size,brand:values.brand.length===1?values.brand[0]:&#x27;&#x27;,bu:values.bu.join(&#x27;、&#x27;),bus:values.bu,product:values.product.join(&#x27;、&#x27;),products:values.product,type:values.type.length===1?values.type[0]:&#x27;&#x27;,lang:/[\u4e00-\u9fff]/.test(j.text)?&#x27;中文&#x27;:/[a-z]/i.test(j.text)?&#x27;英文&#x27;:&#x27;&#x27;,version,summary:j.text.length&gt;800?j.text.slice(0,799)+&#x27;…&#x27;:j.text,security:&#x27;&#x27;,source:&#x27;&#x27;,channels:[],status:&#x27;pending&#x27;,date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),owner:j.uploader===&#x27;admin&#x27;?&#x27;内容管理员&#x27;:&#x27;BU Marketing&#x27;,ownerRole:j.uploader||&#x27;bu&#x27;,history:old?.history||[],manual:true,models:conversationModels(j.file+&#x27; &#x27;+j.text),localParsed:!!j.local,batchKey:jobIndex,ruleVersion:rulesVersion,location:j.location||&#x27;固定演示样例&#x27;,classificationEvidence:j.evidence,excerpts:conversationTextExcerpts(j.text,j.location||&#x27;固定演示样例&#x27;)};
         if(old)Object.assign(old,record);else assets.unshift(record);bulkAssetMap.set(id,old||record);
         recordChange(&#x27;附件读取与分类&#x27;,find(id),before,j.local?&#x27;依据文件名和正文自动分类；公共信息支持批量设置。&#x27;:&#x27;固定演示样例分类。&#x27;);
         j.asset=id;j.state=&#x27;review&#x27;;j.classification=match.reason;j.result=match.reason+(values.type.length===1?&#x27;；已自动归类，可批量提交。&#x27;:&#x27;；请在异常清单中批量指定分类。&#x27;);if(values.type.length===1)bulkPicked.add(id);
-      }catch(e){if(run!==batchRun)return;j.state=&#x27;failed&#x27;;j.result=e.name===&#x27;PasswordException&#x27;?&#x27;附件已加密，请先解密或手工补录。&#x27;:/^Invalid PDF|Invalid or corrupted|End of data|Can&#x27;t find end/.test(e.message)?&#x27;附件损坏或格式不正确，请重新选择或手工补录。&#x27;:e.message;}
+      }catch(e){if(run!==batchRun)return;j.state=&#x27;failed&#x27;;j.result=e.name===&#x27;PasswordException&#x27;?&#x27;附件已加密，请先解密或手工补录。&#x27;:/^Invalid PDF|Invalid or corrupted|End of data|Can&#x27;t find end/.test(e.message)?&#x27;附件损坏或格式不正确，请重新选择或手工补录。&#x27;:e.message||&#x27;未能读取附件，请检查格式后重试。&#x27;;}
       conversationUploadUpdated(j);
       if(Date.now()-lastPaint&gt;200&amp;&amp;view===&#x27;assets&#x27;){refreshWorkspaceData();lastPaint=Date.now();}
     }
-    batchRunning=false;if(view===&#x27;assets&#x27;)refreshWorkspaceData();toast(&#x27;自动分类完成。可批量设置公共信息并提交，仅异常资料需要处理。&#x27;);
+    batchRunning=false;if(view===&#x27;assets&#x27;)refreshWorkspaceData();const failed=batchJobs.filter(x=&gt;x.state===&#x27;failed&#x27;).length;toast(failed?&#x27;有 &#x27;+failed+&#x27; 份附件未解析成功，请在上传任务中查看原因。&#x27;:&#x27;附件已添加到资料列表，可点击“查看解析”阅读完整内容。&#x27;);
   }
   function handleBatchAction(action,b){
     if(action===&#x27;wf-rule-save&#x27;){const txt=content.querySelector(&#x27;#ed-rule-text&#x27;).value.trim();if(!txt||classificationRules.some(r=&gt;!r.contains.trim()||!ruleOptions(r.field).includes(r.value))){toast(&#x27;请填写规则原文和有效的关键词映射。&#x27;);return;}ruleText=txt;rulesVersion++;rulesDirty=false;draw();toast(&#x27;规则 V&#x27;+rulesVersion+&#x27; 已保存。新任务使用该版本，既有记录不自动改写。&#x27;);}
@@ -3288,7 +3485,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function bulkChoice(name,title,values,value){return `&lt;label class=&quot;ed-field&quot;&gt;${label(title)}&lt;select data-bulk-config=&quot;${name}&quot;&gt;&lt;option value=&quot;&quot;&gt;${[&#x27;category&#x27;,&#x27;brand&#x27;,&#x27;bu&#x27;].includes(name)?&#x27;保留各文件识别结果&#x27;:&#x27;请选择&#x27;}&lt;/option&gt;${values.map(v=&gt;`&lt;option ${value===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${esc(v)}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`;}
   function batchHeaderHtml(){
     const counts=bulkCounts(),picked=bulkSelected(),editable=picked.filter(bulkEditable).length,review=picked.filter(a=&gt;a.status===&#x27;review&#x27;).length;
-    return `&lt;div class=&quot;ed-section&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;div&gt;&lt;h2&gt;批量导入与自动分类&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;文件名 + 正文匹配分类 → 批量设置公共信息 → 批量提交 / 审核&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag blue&quot;&gt;规则 V${rulesVersion}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-bulk-counts&quot;&gt;${[[&#x27;ready&#x27;,&#x27;已归类，待提交&#x27;,counts.ready],[&#x27;exceptions&#x27;,&#x27;异常待处理&#x27;,counts.exceptions],[&#x27;review&#x27;,&#x27;待审批&#x27;,counts.review],[&#x27;active&#x27;,&#x27;已入库&#x27;,counts.active]].map(([v,t,n])=&gt;`&lt;button type=&quot;button&quot; data-action=&quot;bulk-filter&quot; data-filter=&quot;${v}&quot; aria-pressed=&quot;${bulkView===v}&quot;&gt;&lt;strong&gt;${n}&lt;/strong&gt;&lt;span&gt;${t}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;分类明确的资料无需逐份打开。品牌、BU、产品线为补充信息；未标版本的文件按入库初版 V1.0 管理，不代表原文件修订号。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;本地演示最多 10,000 份、合计 150 MB、单份 30 MB。真实万份文件迁移需后台存储与队列；当前不上传服务器，AI / OCR 未接入。&lt;/p&gt;&lt;div class=&quot;ed-actions ed-bulk-queue-actions&quot;&gt;${button(icon(&#x27;files&#x27;)+&#x27;继续添加文件&#x27;,&#x27;workspace-upload&#x27;)}${button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)}${batchRunning?button(&#x27;暂停队列&#x27;,&#x27;wf-batch-pause&#x27;):batchJobs.some(j=&gt;j.state===&#x27;queued&#x27;)?button(&#x27;继续处理队列&#x27;,&#x27;wf-batch-resume&#x27;,true):&#x27;&#x27;}${button(&#x27;载入分类演示样例&#x27;,&#x27;wf-batch-start&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;${batchJobs.length?`&lt;div class=&quot;ed-bulk-controls&quot;&gt;&lt;div class=&quot;ed-actions&quot;&gt;&lt;strong&gt;批量操作 · 已选 ${picked.length} 份&lt;/strong&gt;${button(&#x27;选择全部已归类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;ready&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${button(&#x27;选择未分类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;exceptions&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${role===&#x27;admin&#x27;?button(&#x27;选择全部待审批&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;review&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)):&#x27;&#x27;}${button(&#x27;取消选择&#x27;,&#x27;bulk-clear&#x27;)}&lt;/div&gt;&lt;details class=&quot;ed-bulk-settings&quot; ${editable||review?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary&gt;公共信息与批量确认&lt;/summary&gt;&lt;fieldset ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;legend&gt;公共信息仅应用到选中的待提交资料&lt;/legend&gt;&lt;div class=&quot;ed-bulk-fields&quot;&gt;${bulkChoice(&#x27;security&#x27;,&#x27;安全等级（批次必选）&#x27;,[&#x27;Public&#x27;,&#x27;内部&#x27;],bulkConfig.security)}${bulkChoice(&#x27;source&#x27;,&#x27;内容来源（批次必选）&#x27;,[&#x27;中国区原创&#x27;,&#x27;内部资料&#x27;,&#x27;Global DAM&#x27;,&#x27;官网公开资料&#x27;],bulkConfig.source)}${bulkChoice(&#x27;category&#x27;,&#x27;统一分类（可选）&#x27;,categoryOptions,bulkConfig.category)}${bulkChoice(&#x27;brand&#x27;,&#x27;统一品牌（选填）&#x27;,[&#x27;MicroMotion&#x27;,&#x27;Rosemount&#x27;,&#x27;Fisher&#x27;,&#x27;Emerson&#x27;,&#x27;其他&#x27;],bulkConfig.brand)}${bulkChoice(&#x27;bu&#x27;,&#x27;统一业务单元（选填）&#x27;,buOptions,bulkConfig.bu)}&lt;/div&gt;&lt;div id=&quot;ed-bulk-channels&quot; ${bulkConfig.security!==&#x27;Public&#x27;?&#x27;hidden&#x27;:&#x27;&#x27;}&gt;&lt;p class=&quot;ed-field-label&quot;&gt;Public 资料的允许使用渠道（必选）&lt;/p&gt;&lt;div class=&quot;ed-checks&quot;&gt;${channels.map(c=&gt;`&lt;label class=&quot;ed-check&quot;&gt;&lt;input type=&quot;checkbox&quot; data-bulk-channel=&quot;${esc(c)}&quot; ${bulkConfig.channels.includes(c)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;${esc(c)}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;权限仅批量设置一次；审核通过后再按需同步。普通附件不可直接作为微信推文。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;应用公共信息&#x27;,&#x27;bulk-apply&#x27;,false,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;&lt;label class=&quot;ed-check&quot;&gt;&lt;input id=&quot;ed-bulk-confirm&quot; type=&quot;checkbox&quot; ${bulkConfig.confirmed?&#x27;checked&#x27;:&#x27;&#x27;}&gt;我已确认选中资料的分类、内容来源与使用范围，按此批次提交 / 审核。&lt;/label&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;批量提交审批（&#x27;+editable+&#x27;）&#x27;,&#x27;bulk-submit&#x27;,true,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}${role===&#x27;admin&#x27;?button(&#x27;批量审核通过（&#x27;+review+&#x27;）&#x27;,&#x27;bulk-approve&#x27;,false,!review?&#x27;disabled&#x27;:&#x27;&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/fieldset&gt;&lt;/details&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;p class=&quot;ed-bulk-message&quot; role=&quot;status&quot;&gt;${esc(bulkMessage)}&lt;/p&gt;&lt;/div&gt;`;
+    return `&lt;div class=&quot;ed-section&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;div&gt;&lt;h2&gt;批量导入与自动分类&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;文件名 + 正文匹配分类 → 批量设置公共信息 → 批量提交 / 审核&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag blue&quot;&gt;规则 V${rulesVersion}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-bulk-counts&quot;&gt;${[[&#x27;ready&#x27;,&#x27;已归类，待提交&#x27;,counts.ready],[&#x27;exceptions&#x27;,&#x27;异常待处理&#x27;,counts.exceptions],[&#x27;review&#x27;,&#x27;待审批&#x27;,counts.review],[&#x27;active&#x27;,&#x27;已入库&#x27;,counts.active]].map(([v,t,n])=&gt;`&lt;button type=&quot;button&quot; data-action=&quot;bulk-filter&quot; data-filter=&quot;${v}&quot; aria-pressed=&quot;${bulkView===v}&quot;&gt;&lt;strong&gt;${n}&lt;/strong&gt;&lt;span&gt;${t}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;分类明确的资料无需逐份打开。品牌、BU、产品线为补充信息；未标版本的文件按入库初版 V1.0 管理，不代表原文件修订号。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;本地演示最多 10,000 份、合计 150 MB、单份 30 MB。支持图片、PDF、Word、PPTX、TXT、音频和视频。图片文字和普通话语音在浏览器识别。&lt;/p&gt;&lt;div class=&quot;ed-actions ed-bulk-queue-actions&quot;&gt;${button(icon(&#x27;files&#x27;)+&#x27;继续添加文件&#x27;,&#x27;workspace-upload&#x27;)}${button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)}${batchRunning?button(&#x27;暂停队列&#x27;,&#x27;wf-batch-pause&#x27;):batchJobs.some(j=&gt;j.state===&#x27;queued&#x27;)?button(&#x27;继续处理队列&#x27;,&#x27;wf-batch-resume&#x27;,true):&#x27;&#x27;}${button(&#x27;载入分类演示样例&#x27;,&#x27;wf-batch-start&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;${batchJobs.length?`&lt;div class=&quot;ed-bulk-controls&quot;&gt;&lt;div class=&quot;ed-actions&quot;&gt;&lt;strong&gt;批量操作 · 已选 ${picked.length} 份&lt;/strong&gt;${button(&#x27;选择全部已归类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;ready&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${button(&#x27;选择未分类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;exceptions&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${role===&#x27;admin&#x27;?button(&#x27;选择全部待审批&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;review&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)):&#x27;&#x27;}${button(&#x27;取消选择&#x27;,&#x27;bulk-clear&#x27;)}&lt;/div&gt;&lt;details class=&quot;ed-bulk-settings&quot; ${editable||review?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary&gt;公共信息与批量确认&lt;/summary&gt;&lt;fieldset ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;legend&gt;公共信息仅应用到选中的待提交资料&lt;/legend&gt;&lt;div class=&quot;ed-bulk-fields&quot;&gt;${bulkChoice(&#x27;security&#x27;,&#x27;安全等级（批次必选）&#x27;,[&#x27;Public&#x27;,&#x27;内部&#x27;],bulkConfig.security)}${bulkChoice(&#x27;source&#x27;,&#x27;内容来源（批次必选）&#x27;,[&#x27;中国区原创&#x27;,&#x27;内部资料&#x27;,&#x27;Global DAM&#x27;,&#x27;官网公开资料&#x27;],bulkConfig.source)}${bulkChoice(&#x27;category&#x27;,&#x27;统一分类（可选）&#x27;,categoryOptions,bulkConfig.category)}${bulkChoice(&#x27;brand&#x27;,&#x27;统一品牌（选填）&#x27;,[&#x27;MicroMotion&#x27;,&#x27;Rosemount&#x27;,&#x27;Fisher&#x27;,&#x27;Emerson&#x27;,&#x27;其他&#x27;],bulkConfig.brand)}${bulkChoice(&#x27;bu&#x27;,&#x27;统一业务单元（选填）&#x27;,buOptions,bulkConfig.bu)}&lt;/div&gt;&lt;div id=&quot;ed-bulk-channels&quot; ${bulkConfig.security!==&#x27;Public&#x27;?&#x27;hidden&#x27;:&#x27;&#x27;}&gt;&lt;p class=&quot;ed-field-label&quot;&gt;Public 资料的允许使用渠道（必选）&lt;/p&gt;&lt;div class=&quot;ed-checks&quot;&gt;${channels.map(c=&gt;`&lt;label class=&quot;ed-check&quot;&gt;&lt;input type=&quot;checkbox&quot; data-bulk-channel=&quot;${esc(c)}&quot; ${bulkConfig.channels.includes(c)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;${esc(c)}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;权限仅批量设置一次；审核通过后再按需同步。普通附件不可直接作为微信推文。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;应用公共信息&#x27;,&#x27;bulk-apply&#x27;,false,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;&lt;label class=&quot;ed-check&quot;&gt;&lt;input id=&quot;ed-bulk-confirm&quot; type=&quot;checkbox&quot; ${bulkConfig.confirmed?&#x27;checked&#x27;:&#x27;&#x27;}&gt;我已确认选中资料的分类、内容来源与使用范围，按此批次提交 / 审核。&lt;/label&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;批量提交审批（&#x27;+editable+&#x27;）&#x27;,&#x27;bulk-submit&#x27;,true,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}${role===&#x27;admin&#x27;?button(&#x27;批量审核通过（&#x27;+review+&#x27;）&#x27;,&#x27;bulk-approve&#x27;,false,!review?&#x27;disabled&#x27;:&#x27;&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/fieldset&gt;&lt;/details&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;p class=&quot;ed-bulk-message&quot; role=&quot;status&quot;&gt;${esc(bulkMessage)}&lt;/p&gt;&lt;/div&gt;`;
   }
   function batchRowsHtml(){
     const entries=batchJobs.map((j,i)=&gt;({j,i})).filter(({j})=&gt;{const a=bulkFind(j.asset);return bulkView===&#x27;all&#x27;||(bulkView===&#x27;exceptions&#x27;?bulkException(j):bulkView===&#x27;ready&#x27;?bulkEditable(a)&amp;&amp;a.type:a?.status===bulkView);});
@@ -3411,18 +3608,18 @@ html&gt;body{padding:0}&lt;/style&gt;
     box.innerHTML=`&lt;div class=&quot;ed-section-title&quot;&gt;&lt;h2&gt;资料分类&lt;/h2&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;),&#x27;workspace-new-category&#x27;,false,&#x27;aria-label=&quot;新增分类&quot; title=&quot;新增分类&quot;&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;nav class=&quot;ed-category-nav&quot; aria-label=&quot;资料分类&quot;&gt;${[&#x27;全部资料&#x27;,...categoryOptions,&#x27;待分类&#x27;].map(name=&gt;{const value=name===&#x27;全部资料&#x27;?&#x27;&#x27;:name;return `&lt;button type=&quot;button&quot; data-action=&quot;catalog-filter&quot; data-category=&quot;${esc(value)}&quot; class=&quot;ed-category-item ${(filter.type||&#x27;&#x27;)===value?&#x27;active&#x27;:&#x27;&#x27;}&quot; aria-pressed=&quot;${(filter.type||&#x27;&#x27;)===value}&quot;&gt;&lt;span&gt;${esc(name)}&lt;/span&gt;&lt;span class=&quot;ed-count&quot;&gt;${list.filter(a=&gt;!value||(value===&#x27;待分类&#x27;?!a.type:a.type===value)).length}&lt;/span&gt;&lt;/button&gt;`;}).join(&#x27;&#x27;)}&lt;/nav&gt;${newCategoryOpen&amp;&amp;role!==&#x27;sales&#x27;?`&lt;form id=&quot;ed-category-create&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;分类名称&#x27;,true)}&lt;input name=&quot;category&quot; maxlength=&quot;24&quot; placeholder=&quot;如：应用案例&quot;&gt;&lt;/label&gt;&lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;自动归类关键词（可选）&#x27;)}&lt;input name=&quot;keywords&quot; maxlength=&quot;160&quot; placeholder=&quot;应用案例 | case study&quot;&gt;&lt;/label&gt;&lt;p class=&quot;ed-sub&quot;&gt;正文命中关键词时推荐该分类；冲突时待人工核对。&lt;/p&gt;&lt;p id=&quot;ed-category-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;保存分类&lt;/button&gt;${button(&#x27;取消&#x27;,&#x27;workspace-category-cancel&#x27;)}&lt;/div&gt;&lt;/form&gt;`:&#x27;&#x27;}&lt;p class=&quot;ed-category-caption&quot;&gt;按文件名和正文自动归类，仅处理冲突或未识别项。&lt;/p&gt;`;
   }
   function workspaceQueryForm(){
-    return `&lt;form id=&quot;ed-search-form&quot; class=&quot;ed-workspace-query&quot;&gt;&lt;div class=&quot;ed-workspace-query-row&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;与智库对话&lt;/span&gt;&lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入问题，或上传附件后继续沟通&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-query-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;上传附件解析&#x27;,&#x27;chat-upload&#x27;)}&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;发送&lt;/button&gt;${button(&#x27;清空筛选&#x27;,&#x27;workspace-reset&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;input id=&quot;ed-chat-files&quot; type=&quot;file&quot; multiple accept=&quot;.pdf,.pptx,.docx,.txt&quot; hidden&gt;&lt;/form&gt;`;
+    return `&lt;form id=&quot;ed-search-form&quot; class=&quot;ed-workspace-query&quot;&gt;&lt;div class=&quot;ed-workspace-query-row&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;与智库对话&lt;/span&gt;&lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入问题，或上传图片、PDF、Word、音频、视频等附件&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-query-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;上传附件解析&#x27;,&#x27;chat-upload&#x27;)}&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;发送&lt;/button&gt;${button(&#x27;清空筛选&#x27;,&#x27;workspace-reset&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;input id=&quot;ed-chat-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;/form&gt;`;
   }
   function renderWorkspace(){
     const work=content.querySelector(&#x27;#ed-work&#x27;);
     content.querySelector(&#x27;[data-action=review-inbox]&#x27;)?.closest(&#x27;.ed-note&#x27;)?.remove();
-    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库对话&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;上传资料、连续沟通与内容创作&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,true,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;.pdf,.pptx,.docx,.txt&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;details class=&quot;ed-generation-history&quot;&gt;&lt;summary&gt;生成示例与本次草稿${generationDrafts.length?&#x27;（&#x27;+generationDrafts.length+&#x27;）&#x27;:&#x27;&#x27;}&lt;/summary&gt;&lt;div class=&quot;ed-suggestions&quot;&gt;${button(&#x27;1700 / 2700 培训 PPT&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;ppt&quot;&#x27;)}${button(&#x27;安装主题图文&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;article&quot;&#x27;)}${button(&#x27;化工客户拜访话术&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;pitch&quot;&#x27;)}${button(&#x27;原图编辑示例&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;article&quot; data-topic=&quot;dam&quot;&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-draft-list&quot;&gt;${generationDrafts.map(g=&gt;`&lt;div class=&quot;ed-draft-row&quot;&gt;${link(esc(g.title),&#x27;generation-open&#x27;,&#x27;data-draft=&quot;&#x27;+g.id+&#x27;&quot;&#x27;)}&lt;span class=&quot;ed-tag&quot;&gt;${generationStatus(g)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)||&#x27;&lt;p class=&quot;ed-sub&quot;&gt;生成草稿会保留在本次页面会话中。&lt;/p&gt;&#x27;}&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;`;
+    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库对话&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;上传资料、连续沟通与内容创作&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,true,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;details class=&quot;ed-generation-history&quot;&gt;&lt;summary&gt;生成示例与本次草稿${generationDrafts.length?&#x27;（&#x27;+generationDrafts.length+&#x27;）&#x27;:&#x27;&#x27;}&lt;/summary&gt;&lt;div class=&quot;ed-suggestions&quot;&gt;${button(&#x27;1700 / 2700 培训 PPT&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;ppt&quot;&#x27;)}${button(&#x27;安装主题图文&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;article&quot;&#x27;)}${button(&#x27;化工客户拜访话术&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;pitch&quot;&#x27;)}${button(&#x27;原图编辑示例&#x27;,&#x27;generation-example&#x27;,false,&#x27;data-mode=&quot;article&quot; data-topic=&quot;dam&quot;&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-draft-list&quot;&gt;${generationDrafts.map(g=&gt;`&lt;div class=&quot;ed-draft-row&quot;&gt;${link(esc(g.title),&#x27;generation-open&#x27;,&#x27;data-draft=&quot;&#x27;+g.id+&#x27;&quot;&#x27;)}&lt;span class=&quot;ed-tag&quot;&gt;${generationStatus(g)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)||&#x27;&lt;p class=&quot;ed-sub&quot;&gt;生成草稿会保留在本次页面会话中。&lt;/p&gt;&#x27;}&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;`;
     refreshWorkspaceData();
   }
   function renderWorkspaceTable(){
     const box=content.querySelector(&#x27;#ed-workspace-list&#x27;);if(!box)return;
     const allRows=eligibleList(),total=allRows.length,pages=Math.max(1,Math.ceil(total/25));workspacePage=Math.min(workspacePage,pages);const rows=allRows.slice((workspacePage-1)*25,workspacePage*25);
-    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;&lt;span class=&quot;ed-sub&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;&lt;form id=&quot;ed-library-filter&quot; class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;筛选资料列表&quot; placeholder=&quot;搜索资料名称或关键词&quot; value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;筛选列表&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col style=&quot;width:31%&quot;&gt;&lt;col style=&quot;width:14%&quot;&gt;&lt;col style=&quot;width:17%&quot;&gt;&lt;col style=&quot;width:13%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col&gt;&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;入库状态 / 等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(a=&gt;`&lt;tr&gt;${role===&#x27;admin&#x27;?`&lt;td class=&quot;ed-selection&quot;&gt;&lt;input type=&quot;checkbox&quot; data-select=&quot;${a.id}&quot; aria-label=&quot;选择 ${esc(a.title)}&quot; ${selected.has(a.id)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/td&gt;`:&#x27;&#x27;}&lt;td class=&quot;ed-title-cell&quot;&gt;&lt;div class=&quot;ed-name&quot;&gt;&lt;span class=&quot;ed-file ${a.type===&#x27;微信文章&#x27;?&#x27;article&#x27;:&#x27;&#x27;}&quot;&gt;${esc(a.file.split(&#x27;.&#x27;).pop().toUpperCase().slice(0,4))}&lt;/span&gt;&lt;div&gt;${link(esc(a.title),&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${esc(a.file)}&lt;/p&gt;${a.parentId?&#x27;&lt;span class=&quot;ed-tag wait&quot;&gt;新修订待审批&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;&lt;td data-label=&quot;分类&quot;&gt;&lt;span class=&quot;ed-tag ${a.type?&#x27;blue&#x27;:&#x27;wait&#x27;}&quot;&gt;${esc(a.type||&#x27;待分类&#x27;)}&lt;/span&gt;&lt;/td&gt;&lt;td data-label=&quot;品牌 / BU&quot;&gt;${esc(a.brand||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.bu||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;/p&gt;&lt;/td&gt;&lt;td data-label=&quot;状态&quot;&gt;${a.batchKey!==undefined&amp;&amp;[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;&lt;span class=&quot;ed-tag blue&quot;&gt;&#x27;+bulkState(a)+&#x27;&lt;/span&gt;&#x27;:stateTag(a)}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.security||&#x27;安全等级待确认&#x27;)}&lt;/p&gt;&lt;/td&gt;&lt;td data-label=&quot;更新&quot;&gt;${esc(a.date.slice(5))}&lt;/td&gt;&lt;td&gt;${link(a.status===&#x27;review&#x27;?&#x27;审批&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?(a.batchKey!==undefined?&#x27;编辑（可选）&#x27;:&#x27;核对&#x27;):&#x27;详情&#x27;,a.status===&#x27;review&#x27;?&#x27;approval&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;review&#x27;:&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}${(safe(a)||conversationOwnAttachment(a))&amp;&amp;!a.generated?link(&#x27;对话&#x27;,&#x27;chat-asset&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;):&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;当前分类或条件下没有资料&lt;/h3&gt;&lt;p&gt;调整查询条件，或上传资料后核对分类。&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;清空筛选&#x27;,&#x27;workspace-reset&#x27;)}${role!==&#x27;sales&#x27;?button(&#x27;上传资料&#x27;,&#x27;workspace-upload&#x27;,true):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
+    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;&lt;span class=&quot;ed-sub&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;&lt;form id=&quot;ed-library-filter&quot; class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;筛选资料列表&quot; placeholder=&quot;搜索资料名称或关键词&quot; value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;筛选列表&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col style=&quot;width:31%&quot;&gt;&lt;col style=&quot;width:14%&quot;&gt;&lt;col style=&quot;width:17%&quot;&gt;&lt;col style=&quot;width:13%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col&gt;&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;入库状态 / 等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(a=&gt;`&lt;tr&gt;${role===&#x27;admin&#x27;?`&lt;td class=&quot;ed-selection&quot;&gt;&lt;input type=&quot;checkbox&quot; data-select=&quot;${a.id}&quot; aria-label=&quot;选择 ${esc(a.title)}&quot; ${selected.has(a.id)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/td&gt;`:&#x27;&#x27;}&lt;td class=&quot;ed-title-cell&quot;&gt;&lt;div class=&quot;ed-name&quot;&gt;&lt;span class=&quot;ed-file ${a.type===&#x27;微信文章&#x27;?&#x27;article&#x27;:&#x27;&#x27;}&quot;&gt;${esc(a.file.split(&#x27;.&#x27;).pop().toUpperCase().slice(0,4))}&lt;/span&gt;&lt;div&gt;${link(esc(a.title),&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${esc(a.file)}&lt;/p&gt;${a.localParsed&amp;&amp;conversationOwnAttachment(a)?&#x27;&lt;div class=&quot;ed-file-reading&quot;&gt;&#x27;+link(&#x27;查看解析&#x27;,&#x27;attachment-view&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)+(batchJobs[a.batchKey]?.notes?.length?&#x27; &lt;small&gt;部分内容未识别&lt;/small&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;}${a.parentId?&#x27;&lt;span class=&quot;ed-tag wait&quot;&gt;新修订待审批&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;&lt;td data-label=&quot;分类&quot;&gt;&lt;span class=&quot;ed-tag ${a.type?&#x27;blue&#x27;:&#x27;wait&#x27;}&quot;&gt;${esc(a.type||&#x27;待分类&#x27;)}&lt;/span&gt;&lt;/td&gt;&lt;td data-label=&quot;品牌 / BU&quot;&gt;${esc(a.brand||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.bu||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;/p&gt;&lt;/td&gt;&lt;td data-label=&quot;状态&quot;&gt;${a.batchKey!==undefined&amp;&amp;[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;&lt;span class=&quot;ed-tag blue&quot;&gt;&#x27;+bulkState(a)+&#x27;&lt;/span&gt;&#x27;:stateTag(a)}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.security||&#x27;安全等级待确认&#x27;)}&lt;/p&gt;&lt;/td&gt;&lt;td data-label=&quot;更新&quot;&gt;${esc(a.date.slice(5))}&lt;/td&gt;&lt;td&gt;${link(a.status===&#x27;review&#x27;?&#x27;审批&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?(a.batchKey!==undefined?&#x27;编辑（可选）&#x27;:&#x27;核对&#x27;):&#x27;详情&#x27;,a.status===&#x27;review&#x27;?&#x27;approval&#x27;:[&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;review&#x27;:&#x27;detail&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}${(safe(a)||conversationOwnAttachment(a))&amp;&amp;!a.generated?link(&#x27;对话&#x27;,&#x27;chat-asset&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;):&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;当前分类或条件下没有资料&lt;/h3&gt;&lt;p&gt;调整查询条件，或上传资料后核对分类。&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;清空筛选&#x27;,&#x27;workspace-reset&#x27;)}${role!==&#x27;sales&#x27;?button(&#x27;上传资料&#x27;,&#x27;workspace-upload&#x27;,true):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
     updateBatch();
   }
   function renderWorkspaceUploads(){
@@ -3433,13 +3630,20 @@ html&gt;body{padding:0}&lt;/style&gt;
     box.innerHTML=`&lt;details id=&quot;ed-upload-tasks&quot; ${uploadTasksOpen?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary&gt;&lt;strong&gt;${batchJobs.length?&#x27;本次上传 &#x27;+batchJobs.length+&#x27; 份&#x27;:&#x27;分类规则与上传任务&#x27;}&lt;/strong&gt;&lt;span&gt;${processing?&#x27;处理中 &#x27;+processing+&#x27; 份&#x27;:batchJobs.length?&#x27;分类处理完成&#x27;:&#x27;&#x27;}${failed?&#x27; · &#x27;+failed+&#x27; 份读取异常&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;span class=&quot;ed-upload-expand&quot;&gt;批量提交、异常处理与分类规则&lt;/span&gt;&lt;/summary&gt;&lt;div id=&quot;ed-upload-task-body&quot;&gt;&lt;/div&gt;&lt;/details&gt;`;
     if(uploadTasksOpen){const body=box.querySelector(&#x27;#ed-upload-task-body&#x27;);renderBatch(body);}
   }
-  function refreshWorkspaceData(){if(view!==&#x27;assets&#x27;)return;renderCategoryNav();renderWorkspaceTable();renderWorkspaceUploads();renderChat();symbols();}
+  function refreshWorkspaceData(){if(view!==&#x27;assets&#x27;)return;
+    const total=content.querySelector(&#x27;.ed-tab[data-view=&quot;assets&quot;] .ed-count&#x27;);if(total)total.textContent=assets.filter(a=&gt;role!==&#x27;sales&#x27;||safe(a)).length;
+    renderCategoryNav();renderWorkspaceTable();renderWorkspaceUploads();renderChat();symbols();}
   renderList=function(){if(view===&#x27;assets&#x27;){if(content.querySelector(&#x27;#ed-workspace-list&#x27;))refreshWorkspaceData();else renderWorkspace();}else previousRenderList();};
   renderSearch=function(){view=&#x27;assets&#x27;;workspaceSources=true;draw();};
   submitQuery=function(){
     workspacePage=1;readQuery();queryMode=&#x27;qa&#x27;;
     if(queryMode===&#x27;list&#x27;){filter.q=searchValue;selected.clear();workspaceSources=false;refreshWorkspaceData();return;}
-    filter.q=&#x27;&#x27;;selected.clear();submitChat(inferredMode());refreshWorkspaceData();if(view===&#x27;assets&#x27;){renderChat(true);focusChatReply();}
+    filter.q=&#x27;&#x27;;selected.clear();
+    const attached=chatTurns.at(-1)?.uploadJobs&amp;&amp;chatTurns.at(-1).sources.length,mode=inferredMode();
+    if(attached&amp;&amp;!chatBusy&amp;&amp;searchValue&amp;&amp;!chatTurns.some(t=&gt;t.uploadJobs?.some(i=&gt;[&#x27;queued&#x27;,&#x27;processing&#x27;].includes(batchJobs[i].state)))){
+      const q=searchValue;searchValue=&#x27;&#x27;;content.querySelector(&#x27;#ed-search-form [name=query]&#x27;).value=&#x27;&#x27;;submitChat(mode,true,q);
+    }else submitChat(mode);
+    refreshWorkspaceData();if(view===&#x27;assets&#x27;){renderChat(true);focusChatReply();}
   };
   draw=function(){
     if(view===&#x27;batch&#x27;){view=&#x27;assets&#x27;;uploadTasksOpen=true;}
@@ -3575,8 +3779,15 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderChat(scroll=false){
     const box=content.querySelector(&#x27;#ed-search-results&#x27;);if(!box)return;syncChatScope();
     const previousInput=box.querySelector(&#x27;[name=followup]&#x27;),focused=previousInput===document.activeElement,caret=previousInput?.selectionStart||0,scrollTop=box.querySelector(&#x27;.ed-chat-thread&#x27;)?.scrollTop||0;
-    box.hidden=!chatTurns.length;if(!chatTurns.length){box.innerHTML=&#x27;&#x27;;return;}
-    box.innerHTML=`&lt;section class=&quot;ed-conversation&quot; aria-label=&quot;查询结果与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${chatTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.uploadJobs&amp;&amp;modelCapabilities.enabled?&#x27;本地正文提取&#x27;:t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;上传附件解析&#x27;,&#x27;chat-upload&#x27;)}${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;发送追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
+    const visibleTurns=chatTurns.filter(t=&gt;!t.uploadJobs||uploadOutstanding(t).length);
+    const latest=chatTurns.at(-1),query=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
+    if(query){
+      if(!query.dataset.prompt)query.dataset.prompt=query.placeholder;
+      query.placeholder=latest?.uploadJobs&amp;&amp;latest.sources.length?&#x27;继续询问&#x27;+(latest.sources.length===1?&#x27;《&#x27;+latest.sources[0].title+&#x27;》&#x27;:&#x27;已解析附件&#x27;)+&#x27;的内容&#x27;:query.dataset.prompt;
+    }
+    box.hidden=!visibleTurns.length;
+    if(box.hidden){box.innerHTML=&#x27;&#x27;;return;}
+    box.innerHTML=`&lt;section class=&quot;ed-conversation&quot; aria-label=&quot;查询结果与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${visibleTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.uploadJobs&amp;&amp;modelCapabilities.enabled?&#x27;本地正文提取&#x27;:t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;上传附件解析&#x27;,&#x27;chat-upload&#x27;)}${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;发送追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
     const thread=box.querySelector(&#x27;.ed-chat-thread&#x27;);thread.scrollTop=scrollTop;
     if(scroll){const last=thread.lastElementChild;if(last)thread.scrollTop+=last.getBoundingClientRect().top-thread.getBoundingClientRect().top;}
     if(focused){const input=box.querySelector(&#x27;[name=followup]&#x27;);input.focus({preventScroll:true});input.setSelectionRange(caret,caret);}
@@ -3652,6 +3863,45 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   });
 
+  function uploadOutstanding(t){
+    return t.uploadJobs?.map(i=&gt;batchJobs[i]).filter(j=&gt;[&#x27;queued&#x27;,&#x27;processing&#x27;,&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state))||[];
+  }
+  function conversationUploadHtml(t){
+    return &#x27;&lt;div class=&quot;ed-parsed-files&quot;&gt;&#x27;+uploadOutstanding(t).map(j=&gt;{
+      const failed=[&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state);
+      return `&lt;div class=&quot;ed-parsed-file&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;strong&gt;${esc(j.file)}&lt;/strong&gt;&lt;span class=&quot;ed-tag ${failed?&#x27;wait&#x27;:&#x27;blue&#x27;}&quot;&gt;${failed?&#x27;解析失败&#x27;:&#x27;解析中&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;p data-job-stage=&quot;${j.index}&quot;&gt;${esc(failed?j.result:j.stage||&#x27;排队中…&#x27;)}&lt;/p&gt;${failed?button(&#x27;重试解析&#x27;,&#x27;wf-batch-retry&#x27;,false,&#x27;data-index=&quot;&#x27;+batchJobs.indexOf(j)+&#x27;&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)):&#x27;&#x27;}&lt;/div&gt;`;
+    }).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  }
+  function viewParsedFile(id){
+    const a=find(id),j=a&amp;&amp;batchJobs[a.batchKey];
+    if(!j?.text||!conversationOwnAttachment(a))return;
+    const dialog=document.createElement(&#x27;dialog&#x27;);
+    dialog.className=&#x27;ed-workspace-dialog ed-reading-dialog&#x27;;
+    dialog.setAttribute(&#x27;aria-label&#x27;,&#x27;附件解析结果&#x27;);
+    const long=j.text.length&gt;260;
+    const meta={分类:a.type||&#x27;待分类&#x27;,品牌:a.brand||&#x27;未识别&#x27;,型号:a.models?.join(&#x27;、&#x27;)||&#x27;未识别&#x27;,业务单元:a.bu||&#x27;未识别&#x27;,产品线:a.product||&#x27;未识别&#x27;,语言:a.lang,版本:a.version};
+    dialog.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;strong&gt;解析结果&lt;/strong&gt;&lt;button type=&quot;button&quot; class=&quot;ed-button&quot; data-close-reading&gt;关闭&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;h2&gt;${esc(a.file)}&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;${esc(j.location)} · ${j.text.length.toLocaleString()} 字&lt;/p&gt;
+      &lt;dl class=&quot;ed-parsed-fields&quot;&gt;${Object.entries(meta).map(([k,v])=&gt;&#x27;&lt;div&gt;&lt;dt&gt;&#x27;+k+&#x27;&lt;/dt&gt;&lt;dd&gt;&#x27;+esc(v)+&#x27;&lt;/dd&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}&lt;/dl&gt;
+      ${j.notes?.length?&#x27;&lt;p class=&quot;ed-note warning&quot;&gt;&#x27;+esc(j.notes.join(&#x27; &#x27;))+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;}
+      &lt;div class=&quot;ed-section-title&quot;&gt;&lt;strong&gt;解析正文&lt;/strong&gt;${long?&#x27;&lt;button type=&quot;button&quot; class=&quot;ed-button&quot; aria-expanded=&quot;false&quot; data-read-all&gt;展开全文&lt;/button&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;ed-parsed-body&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;
+      &lt;details&gt;&lt;summary&gt;查看提取依据&lt;/summary&gt;${(j.evidence||[]).map(e=&gt;&#x27;&lt;p&gt;&#x27;+esc(e.origin)+&#x27;命中“&#x27;+esc(e.keyword)+&#x27;” → &#x27;+esc(ruleFields[e.field])+&#x27;：&#x27;+esc(e.value)+&#x27;&lt;/p&gt;&#x27;).join(&#x27;&#x27;)}&lt;p&gt;${esc(j.classification||&#x27;按正文整理&#x27;)}&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;`;
+    const body=dialog.querySelector(&#x27;.ed-parsed-body&#x27;),toggle=dialog.querySelector(&#x27;[data-read-all]&#x27;);
+    const show=full=&gt;{body.textContent=full?j.text:j.text.slice(0,260).trimEnd()+&#x27;…&#x27;;body.scrollTop=0;
+      if(toggle){toggle.textContent=full?&#x27;收起全文&#x27;:&#x27;展开全文&#x27;;toggle.setAttribute(&#x27;aria-expanded&#x27;,String(full));}};
+    show(!long);
+    if(toggle)toggle.onclick=()=&gt;show(toggle.getAttribute(&#x27;aria-expanded&#x27;)!==&#x27;true&#x27;);
+    const opener=document.activeElement;
+    dialog.querySelector(&#x27;[data-close-reading]&#x27;).onclick=()=&gt;dialog.close();
+    dialog.onclose=()=&gt;{dialog.remove();if(opener?.isConnected)opener.focus();};
+    content.appendChild(dialog);dialog.showModal();
+    window.parent.postMessage({type:&#x27;emerson-dialog-open&#x27;},&#x27;*&#x27;);
+  }
+  root.addEventListener(&#x27;click&#x27;,e=&gt;{
+    const b=e.target.closest(&#x27;[data-action=&quot;attachment-view&quot;]&#x27;);
+    if(b)viewParsedFile(Number(b.dataset.id));
+  });
+
   // Local extraction and fallback conversation; model-client connects the deployed service.
   let conversationEpoch=1,conversationAttachments=new Set(),conversationRecentUploads=[];
   function conversationReset(){conversationEpoch++;conversationAttachments.clear();}
@@ -3690,17 +3940,14 @@ html&gt;body{padding:0}&lt;/style&gt;
     const sources=ready.map(x=&gt;conversationSnapshot(find(x.asset)));
     Object.assign(t,conversationDocumentAnswer(sources,&#x27;总结附件&#x27;,false));
     t.materialSources=sources;t.materialFacts=t.facts;t.brief={};
-    if(view===&#x27;assets&#x27;){renderChat();focusChatReply();}
+    if(view===&#x27;assets&#x27;){
+      renderWorkspaceTable();renderChat();
+      if(chatTurns.at(-1)===t&amp;&amp;uploadOutstanding(t).length)focusChatReply();
+    }
     if(modelCapabilities.enabled&amp;&amp;!t.modelAnalysisStarted&amp;&amp;sources.length&amp;&amp;t.uploadJobs.every(i=&gt;![&#x27;queued&#x27;,&#x27;processing&#x27;].includes(batchJobs[i].state))){
       t.modelAnalysisStarted=true;
       queueMicrotask(()=&gt;{if(t.epoch===conversationEpoch&amp;&amp;chatTurns.at(-1)===t&amp;&amp;!chatBusy)submitChat(&#x27;qa&#x27;,true,&#x27;请分析刚上传的附件，概括主要内容、关键参数、适用条件和待确认信息；只依据附件正文，不补充未提供的产品参数。&#x27;);});
     }
-  }
-  function conversationUploadHtml(t){
-    const jobs=t.uploadJobs.map(i=&gt;batchJobs[i]),running=jobs.some(j=&gt;[&#x27;queued&#x27;,&#x27;processing&#x27;].includes(j.state));
-    const cards=jobs.map(j=&gt;{const a=find(j.asset),valid=a&amp;&amp;conversationSourceValid(conversationSnapshot(a));return `&lt;div class=&quot;ed-parsed-file&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;strong&gt;${esc(j.file)}&lt;/strong&gt;&lt;span class=&quot;ed-tag ${valid?&#x27;good&#x27;:[&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state)?&#x27;wait&#x27;:&#x27;blue&#x27;}&quot;&gt;${valid?&#x27;解析完成&#x27;:[&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state)?&#x27;解析失败&#x27;:j.state===&#x27;processing&#x27;?&#x27;正在读取正文&#x27;:&#x27;排队中&#x27;}&lt;/span&gt;&lt;/div&gt;${valid?`&lt;dl class=&quot;ed-parsed-fields&quot;&gt;${Object.entries({分类:a.type||&#x27;待分类&#x27;,品牌:a.brand||&#x27;未识别&#x27;,型号:a.models?.join(&#x27;、&#x27;)||&#x27;未识别&#x27;,业务单元:a.bu||&#x27;未识别&#x27;,产品线:a.product||&#x27;未识别&#x27;,语言:a.lang,版本:a.version}).map(([k,v])=&gt;`&lt;div&gt;&lt;dt&gt;${k}&lt;/dt&gt;&lt;dd&gt;${esc(v)}&lt;/dd&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/dl&gt;&lt;p&gt;${esc(a.summary.slice(0,260))}&lt;/p&gt;&lt;small&gt;${esc(a.location)} · ${j.text.length.toLocaleString()} 字 · 当前对话附件&lt;/small&gt;&lt;details&gt;&lt;summary&gt;查看提取依据&lt;/summary&gt;${(j.evidence||[]).map(e=&gt;`&lt;p&gt;${esc(e.origin)}命中“${esc(e.keyword)}” → ${esc(ruleFields[e.field])}：${esc(e.value)}&lt;/p&gt;`).join(&#x27;&#x27;)}&lt;p&gt;${esc(j.classification||&#x27;按正文整理&#x27;)}&lt;/p&gt;&lt;/details&gt;`:`&lt;p&gt;${esc(j.result||&#x27;正在读取正文并整理字段…&#x27;)}&lt;/p&gt;${[&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state)?button(&#x27;重试解析&#x27;,&#x27;wf-batch-retry&#x27;,false,`data-index=&quot;${batchJobs.indexOf(j)}&quot; ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}`):&#x27;&#x27;}`}&lt;/div&gt;`;}).join(&#x27;&#x27;);
-    const failures=jobs.filter(j=&gt;[&#x27;failed&#x27;,&#x27;blocked&#x27;].includes(j.state)).length;
-    return `&lt;p&gt;${running?&#x27;正在读取附件、提取字段并整理摘要。&#x27;:failures?&#x27;解析结束：&#x27;+t.sources.length+&#x27; 份成功、&#x27;+failures+&#x27; 份失败。可继续讨论成功解析的附件，或重试失败文件。&#x27;:&#x27;附件解析已完成。可以直接提问，我会结合附件正文继续回答。&#x27;}&lt;/p&gt;&lt;div class=&quot;ed-parsed-files&quot;&gt;${cards}&lt;/div&gt;${t.sources.length?&#x27;&lt;p class=&quot;ed-chat-next&quot;&gt;当前附件可用于本轮对话和草稿；公共智库检索需完成入库审核。&lt;/p&gt;&#x27;:&#x27;&#x27;}${t.sources.length?chatReferencesHtml(t):&#x27;&#x27;}`;
   }
   const conversationBaseRetrieve=retrieveChat;
   retrieveChat=function(q,mode,followup=false){
@@ -3721,9 +3968,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     const docs=[...conversationAttachments].map(find).filter(conversationOwnAttachment);
     const explicitProduct=assets.some(a=&gt;a.profile?.aliases.some(k=&gt;q.toLowerCase().includes(k)))||/\b(?:1700|2700)\b/.test(q);
     const namedDocs=docs.filter(a=&gt;q.includes(a.title)||q.includes(a.file));
-    if(docs.length&amp;&amp;(mentionsUpload||namedDocs.length||(followup&amp;&amp;previous?.documentAnswer&amp;&amp;!explicitProduct))){
+    if(docs.length&amp;&amp;(mentionsUpload||namedDocs.length||(followup&amp;&amp;previous?.documentAnswer&amp;&amp;(!explicitProduct||previous.sources.some(s=&gt;s.excerpts.some(e=&gt;conversationTerms(q).some(k=&gt;e.text.toLowerCase().includes(k)))))))){
       const activeDocs=previous?.uploadJobs&amp;&amp;q.includes(&#x27;刚上传&#x27;)?previous.sources.map(s=&gt;find(s.id)).filter(conversationOwnAttachment):docs;
-      const sources=(namedDocs.length?namedDocs:activeDocs).map(conversationSnapshot);
+      const scope=previous?.documentAnswer&amp;&amp;!/所有附件|全部附件|所有文档/.test(q)&amp;&amp;previous.sources.length?previous.sources.map(s=&gt;find(s.id)).filter(conversationOwnAttachment):activeDocs;
+      const sources=(namedDocs.length?namedDocs:scope).map(conversationSnapshot);
       if(followup&amp;&amp;previous?.documentAnswer&amp;&amp;!chatTurnValid(previous))return {sources:[],facts:[],topic:&#x27;本轮附件&#x27;,continued:true,missing:&#x27;上一轮附件已变化，无法继续引用。请重新选择或上传资料。&#x27;};
       if(contentGenerationIntent(q).modes.length&amp;&amp;previous?.documentAnswer&amp;&amp;chatTurnValid(previous)&amp;&amp;!namedDocs.length)return {...previous,uploadJobs:undefined,continued:true};
       return conversationDocumentAnswer(sources,q,!!previous&amp;&amp;followup);
@@ -3772,7 +4020,21 @@ html&gt;body{padding:0}&lt;/style&gt;
       else{searchValue=a.profile?.label||a.title;submitChat(&#x27;qa&#x27;);}
     }
   });
-  root.addEventListener(&#x27;change&#x27;,e=&gt;{if(e.target.id===&#x27;ed-chat-files&#x27;&amp;&amp;e.target.files.length){const files=[...e.target.files];e.target.value=&#x27;&#x27;;if(chatBusy){toast(&#x27;请先停止当前回答，再上传附件。&#x27;);return;}if(files.length&gt;20){toast(&#x27;每轮对话最多选择 20 份附件，更多资料可使用批量上传入库。&#x27;);return;}queueLocalFiles(files,{chat:true});}});
+  function attachToConversation(files){
+    if(chatBusy){toast(&#x27;请先停止当前回答，再上传附件。&#x27;);return;}
+    if(files.length&gt;20){toast(&#x27;每轮对话最多选择 20 份附件，更多资料可使用批量上传入库。&#x27;);return;}
+    queueLocalFiles(files,{chat:true});
+  }
+  root.addEventListener(&#x27;change&#x27;,e=&gt;{
+    if(e.target.id!==&#x27;ed-chat-files&#x27;||!e.target.files.length)return;
+    const files=[...e.target.files];e.target.value=&#x27;&#x27;;attachToConversation(files);
+  });
+  root.addEventListener(&#x27;paste&#x27;,e=&gt;{
+    if(!e.target.matches(&#x27;#ed-search-form textarea,#ed-followup-form textarea&#x27;))return;
+    const images=[...(e.clipboardData?.files||[])].filter(f=&gt;imageType.test(f.name));
+    if(!images.length)return;
+    e.preventDefault();attachToConversation(images);
+  });
 
   // Deterministic mass-balance examples for the offline demonstration, not product specifications.
   const calculationBaseRetrieve=retrieveChat;
@@ -4715,5 +4977,36 @@ lucide.createIcons({icons});\``);if(typeof c&gt;&quot;u&quot;)throw new Error(&q
   delete frame.dataset.srcdoc;
 })();
 </script>
-<script>(()=>{const frame=document.getElementById('codex-visualization');const viewport=()=>frame.contentWindow?.postMessage({type:'emerson-viewport',height:window.visualViewport?.height||window.innerHeight},'*');window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='emerson-dialog-open'){window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top,left:0,behavior:'instant'});viewport();}if(e.data?.type==='emerson-chat-focus'&&Number.isFinite(e.data.top)&&e.data.top>=0){viewport();window.scrollTo({top:Math.max(0,window.scrollY+frame.getBoundingClientRect().top+e.data.top-16),left:0,behavior:'instant'});}});window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);})();</script></body>
+<script>(()=>{const frame=document.getElementById('codex-visualization');const viewport=()=>frame.contentWindow?.postMessage({type:'emerson-viewport',height:window.visualViewport?.height||window.innerHeight},'*');window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='emerson-dialog-open'){window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top,left:0,behavior:'instant'});viewport();}if(e.data?.type==='emerson-chat-focus'&&Number.isFinite(e.data.top)&&e.data.top>=0){viewport();window.scrollTo({top:Math.max(0,window.scrollY+frame.getBoundingClientRect().top+e.data.top-16),left:0,behavior:'instant'});}});window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);})();</script><script>// Only the outer page can fetch our versioned model bundles. No attachments cross this bridge.
+(()=>{
+  const frame=document.getElementById('codex-visualization'),manifest={"ocr": [{"name": "ocr-1-0.bin", "hash": "e2299a2bfd22f78f6729a769bdc2f6ef807818bbdb103bec376f8e8c86b93153"}], "speech": [{"name": "speech-1-0.bin", "hash": "55cc30bd90a2b5c63d17db6bd7bce6900c744ba2f3d7facd20f0c898f6aedc41"}, {"name": "speech-1-1.bin", "hash": "3558f2aa4df540d6582581e65094326c823bf21017fb7954aa8401e513679ad6"}, {"name": "speech-1-2.bin", "hash": "d27ad6153775a74379b76a6086409d385500ff329d8a3098f9627f4d63cee511"}, {"name": "speech-1-3.bin", "hash": "1355e48f6f21812da2b3df7032eeb48ff76b01ddae853f2cdd0d6328e1edfb76"}, {"name": "speech-1-4.bin", "hash": "553f5ea763d0b198b2cc69af6a7e292c178a635b5079c56f583ab674e2478e81"}, {"name": "speech-1-5.bin", "hash": "ff860ee17b868525d7eba3dec371321184a5355448f24a7a995070809c657e31"}, {"name": "speech-1-6.bin", "hash": "dfbb8dde42e212f6b181b2417bd84eb9f03bb650d7c7f7dc3bd1e1483b4731f3"}, {"name": "speech-1-7.bin", "hash": "a132dcc768924204b8e8e7a91005c4f34035091f14b99948482c3f3dd0ce8b98"}]};
+  window.addEventListener('message',async e=>{
+    if(e.source!==frame.contentWindow||e.data?.type!=='emerson-resources'||!e.ports[0])return;
+    const port=e.ports[0],kind=e.data.kind;
+    if(kind!=='ocr'&&kind!=='speech')return;
+    try{
+      const files=manifest[kind];
+      let done=0;
+      const buffers=await Promise.all(files.map(async({name,hash})=>{
+        const embedded=document.getElementById(name);
+        let bytes;
+        if(embedded){
+          const raw=atob(embedded.textContent);bytes=new ArrayBuffer(raw.length);
+          const data=new Uint8Array(bytes);for(let i=0;i<data.length;i++)data[i]=raw.charCodeAt(i);
+        }else{
+          const result=await fetch('media/'+name,{signal:AbortSignal.timeout(150000)});
+          if(!result.ok)throw new Error('missing asset');
+          bytes=await result.arrayBuffer();
+        }
+        if(crypto.subtle){
+          const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+          if(sha!==hash)throw new Error('invalid asset');
+        }
+        port.postMessage({progress:++done+'/'+files.length});return bytes;
+      }));
+      port.postMessage({buffers},buffers);
+    }catch{port.postMessage({error:true});}finally{port.close();}
+  });
+})();
+</script></body>
 </html>

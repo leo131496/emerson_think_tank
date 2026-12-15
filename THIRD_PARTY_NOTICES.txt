@@ -203,3 +203,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Browser-side recognition resources (Apache License 2.0, full text above)
+
+Tesseract.js 7.0.0 and tesseract.js-core 7.0.0
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+English and Simplified Chinese OCR data (4.0.0_best_int)
+https://github.com/naptha/tessdata
+https://github.com/tesseract-ocr/tessdata_best
+
+Vosk Browser 0.0.8 by Ciaran O'Reilly
+https://github.com/ccoreilly/vosk-browser
+Modified for this build to keep the worker file system in memory and load
+a browser-provided absolute model URL without relying on persistent storage.
+Vosk API and vosk-model-small-cn-0.22 by Alpha Cephei
+https://alphacephei.com/vosk/models
+Model repackaged as tar.gz. All recognition assets are distributed in
+versioned ZIP bundles split into chunks in the media directory.
