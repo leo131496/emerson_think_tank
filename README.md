@@ -1,4 +1,4 @@
-# 艾默生智库 Demo v0.17.1
+# 艾默生智库 Demo v0.17.2
 
 [打开客户演示](https://leo131496.github.io/emerson_think_tank/) · [部署 OpenAI 接入版](DEPLOY.md)
 
