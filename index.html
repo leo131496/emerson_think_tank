@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>艾默生智库 Demo · 对话式查询</title>
+<title>艾默生智库 Demo · AI 智库对话</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="艾默生智库 Demo · 对话式查询" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="艾默生智库 Demo · AI 智库对话" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;艾默生智库 Demo · 对话式查询&lt;/title&gt;
+&lt;title&gt;艾默生智库 Demo · AI 智库对话&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -3658,13 +3658,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   function workspaceQueryForm(){
     return `&lt;form id=&quot;ed-search-form&quot; class=&quot;ed-workspace-query&quot;&gt;
       &lt;div class=&quot;ed-workspace-query-row&quot;&gt;
-        &lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;查询内容&lt;/span&gt;
-          &lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入资料名称、型号或问题，例如「1700 变送器如何接线？」&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;
+        &lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;对话内容&lt;/span&gt;
+          &lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入你的问题，例如「1700 变送器如何接线？」&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;
         &lt;/label&gt;
         &lt;div class=&quot;ed-query-actions&quot;&gt;
           ${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;)+&#x27;新建&#x27;,&#x27;workspace-create&#x27;,false,&#x27;aria-haspopup=&quot;dialog&quot; title=&quot;从附件或文字新建资料&quot;&#x27;):&#x27;&#x27;}
-          &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;${icon(&#x27;search&#x27;)}查询&lt;/button&gt;
-          ${button(&#x27;清空筛选&#x27;,&#x27;workspace-reset&#x27;)}
+          &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;${icon(&#x27;send&#x27;)}发送&lt;/button&gt;
+          ${button(&#x27;清空对话&#x27;,&#x27;workspace-reset&#x27;,false,&#x27;title=&quot;清空本次对话，保留资料和查询条件&quot;&#x27;)}
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;input id=&quot;ed-chat-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;
@@ -3741,8 +3741,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function linkQueryResults(q,turn){
     // The list follows the initial question. Follow-up requests refine the answer only.
     const ids=new Set(turn.sources.map(s=&gt;s.id)),words=lookupWords(q);
-    filter.q=&#x27;&#x27;;
-    for(const a of unfilteredList())if(lookupMatches(a,words))ids.add(a.id);
+    for(const a of assets)if((role!==&#x27;sales&#x27;||safe(a))&amp;&amp;workspaceSourceAllowed(a)&amp;&amp;lookupMatches(a,words))ids.add(a.id);
     if(ids.size&amp;&amp;!turn.sources.length&amp;&amp;!turn.facts.length&amp;&amp;!turn.continued){
       turn.missing=&#x27;没有找到足够的公开资料回答这个问题。下方列表中有 &#x27;+ids.size+&#x27; 份匹配资料，请查看资料详情和审核状态。&#x27;;
     }
@@ -3767,7 +3766,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderWorkspace(){
     const work=content.querySelector(&#x27;#ed-work&#x27;);
     content.querySelector(&#x27;[data-action=review-inbox]&#x27;)?.closest(&#x27;.ed-note&#x27;)?.remove();
-    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库查询&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;按名称、型号或正文查询资料，可根据回答继续提问。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库对话&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;向智库提问，或根据对话内容生成 PPT、图文和产品说明书。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
     refreshWorkspaceData();
   }
   // Keep ids stable for citations, change logs and simultaneous batch imports.
@@ -3800,7 +3799,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderWorkspaceTable(){
     const box=content.querySelector(&#x27;#ed-workspace-list&#x27;);if(!box)return;
     const allRows=eligibleList(),total=allRows.length,pages=Math.max(1,Math.ceil(total/25));workspacePage=Math.min(workspacePage,pages);const rows=allRows.slice((workspacePage-1)*25,workspacePage*25);
-    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${filter.lookup?&#x27;相关资料&#x27;:esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;${filter.lookup?`&lt;span class=&quot;ed-query-key&quot; title=&quot;${esc(filter.lookup.query)}&quot;&gt;${esc(filter.lookup.query)}&lt;/span&gt;`:&#x27;&#x27;}&lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;${filter.lookup?link(&#x27;退出查询&#x27;,&#x27;workspace-clear-lookup&#x27;):&#x27;&#x27;}&lt;form id=&quot;ed-library-filter&quot;  class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;筛选资料列表&quot; placeholder=&quot;${filter.lookup?&#x27;在结果中筛选&#x27;:&#x27;搜索资料名称或关键词&#x27;}&quot;  value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;筛选列表&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col&gt;&lt;col style=&quot;width:12%&quot;&gt;&lt;col style=&quot;width:16%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:106px&quot;&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;col style=&quot;width:104px&quot;&gt;&#x27;}&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;安全等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;审核状态&lt;/th&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;th&gt;操作&lt;/th&gt;&#x27;}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(workspaceRow).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;${filter.lookup?&#x27;未找到匹配资料&#x27;:&#x27;当前分类或条件下没有资料&#x27;}&lt;/h3&gt;&lt;p&gt;${filter.lookup?&#x27;请尝试其他资料名、型号或关键词。&#x27;:&#x27;调整查询条件，或上传资料后核对分类。&#x27;}&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(&#x27;新建资料&#x27;,&#x27;workspace-empty-create&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
+    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${filter.lookup?&#x27;相关资料&#x27;:esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;${filter.lookup?`&lt;span class=&quot;ed-query-key&quot; title=&quot;${esc(filter.lookup.query)}&quot;&gt;${esc(filter.lookup.query)}&lt;/span&gt;`:&#x27;&#x27;}&lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;${filter.lookup?link(&#x27;返回资料列表&#x27;,&#x27;workspace-clear-lookup&#x27;):&#x27;&#x27;}&lt;form id=&quot;ed-library-filter&quot;  class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;查询资料&quot; placeholder=&quot;${filter.lookup?&#x27;在相关资料中查询&#x27;:&#x27;输入资料名称或关键词&#x27;}&quot;  value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;${icon(&#x27;search&#x27;)}查询&lt;/button&gt;${filter.q?button(&#x27;重置&#x27;,&#x27;workspace-keyword-reset&#x27;):&#x27;&#x27;}&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col&gt;&lt;col style=&quot;width:12%&quot;&gt;&lt;col style=&quot;width:16%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:106px&quot;&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;col style=&quot;width:104px&quot;&gt;&#x27;}&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;安全等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;审核状态&lt;/th&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;th&gt;操作&lt;/th&gt;&#x27;}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(workspaceRow).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;${filter.lookup?&#x27;未找到匹配资料&#x27;:&#x27;当前分类或条件下没有资料&#x27;}&lt;/h3&gt;&lt;p&gt;${filter.lookup?&#x27;请尝试其他资料名、型号或关键词。&#x27;:&#x27;调整查询条件，或上传资料后核对分类。&#x27;}&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(&#x27;新建资料&#x27;,&#x27;workspace-empty-create&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
     updateBatch();
   }
   function renderWorkspaceUploads(){
@@ -3821,7 +3820,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     readQuery();queryMode=&#x27;qa&#x27;;
     if(!searchValue){
       const input=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
-      input?.focus();toast(&#x27;请输入资料名称、型号或需要查询的问题。&#x27;);return;
+      input?.focus();toast(&#x27;请输入想向智库提问的内容。&#x27;);return;
     }
     const last=chatTurns.at(-1),words=lookupWords(searchValue);
     const refersToFile=/附件|这份|文档|刚才|刚上传|总结|概括|提炼|生成|这张|上述|正文|图片|录音|视频/.test(searchValue);
@@ -3910,13 +3909,31 @@ html&gt;body{padding:0}&lt;/style&gt;
     draw();
     toast(&#x27;已删除资料，并保留修改日志。&#x27;);
   }
-  function workspaceReset(){workspacePage=1;filter={q:&#x27;&#x27;,type:&#x27;&#x27;,status:&#x27;&#x27;,security:&#x27;&#x27;};searchValue=&#x27;&#x27;;queryMode=&#x27;qa&#x27;;workspaceSources=false;searchDone=false;selected.clear();resetChat(&#x27;已清空筛选，开始新对话。&#x27;);draw();}
+  function clearWorkspaceChat(){
+    const input=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
+    searchValue=&#x27;&#x27;;queryMode=&#x27;qa&#x27;;workspaceSources=false;searchDone=false;
+    resetChat();conversationRecentUploads=[];
+    if(input)input.value=&#x27;&#x27;;
+    // Drop only the conversation-derived scope. Keep the manual library query and category.
+    if(filter.lookup){
+      const draft=content.querySelector(&#x27;#ed-library-filter [name=keyword]&#x27;)?.value;
+      delete filter.lookup;
+      renderWorkspaceTable();
+      if(draft!==undefined)content.querySelector(&#x27;#ed-library-filter [name=keyword]&#x27;).value=draft;
+    }
+    renderChat();symbols();input?.focus({preventScroll:true});
+  }
+  function queryLibrary(keyword){
+    filter.q=keyword.trim();workspacePage=1;selected.clear();
+    renderWorkspaceTable();if(filter.lookup)renderChat();symbols();
+  }
   root.addEventListener(&#x27;click&#x27;,e=&gt;{
     const b=e.target.closest(&#x27;[data-action]&#x27;);if(!b||b.disabled||!b.dataset.action.startsWith(&#x27;workspace-&#x27;))return;
     const action=b.dataset.action;
     if(action===&#x27;workspace-go-results&#x27;){showMatchedList();return;}
     if(action===&#x27;workspace-clear-lookup&#x27;){clearLookup();refreshWorkspaceData();return;}
-    if(action===&#x27;workspace-reset&#x27;){workspaceReset();return;}
+    if(action===&#x27;workspace-reset&#x27;){clearWorkspaceChat();return;}
+    if(action===&#x27;workspace-keyword-reset&#x27;){queryLibrary(&#x27;&#x27;);return;}
     if(action===&#x27;workspace-close&#x27;){closeWorkspaceLayer();return;}
     if(action===&#x27;workspace-page&#x27;){workspacePage=Math.max(1,Number(b.dataset.page)||1);if(view===&#x27;assets&#x27;)renderWorkspaceTable();else previousRenderList();symbols();return;}
     if(role===&#x27;sales&#x27;)return;
@@ -3943,7 +3960,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(e.target.id===&#x27;ed-upload-tasks&#x27;&amp;&amp;e.target.open!==uploadTasksOpen){uploadTasksOpen=e.target.open;renderWorkspaceUploads();symbols();}
   },true);
   root.addEventListener(&#x27;submit&#x27;,e=&gt;{
-    if(e.target.id===&#x27;ed-library-filter&#x27;){e.preventDefault();filter.q=String(new FormData(e.target).get(&#x27;keyword&#x27;)||&#x27;&#x27;).trim();workspacePage=1;selected.clear();renderWorkspaceTable();if(filter.lookup)renderChat();symbols();return;}
+    if(e.target.id===&#x27;ed-library-filter&#x27;){e.preventDefault();queryLibrary(String(new FormData(e.target).get(&#x27;keyword&#x27;)||&#x27;&#x27;));return;}
     if(e.target.id!==&#x27;ed-category-create&#x27;||role===&#x27;sales&#x27;)return;e.preventDefault();const fd=new FormData(e.target),name=String(fd.get(&#x27;category&#x27;)||&#x27;&#x27;).trim(),keywords=String(fd.get(&#x27;keywords&#x27;)||&#x27;&#x27;).trim(),error=content.querySelector(&#x27;#ed-category-error&#x27;);
     if(!name||name.length&gt;24){error.textContent=&#x27;请输入 1–24 个字的分类名称。&#x27;;return;}
     if([&#x27;全部&#x27;,&#x27;全部资料&#x27;,&#x27;待分类&#x27;,...categoryOptions].some(c=&gt;c.toLowerCase()===name.toLowerCase())){error.textContent=&#x27;此分类已存在，请使用其他名称。&#x27;;return;}
@@ -3968,7 +3985,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   ];
   function currentChatScope(){return JSON.stringify([role,...[&#x27;type&#x27;,&#x27;bu&#x27;,&#x27;security&#x27;,&#x27;source&#x27;,&#x27;status&#x27;].map(k=&gt;filter[k]||&#x27;&#x27;)]);}
   function resetChat(notice=&#x27;&#x27;){chatRequest++;chatBusy=0;cancelLiveModel();conversationReset();chatTurns=[];followupDraft=&#x27;&#x27;;chatScope=currentChatScope();chatNotice=notice;sourcePicked.clear();}
-  function syncChatScope(){const next=currentChatScope();if(chatScope&amp;&amp;chatScope!==next)resetChat(&#x27;查询范围或演示角色已变更，已开始新对话。&#x27;);chatScope=next;}
+  function syncChatScope(){const next=currentChatScope();if(chatScope&amp;&amp;chatScope!==next)resetChat(&#x27;资料范围或演示角色已变更，已开始新对话。&#x27;);chatScope=next;}
   function chatSourceValid(s){if(s.sessionAttachment)return conversationSourceValid(s);const a=find(s.id);return safe(a)&amp;&amp;!a.generated&amp;&amp;workspaceSourceAllowed(a)&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts)&amp;&amp;JSON.stringify(a.profile)===JSON.stringify(s.profile)&amp;&amp;a.url===s.url;}
   function chatTurnValid(t){return t.scope===currentChatScope()&amp;&amp;(t.sources.length&gt;0||t.provider===&#x27;openai&#x27;&amp;&amp;t.facts.length&gt;0)&amp;&amp;t.sources.every(chatSourceValid);}
   function chatTerms(q){return [&#x27;安装&#x27;,&#x27;接线&#x27;,&#x27;布线&#x27;,&#x27;电缆&#x27;,&#x27;接地&#x27;,&#x27;电源&#x27;,&#x27;供电&#x27;,&#x27;环境&#x27;,&#x27;危险区域&#x27;,&#x27;认证&#x27;].filter(k=&gt;q.includes(k)).map(k=&gt;k===&#x27;供电&#x27;?&#x27;电源&#x27;:k);}
@@ -4054,7 +4071,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     box.hidden=!visibleTurns.length;
     if(box.hidden){box.innerHTML=&#x27;&#x27;;return;}
-    box.innerHTML=`${filter.lookup?`&lt;div class=&quot;ed-lookup-summary&quot;&gt;&lt;strong&gt;查询结果&lt;/strong&gt;${link(&#x27;查看相关资料（&#x27;+eligibleList().length+&#x27;）&#x27;+icon(&#x27;arrow-down&#x27;),&#x27;workspace-go-results&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}&lt;section class=&quot;ed-conversation&quot;  aria-label=&quot;查询结果与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${visibleTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.uploadJobs&amp;&amp;modelCapabilities.enabled?&#x27;本地正文提取&#x27;:t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;添加附件&#x27;,&#x27;chat-upload&#x27;)}${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
+    box.innerHTML=`${filter.lookup?`&lt;div class=&quot;ed-lookup-summary&quot;&gt;&lt;strong&gt;对话记录&lt;/strong&gt;${link(&#x27;查看相关资料（&#x27;+eligibleList().length+&#x27;）&#x27;+icon(&#x27;arrow-down&#x27;),&#x27;workspace-go-results&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}&lt;section class=&quot;ed-conversation&quot;  aria-label=&quot;智库对话与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${visibleTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.uploadJobs&amp;&amp;modelCapabilities.enabled?&#x27;本地正文提取&#x27;:t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;添加附件&#x27;,&#x27;chat-upload&#x27;)}${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
     const thread=box.querySelector(&#x27;.ed-chat-thread&#x27;);thread.scrollTop=scrollTop;
     if(scroll){const last=thread.lastElementChild;if(last)thread.scrollTop+=last.getBoundingClientRect().top-thread.getBoundingClientRect().top;}
     if(focused){const input=box.querySelector(&#x27;[name=followup]&#x27;);input.focus({preventScroll:true});input.setSelectionRange(caret,caret);}
