@@ -2414,24 +2414,47 @@ html&gt;body{padding:0}&lt;/style&gt;
 #emerson-dam .ed-lookup-summary+.ed-conversation{margin-top:8px;height:min(510px,calc(var(--ed-host-viewport,100dvh) - 126px))}
 #emerson-dam .ed-query-actions .primary{min-width:84px}
 #emerson-dam .ed-query-key{max-width:min(245px,55%);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--ed-blue);background:var(--ed-blue-bg);padding:3px 8px;border-radius:4px;font-size:12px}
-#emerson-dam .ed-create-material{width:min(500px,calc(100% - 32px));top:clamp(16px,calc(var(--ed-host-viewport,100vh) * .5 - 255px),130px);background:var(--ed-panel)}
-#emerson-dam .ed-create-material [hidden]{display:none}
-#emerson-dam .ed-create-material .ed-dialog-body{display:grid;gap:16px}
-#emerson-dam .ed-create-material .ed-actions{justify-content:flex-end}
-#emerson-dam .ed-create-material .ed-error:empty{display:none}
-#emerson-dam .ed-create-material .ed-field+.ed-field{margin-top:12px}
-#emerson-dam .ed-create-modes{display:flex;gap:24px;border-bottom:1px solid var(--ed-line)}
-#emerson-dam .ed-create-modes button{cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:0 0 10px;color:var(--ed-muted);border:0;border-bottom:2px solid transparent;font-size:13px;background:none}
-#emerson-dam .ed-create-modes button[aria-pressed=true]{border-color:var(--ed-fill);color:var(--ed-orange);font-weight:600}
-#emerson-dam .ed-create-file{display:flex;cursor:pointer;width:100%;align-items:center;flex-direction:column;gap:5px;padding:24px 10px;background:var(--ed-nav);border:1px dashed var(--ed-line);border-radius:7px;text-align:center}
-#emerson-dam .ed-create-file:hover{border-color:var(--ed-blue)}
-#emerson-dam .ed-create-file svg{width:26px;height:26px;color:var(--ed-blue)}
-#emerson-dam .ed-create-file strong{font-size:14px;color:var(--ed-blue);margin:4px 0}
-#emerson-dam .ed-create-file span{color:var(--ed-muted);font-size:12px}
+#emerson-dam .ed-create-material{width:min(600px,calc(100% - 28px));top:clamp(12px,calc((var(--ed-host-viewport,100vh) - 590px)/2),130px);max-height:calc(var(--ed-host-viewport,100vh) - 24px);background:var(--ed-panel);overflow:hidden;box-shadow:0 12px 40px #12223924}
+#emerson-dam #ed-create-form{display:flex;flex-direction:column;max-height:calc(var(--ed-host-viewport,100vh) - 26px)}
+#emerson-dam .ed-create-material .ed-dialog-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding:20px 24px;overflow:auto}
+#emerson-dam .ed-create-material .ed-dialog-top{padding:16px 24px}
+#emerson-dam .ed-create-material .ed-field-label{font-weight:500;color:var(--ed-text);font-size:13px}
+#emerson-dam .ed-create-material .ed-field{min-width:0}
+#emerson-dam .ed-create-material textarea{resize:vertical;min-height:100px;line-height:1.6}
+#emerson-dam .ed-create-file{display:flex;cursor:pointer;width:100%;align-items:center;justify-content:center;gap:10px;min-height:72px;background:var(--ed-nav);border:1px dashed var(--ed-line);border-radius:6px;text-align:center}
+#emerson-dam .ed-create-file:hover,#emerson-dam .ed-create-file.dragging{border-color:var(--ed-blue);background:var(--ed-blue-bg)}
+#emerson-dam .ed-create-file svg{width:21px;height:21px;color:var(--ed-blue)}
+#emerson-dam .ed-create-file strong{color:var(--ed-blue);font-weight:500}
+#emerson-dam .ed-create-file span{color:var(--ed-muted);font-size:13px}
+#emerson-dam .ed-create-attachments:empty,#emerson-dam .ed-create-material .ed-error:empty{display:none}
+#emerson-dam .ed-create-attachment{display:grid;grid-template-columns:16px minmax(0,1fr) auto 24px;align-items:center;gap:9px;font-size:12px;padding:4px 6px;border-bottom:1px solid var(--ed-line);overflow-wrap:anywhere}
+#emerson-dam .ed-create-attachment small{color:var(--ed-muted)}
+#emerson-dam .ed-create-attachment button{display:grid;place-items:center;min-height:30px}
+#emerson-dam .ed-create-footer{border-top:1px solid var(--ed-line);padding:14px 24px}
+#emerson-dam .ed-create-bar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#emerson-dam .ed-create-bar .ed-sub{overflow-wrap:anywhere}
+#emerson-dam .ed-create-bar .ed-actions{flex:none}
+#emerson-dam .ed-create-bar button{min-width:72px}
+#emerson-dam .ed-create-footer .ed-error{margin:0 0 8px;overflow-wrap:anywhere;max-height:72px;overflow:auto}
+#emerson-dam .ed-created-file-list{padding:8px 12px;line-height:1.7;font-size:12px;overflow-wrap:anywhere;background:var(--ed-nav);margin-bottom:16px}
+@media(max-width:600px){
+ #emerson-dam .ed-create-material .ed-dialog-body,#emerson-dam .ed-create-material .ed-dialog-top,#emerson-dam .ed-create-footer{padding:14px}
+ #emerson-dam .ed-create-material .ed-dialog-body{gap:13px}
+ #emerson-dam .ed-create-bar{flex-direction:column;align-items:stretch;gap:8px}
+ #emerson-dam .ed-create-bar .ed-actions{justify-content:flex-end}
+ #emerson-dam .ed-library-toolbar .ed-actions{gap:6px}
+ #emerson-dam .ed-library-toolbar .ed-actions button{padding:7px 8px;gap:4px}
+}
 @media(max-width:480px){
- #emerson-dam .ed-query-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+ #emerson-dam .ed-query-actions{display:flex;justify-content:flex-end;gap:8px}
  #emerson-dam .ed-query-actions button{min-width:0;font-size:12px;padding:8px 7px}
  #emerson-dam .ed-lookup-summary+.ed-conversation{height:min(485px,calc(var(--ed-host-viewport,100dvh) - 84px))}
+}
+
+@media(max-width:410px){
+ #emerson-dam .ed-library-toolbar .ed-actions{display:flex;justify-content:space-between;width:100%}
+ #emerson-dam .ed-library-toolbar .ed-actions button{flex:1;padding:7px 3px}
+ #emerson-dam .ed-library-toolbar .ed-actions button svg{display:none}
 }
 
 #emerson-dam .ed-bulk-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
@@ -3461,6 +3484,32 @@ html&gt;body{padding:0}&lt;/style&gt;
     view=&#x27;assets&#x27;;uploadTasksOpen=!options.chat;bulkMessage=accepted.length?&#x27;已添加 &#x27;+accepted.length+&#x27; 份附件，将自动读取并分类。&#x27;:&#x27;&#x27;;if(duplicates)bulkMessage+=&#x27;已跳过 &#x27;+duplicates+&#x27; 份重复选择的附件（按路径、大小与修改时间判断）。&#x27;;
     if(content.querySelector(&#x27;dialog[open]&#x27;)||!content.querySelector(&#x27;#ed-workspace-list&#x27;))draw();else refreshWorkspaceData();if(!batchRunning)processBatch();
   }
+  // One material can combine authored text and several extracted files.
+  function saveCreatedMaterial(job){
+    job.index=batchJobs.length;
+    indexMaterial(job,job.index);
+    batchJobs.push(job);
+    clearLookup();
+    if(filter.type){filter.type=&#x27;&#x27;;syncChatScope();}
+    uploadTasksOpen=false;bulkMessage=&#x27;&#x27;;conversationRecentUploads=[];
+    const turn=conversationBeginUpload([job.index]);
+    turn.query=&#x27;新建智库资料《&#x27;+job.materialTitle+&#x27;》&#x27;;
+    job.chatTurn=turn.id;
+    conversationUploadUpdated(job);
+    refreshWorkspaceData();
+    toast(&#x27;资料已保存，可在列表中查看或提交审核。&#x27;);
+  }
+  function indexMaterial(j,jobIndex){
+    j.ruleVersion=rulesVersion;const match=classifyAttachment(j.materialTitle?j.materialTitle+&#x27; &#x27;+j.file:j.file,j.text);j.evidence=match.evidence;
+    const values=match.values,id=j.asset||allocateAssetId(),old=j.asset?find(id):null;
+    if(old&amp;&amp;![&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(old.status)){j.state=&#x27;review&#x27;;return;}
+    const before=auditSnapshot(old),version=(j.file.replace(/\.[^.]+$/,&#x27;&#x27;).replace(/_/g,&#x27; &#x27;)+&#x27; &#x27;+j.text).match(/\b(?:Rev[A-Za-z0-9.-]+|V\d+(?:\.\d+)*)\b/i)?.[0]||&#x27;V1.0&#x27;;
+    const record={id,title:j.materialTitle||j.file.replace(/\.[^.]+$/,&#x27;&#x27;),file:j.file,fileBytes:j.size,brand:values.brand.length===1?values.brand[0]:&#x27;&#x27;,bu:values.bu.join(&#x27;、&#x27;),bus:values.bu,product:values.product.join(&#x27;、&#x27;),products:values.product,type:values.type.length===1?values.type[0]:&#x27;&#x27;,lang:/[\u4e00-\u9fff]/.test(j.text)?&#x27;中文&#x27;:/[a-z]/i.test(j.text)?&#x27;英文&#x27;:&#x27;&#x27;,version,summary:j.text.length&gt;800?j.text.slice(0,799)+&#x27;…&#x27;:j.text,security:&#x27;&#x27;,source:&#x27;&#x27;,channels:[],status:&#x27;pending&#x27;,date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),owner:j.uploader===&#x27;admin&#x27;?&#x27;内容管理员&#x27;:&#x27;BU Marketing&#x27;,ownerRole:j.uploader||&#x27;bu&#x27;,history:old?.history||[],manual:true,models:conversationModels(j.file+&#x27; &#x27;+j.text),localParsed:!!j.local,batchKey:jobIndex,ruleVersion:rulesVersion,location:j.location||&#x27;固定演示样例&#x27;,classificationEvidence:j.evidence,excerpts:conversationTextExcerpts(j.text,j.location||&#x27;固定演示样例&#x27;)};
+    if(j.parts)record.attachmentCount=j.parts.length;
+    if(old)Object.assign(old,record);else assets.unshift(record);bulkAssetMap.set(id,old||record);
+    recordChange(j.materialTitle?&#x27;新建智库&#x27;:&#x27;附件读取与分类&#x27;,find(id),before,j.materialTitle?&#x27;资料已保存，包含 &#x27;+j.parts.length+&#x27; 份附件。&#x27;:j.local?&#x27;依据文件名和正文自动分类；公共信息支持批量设置。&#x27;:&#x27;固定演示样例分类。&#x27;);
+    j.asset=id;j.state=&#x27;review&#x27;;j.classification=match.reason;j.result=match.reason+(values.type.length===1?&#x27;；已自动归类，可批量提交。&#x27;:&#x27;；请在异常清单中批量指定分类。&#x27;);if(values.type.length===1)bulkPicked.add(id);
+  }
   async function processBatch(){
     if(batchRunning||role===&#x27;sales&#x27;)return;if(rulesDirty){toast(&#x27;请先确认并保存分类规则，再继续处理队列。&#x27;);return;}
     batchRunning=true;const run=++batchRun;let lastPaint=0;if(view===&#x27;assets&#x27;)refreshWorkspaceData();else draw();
@@ -3472,14 +3521,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         if(j.local){const result=await readAttachment(j.attachment,j);if(run!==batchRun)return;j.text=result.text;j.location=result.location;j.notes=result.notes||[];}
         else if(!j.text)throw new Error(&#x27;示例扫描件没有可读文本，需 OCR 或人工补录。&#x27;);
         if(run!==batchRun)return;
-        j.ruleVersion=rulesVersion;const match=classifyAttachment(j.file,j.text);j.evidence=match.evidence;
-        const values=match.values,id=j.asset||allocateAssetId(),old=j.asset?find(id):null;
-        if(old&amp;&amp;![&#x27;pending&#x27;,&#x27;rejected&#x27;].includes(old.status)){j.state=&#x27;review&#x27;;continue;}
-        const before=auditSnapshot(old),version=(j.file.replace(/\.[^.]+$/,&#x27;&#x27;).replace(/_/g,&#x27; &#x27;)+&#x27; &#x27;+j.text).match(/\b(?:Rev[A-Za-z0-9.-]+|V\d+(?:\.\d+)*)\b/i)?.[0]||&#x27;V1.0&#x27;;
-        const record={id,title:j.file.replace(/\.[^.]+$/,&#x27;&#x27;),file:j.file,fileBytes:j.size,brand:values.brand.length===1?values.brand[0]:&#x27;&#x27;,bu:values.bu.join(&#x27;、&#x27;),bus:values.bu,product:values.product.join(&#x27;、&#x27;),products:values.product,type:values.type.length===1?values.type[0]:&#x27;&#x27;,lang:/[\u4e00-\u9fff]/.test(j.text)?&#x27;中文&#x27;:/[a-z]/i.test(j.text)?&#x27;英文&#x27;:&#x27;&#x27;,version,summary:j.text.length&gt;800?j.text.slice(0,799)+&#x27;…&#x27;:j.text,security:&#x27;&#x27;,source:&#x27;&#x27;,channels:[],status:&#x27;pending&#x27;,date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),owner:j.uploader===&#x27;admin&#x27;?&#x27;内容管理员&#x27;:&#x27;BU Marketing&#x27;,ownerRole:j.uploader||&#x27;bu&#x27;,history:old?.history||[],manual:true,models:conversationModels(j.file+&#x27; &#x27;+j.text),localParsed:!!j.local,batchKey:jobIndex,ruleVersion:rulesVersion,location:j.location||&#x27;固定演示样例&#x27;,classificationEvidence:j.evidence,excerpts:conversationTextExcerpts(j.text,j.location||&#x27;固定演示样例&#x27;)};
-        if(old)Object.assign(old,record);else assets.unshift(record);bulkAssetMap.set(id,old||record);
-        recordChange(&#x27;附件读取与分类&#x27;,find(id),before,j.local?&#x27;依据文件名和正文自动分类；公共信息支持批量设置。&#x27;:&#x27;固定演示样例分类。&#x27;);
-        j.asset=id;j.state=&#x27;review&#x27;;j.classification=match.reason;j.result=match.reason+(values.type.length===1?&#x27;；已自动归类，可批量提交。&#x27;:&#x27;；请在异常清单中批量指定分类。&#x27;);if(values.type.length===1)bulkPicked.add(id);
+        indexMaterial(j,jobIndex);
       }catch(e){if(run!==batchRun)return;j.state=&#x27;failed&#x27;;j.result=e.name===&#x27;PasswordException&#x27;?&#x27;附件已加密，请先解密或手工补录。&#x27;:/^Invalid PDF|Invalid or corrupted|End of data|Can&#x27;t find end/.test(e.message)?&#x27;附件损坏或格式不正确，请重新选择或手工补录。&#x27;:e.message||&#x27;未能读取附件，请检查格式后重试。&#x27;;}
       conversationUploadUpdated(j);
       if(Date.now()-lastPaint&gt;200&amp;&amp;view===&#x27;assets&#x27;){refreshWorkspaceData();lastPaint=Date.now();}
@@ -3662,7 +3704,6 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入你的问题，例如「1700 变送器如何接线？」&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;
         &lt;/label&gt;
         &lt;div class=&quot;ed-query-actions&quot;&gt;
-          ${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;)+&#x27;新建&#x27;,&#x27;workspace-create&#x27;,false,&#x27;aria-haspopup=&quot;dialog&quot; title=&quot;从附件或文字新建资料&quot;&#x27;):&#x27;&#x27;}
           &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;${icon(&#x27;send&#x27;)}发送&lt;/button&gt;
           ${button(&#x27;清空对话&#x27;,&#x27;workspace-reset&#x27;,false,&#x27;title=&quot;清空本次对话，保留资料和查询条件&quot;&#x27;)}
         &lt;/div&gt;
@@ -3671,58 +3712,126 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;/form&gt;`;
   }
   function openMaterialCreator(){
-    if(chatBusy){toast(&#x27;请等本次回答结束，或先停止回答。&#x27;);return;}
     const dlg=document.createElement(&#x27;dialog&#x27;);
     dlg.className=&#x27;ed-workspace-dialog ed-create-material&#x27;;
     dlg.setAttribute(&#x27;aria-labelledby&#x27;,&#x27;ed-create-title&#x27;);
-    dlg.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;h2 id=&quot;ed-create-title&quot;&gt;新建资料&lt;/h2&gt;
-      &lt;button type=&quot;button&quot; class=&quot;ed-link&quot; data-create-close aria-label=&quot;关闭&quot;&gt;${icon(&#x27;x&#x27;)}&lt;/button&gt;&lt;/div&gt;
+    dlg.innerHTML=`&lt;form id=&quot;ed-create-form&quot; novalidate&gt;
+      &lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;h2 id=&quot;ed-create-title&quot;&gt;新建智库&lt;/h2&gt;
+        &lt;button type=&quot;button&quot; class=&quot;ed-link&quot; data-create-close aria-label=&quot;关闭&quot;&gt;${icon(&#x27;x&#x27;)}&lt;/button&gt;
+      &lt;/div&gt;
       &lt;div class=&quot;ed-dialog-body&quot;&gt;
-        &lt;div class=&quot;ed-create-modes&quot;&gt;
-          &lt;button type=&quot;button&quot; data-create-mode=&quot;file&quot; aria-pressed=&quot;true&quot;&gt;${icon(&#x27;paperclip&#x27;)}上传附件&lt;/button&gt;
-          &lt;button type=&quot;button&quot; data-create-mode=&quot;text&quot; aria-pressed=&quot;false&quot;&gt;${icon(&#x27;file-text&#x27;)}录入文字&lt;/button&gt;
+        &lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;资料名称&#x27;,true)}
+          &lt;input name=&quot;title&quot; required maxlength=&quot;100&quot; placeholder=&quot;请输入资料名称&quot; autocomplete=&quot;off&quot; autofocus&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;资料内容&#x27;)}
+          &lt;textarea name=&quot;body&quot; rows=&quot;5&quot; maxlength=&quot;200000&quot; placeholder=&quot;请输入或粘贴资料内容，也可上传附件自动提取正文&quot;&gt;&lt;/textarea&gt;
+        &lt;/label&gt;
+        &lt;div class=&quot;ed-field&quot;&gt;
+          &lt;span class=&quot;ed-field-label&quot; id=&quot;ed-create-files-label&quot;&gt;上传附件&lt;/span&gt;
+          &lt;input hidden type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; aria-labelledby=&quot;ed-create-files-label&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;ed-create-file&quot;&gt;${icon(&#x27;upload-cloud&#x27;)}&lt;span&gt;&lt;strong&gt;选择文件&lt;/strong&gt; 或拖拽到此处&lt;/span&gt;&lt;/button&gt;
+          &lt;span class=&quot;ed-sub&quot;&gt;支持图片、PDF、Word、PPT、TXT、音频和视频。最多 20 份，单份不超过 30 MB。&lt;/span&gt;
+          &lt;div class=&quot;ed-create-attachments&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
-        &lt;div data-create-panel=&quot;file&quot;&gt;
-          &lt;button type=&quot;button&quot; class=&quot;ed-create-file&quot;&gt;${icon(&#x27;upload-cloud&#x27;)}&lt;strong&gt;选择附件并解析&lt;/strong&gt;&lt;span&gt;支持图片、PDF、Word、PPT、TXT、音频和视频&lt;/span&gt;&lt;span&gt;每次最多选择 20 份，单份不超过 30 MB&lt;/span&gt;&lt;/button&gt;
-          &lt;input hidden type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; aria-label=&quot;选择新建资料的附件&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ed-create-footer&quot;&gt;
+        &lt;div class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;ed-create-bar&quot;&gt;
+          &lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;资料内容和附件至少填写一项，保存后自动分类。&lt;/span&gt;
+          &lt;div class=&quot;ed-actions&quot;&gt;&lt;button type=&quot;button&quot; data-create-close class=&quot;ed-button&quot;&gt;取消&lt;/button&gt;
+            &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; data-create-save class=&quot;ed-button primary&quot;&gt;保存&lt;/button&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
-        &lt;form data-create-panel=&quot;text&quot; hidden&gt;
-          &lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;资料名称&#x27;,true)}&lt;input name=&quot;title&quot; maxlength=&quot;100&quot; placeholder=&quot;填写资料名称&quot;&gt;&lt;/label&gt;
-          &lt;label class=&quot;ed-field&quot;&gt;${label(&#x27;正文&#x27;,true)}&lt;textarea name=&quot;body&quot; maxlength=&quot;200000&quot; rows=&quot;5&quot; placeholder=&quot;输入或粘贴资料正文&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
-        &lt;/form&gt;
-        &lt;p class=&quot;ed-sub&quot;&gt;系统会根据名称和正文自动分类。新资料保存为待提交，公开资料审核通过后可用于公共问答。&lt;/p&gt;
-        &lt;p role=&quot;alert&quot; class=&quot;ed-error&quot;&gt;&lt;/p&gt;
-        &lt;div class=&quot;ed-actions&quot;&gt;&lt;button type=&quot;button&quot; data-create-close class=&quot;ed-button&quot;&gt;取消&lt;/button&gt;
-        &lt;button type=&quot;button&quot; data-create-save class=&quot;ed-button primary&quot; hidden&gt;新建资料&lt;/button&gt;&lt;/div&gt;
-      &lt;/div&gt;`;
-    const picker=dlg.querySelector(&#x27;input[type=file]&#x27;),form=dlg.querySelector(&#x27;form&#x27;),save=dlg.querySelector(&#x27;[data-create-save]&#x27;),error=dlg.querySelector(&#x27;.ed-error&#x27;);
-    for(const tab of dlg.querySelectorAll(&#x27;[data-create-mode]&#x27;))tab.onclick=()=&gt;{
-      const mode=tab.dataset.createMode;
-      for(const item of dlg.querySelectorAll(&#x27;[data-create-mode]&#x27;))item.setAttribute(&#x27;aria-pressed&#x27;,String(item===tab));
-      for(const panel of dlg.querySelectorAll(&#x27;[data-create-panel]&#x27;))panel.hidden=panel.dataset.createPanel!==mode;
-      save.hidden=mode!==&#x27;text&#x27;;error.textContent=&#x27;&#x27;;
-      if(mode===&#x27;text&#x27;)form.elements.title.focus();
+      &lt;/div&gt;
+    &lt;/form&gt;`;
+    const form=dlg.querySelector(&#x27;form&#x27;),title=form.elements.namedItem(&#x27;title&#x27;),body=form.elements.namedItem(&#x27;body&#x27;);
+    const picker=form.querySelector(&#x27;input[type=file]&#x27;),drop=form.querySelector(&#x27;.ed-create-file&#x27;),list=form.querySelector(&#x27;.ed-create-attachments&#x27;);
+    const save=form.querySelector(&#x27;[data-create-save]&#x27;),error=form.querySelector(&#x27;[role=alert]&#x27;),status=form.querySelector(&#x27;[role=status]&#x27;);
+    const hint=status.textContent,files=[],parsed=new Map();
+    let saving=false,autoName=&#x27;&#x27;;
+    const updateFiles=()=&gt;{
+      if(!title.value.trim()||title.value===autoName){
+        autoName=(files[0]?.name||&#x27;&#x27;).replace(/\.[^.]+$/,&#x27;&#x27;).slice(0,100);
+        title.value=autoName;
+      }
+      list.innerHTML=files.map((file,i)=&gt;`&lt;div class=&quot;ed-create-attachment&quot;&gt;
+        ${icon(&#x27;paperclip&#x27;)}&lt;span&gt;${esc(file.name)}&lt;/span&gt;
+        &lt;small&gt;${file.size&gt;=1048576?(file.size/1048576).toFixed(1)+&#x27; MB&#x27;:Math.ceil(file.size/1024)+&#x27; KB&#x27;}&lt;/small&gt;
+        &lt;button type=&quot;button&quot; class=&quot;ed-link&quot; data-remove-file=&quot;${i}&quot; aria-label=&quot;移除 ${esc(file.name)}&quot;&gt;${icon(&#x27;x&#x27;)}&lt;/button&gt;
+      &lt;/div&gt;`).join(&#x27;&#x27;);
+      symbols();
+    };
+    const addFiles=incoming=&gt;{
+      if(saving)return;
+      error.textContent=&#x27;&#x27;;
+      for(const f of incoming){
+        if(files.length&gt;=20){error.textContent=&#x27;一次最多添加 20 份附件。&#x27;;break;}
+        if(files.some(x=&gt;x.name===f.name&amp;&amp;x.size===f.size&amp;&amp;x.lastModified===f.lastModified))continue;
+        if(!attachmentAccept.split(&#x27;,&#x27;).some(ext=&gt;f.name.toLowerCase().endsWith(ext))){error.textContent=&#x27;暂不支持此文件格式，已跳过 &#x27;+f.name;continue;}
+        if(!f.size||f.size&gt;30*1048576){error.textContent=f.name+(!f.size?&#x27; 是空文件。&#x27;:&#x27; 超过 30 MB，请拆分后上传。&#x27;);continue;}
+        files.push(f);
+      }
+      updateFiles();
+    };
+    list.onclick=e=&gt;{
+      const remove=e.target.closest(&#x27;[data-remove-file]&#x27;);
+      if(!remove||saving)return;
+      const [file]=files.splice(Number(remove.dataset.removeFile),1);
+      parsed.delete(file);error.textContent=&#x27;&#x27;;updateFiles();
     };
     for(const close of dlg.querySelectorAll(&#x27;[data-create-close]&#x27;))close.onclick=()=&gt;dlg.close();
-    const create=files=&gt;{
-      if(!files.length)return;
-      if(files.length&gt;20){error.textContent=&#x27;一次可选择 20 份附件。更多资料请使用批量上传。&#x27;;return;}
-      dlg.close();dlg.remove();
-      attachToConversation(files);
-    };
-    dlg.querySelector(&#x27;.ed-create-file&#x27;).onclick=()=&gt;picker.click();
-    picker.onchange=()=&gt;create([...picker.files]);
-    form.onsubmit=e=&gt;{
-      e.preventDefault();
-      const title=form.elements.title.value.trim(),body=form.elements.body.value.trim();
-      if(!title||!body){
-        error.textContent=&#x27;请填写资料名称和正文。&#x27;;
-        (title?form.elements.body:form.elements.title).focus();return;
-      }
-      create([new File([body],title.replace(/\.txt$/i,&#x27;&#x27;)+&#x27;.txt&#x27;,{type:&#x27;text/plain&#x27;})]);
-    };
-    save.onclick=()=&gt;form.dispatchEvent(new Event(&#x27;submit&#x27;,{bubbles:true,cancelable:true}));
     dlg.onclose=()=&gt;dlg.remove();
+    drop.onclick=()=&gt;picker.click();
+    picker.onchange=()=&gt;{addFiles(picker.files);picker.value=&#x27;&#x27;;};
+    drop.ondragover=e=&gt;{e.preventDefault();drop.classList.add(&#x27;dragging&#x27;);};
+    drop.ondragleave=()=&gt;drop.classList.remove(&#x27;dragging&#x27;);
+    drop.ondrop=e=&gt;{e.preventDefault();drop.classList.remove(&#x27;dragging&#x27;);addFiles(e.dataTransfer.files);};
+    form.onpaste=e=&gt;{
+      const images=[...e.clipboardData.files].filter(f=&gt;imageType.test(f.name));
+      if(images.length){e.preventDefault();addFiles(images);}
+    };
+    const setBusy=on=&gt;{
+      saving=on;title.readOnly=body.readOnly=on;
+      for(const b of [save,drop,picker,...list.querySelectorAll(&#x27;button&#x27;)])b.disabled=on;
+      save.textContent=on?&#x27;保存中…&#x27;:&#x27;保存&#x27;;
+      if(!on)status.textContent=hint;
+    };
+    form.onsubmit=async e=&gt;{
+      e.preventDefault();if(saving||!dlg.open||role===&#x27;sales&#x27;)return;
+      const name=title.value.trim(),text=body.value.trim();
+      error.textContent=&#x27;&#x27;;
+      if(!name){error.textContent=&#x27;请填写资料名称。&#x27;;title.focus();return;}
+      if(!text&amp;&amp;!files.length){error.textContent=&#x27;请填写资料内容或上传附件。&#x27;;body.focus();return;}
+      const size=new Blob([text]).size+files.reduce((n,f)=&gt;n+f.size,0);
+      if(liveBatchCount()&gt;=10000||batchJobs.reduce((n,j)=&gt;n+(j.size||0),size)&gt;150*1048576){
+        error.textContent=&#x27;本次演示最多保存 10,000 条资料，合计不超过 150 MB。&#x27;;return;
+      }
+      setBusy(true);
+      try{
+        for(const [index,file] of files.entries()){
+          if(parsed.has(file))continue;
+          const prefix=&#x27;正在解析 &#x27;+(index+1)+&#x27; / &#x27;+files.length+&#x27; · &#x27;;
+          status.textContent=prefix+file.name;
+          try{
+            const result=await readAttachment(file,{set stage(value){status.textContent=prefix+value;}});
+            if(!dlg.open||!dlg.isConnected)return;
+            parsed.set(file,result);
+          }catch(err){
+            error.textContent=file.name+&#x27; 解析失败。&#x27;+err.message+&#x27; 可移除后重试。&#x27;;return;
+          }
+        }
+        if(!dlg.open||!dlg.isConnected)return;
+        const parts=files.map(file=&gt;({file,...parsed.get(file)}));
+        const combined=[text,...parts.map((part,i)=&gt;&#x27;【附件 &#x27;+(i+1)+&#x27; · &#x27;+part.file.name+&#x27;】\n&#x27;+part.text)].filter(Boolean).join(&#x27;\n\n&#x27;);
+        if(combined.length&gt;200000){error.textContent=&#x27;正文与附件解析内容合计超过 20 万字符，请拆分为多条资料。&#x27;;return;}
+        const job={materialTitle:name,body:text,parts,size,local:true,uploader:role,
+          file:files.map(f=&gt;f.name).join(&#x27;、&#x27;)||&#x27;文字录入&#x27;,text:combined,
+          notes:parts.flatMap(p=&gt;(p.notes||[]).map(note=&gt;p.file.name+&#x27; · &#x27;+note)),
+          location:[text?&#x27;资料内容&#x27;:&#x27;&#x27;,files.length?files.length+&#x27; 份附件&#x27;:&#x27;&#x27;].filter(Boolean).join(&#x27; · &#x27;)};
+        saveCreatedMaterial(job);
+        dlg.close();dlg.remove();
+      }finally{if(dlg.open)setBusy(false);}
+    };
     content.append(dlg);symbols();dlg.showModal();
     window.parent.postMessage({type:&#x27;emerson-dialog-open&#x27;},&#x27;*&#x27;);
   }
@@ -3766,7 +3875,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderWorkspace(){
     const work=content.querySelector(&#x27;#ed-work&#x27;);
     content.querySelector(&#x27;[data-action=review-inbox]&#x27;)?.closest(&#x27;.ed-note&#x27;)?.remove();
-    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库对话&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;向智库提问，或根据对话内容生成 PPT、图文和产品说明书。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div&gt;&lt;h2&gt;AI 智库对话&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;向智库提问，或根据对话内容生成 PPT、图文和产品说明书。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;)+&#x27;新建智库&#x27;,&#x27;workspace-create&#x27;,true,&#x27;aria-haspopup=&quot;dialog&quot;&#x27;)+button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
     refreshWorkspaceData();
   }
   // Keep ids stable for citations, change logs and simultaneous batch imports.
@@ -3784,9 +3893,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     const actions=role===&#x27;sales&#x27;?&#x27;&#x27;:`&lt;td data-label=&quot;操作&quot;&gt;&lt;div class=&quot;ed-row-actions&quot;&gt;${link(&#x27;编辑&#x27;,&#x27;workspace-edit&#x27;,attr)}${link(&#x27;删除&#x27;,&#x27;workspace-delete&#x27;,attr)}&lt;/div&gt;&lt;/td&gt;`;
     return `&lt;tr data-asset=&quot;${a.id}&quot;&gt;
       ${role===&#x27;admin&#x27;?`&lt;td class=&quot;ed-selection&quot;&gt;&lt;input type=&quot;checkbox&quot; data-select=&quot;${a.id}&quot; aria-label=&quot;选择 ${esc(a.title)}&quot; ${selected.has(a.id)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/td&gt;`:&#x27;&#x27;}
-      &lt;td class=&quot;ed-title-cell&quot;&gt;&lt;div class=&quot;ed-name&quot;&gt;&lt;span class=&quot;ed-file ${a.type===&#x27;微信文章&#x27;?&#x27;article&#x27;:&#x27;&#x27;}&quot;&gt;${esc(a.file.split(&#x27;.&#x27;).pop().toUpperCase().slice(0,4))}&lt;/span&gt;
+      &lt;td class=&quot;ed-title-cell&quot;&gt;&lt;div class=&quot;ed-name&quot;&gt;&lt;span class=&quot;ed-file ${a.type===&#x27;微信文章&#x27;?&#x27;article&#x27;:&#x27;&#x27;}&quot;&gt;${a.attachmentCount===0?&#x27;TXT&#x27;:a.attachmentCount&gt;1?icon(&#x27;files&#x27;):esc(a.file.split(&#x27;.&#x27;).pop().toUpperCase().slice(0,4))}&lt;/span&gt;
         &lt;div&gt;${link(esc(a.title),&#x27;detail&#x27;,attr)}${a.parentId?&#x27; &lt;span class=&quot;ed-tag&quot;&gt;修订稿&lt;/span&gt;&#x27;:&#x27;&#x27;}
-          &lt;div class=&quot;ed-meta ed-file-reading&quot;&gt;&lt;span&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${esc(a.file)}&lt;/span&gt;${reading}${chat}&lt;/div&gt;
+          &lt;div class=&quot;ed-meta ed-file-reading&quot;&gt;&lt;span&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${a.attachmentCount&gt;1?a.attachmentCount+&#x27; 份附件&#x27;:esc(a.file)}&lt;/span&gt;${reading}${chat}&lt;/div&gt;
         &lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
       &lt;td data-label=&quot;分类&quot;&gt;&lt;span class=&quot;ed-tag ${a.type?&#x27;blue&#x27;:&#x27;wait&#x27;}&quot;&gt;${esc(a.type||&#x27;待分类&#x27;)}&lt;/span&gt;&lt;/td&gt;
       &lt;td data-label=&quot;品牌 / BU&quot;&gt;${esc(a.brand||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;p class=&quot;ed-meta&quot;&gt;${esc(a.bu||(a.batchKey!==undefined?&#x27;未识别（选填）&#x27;:&#x27;待补充&#x27;))}&lt;/p&gt;&lt;/td&gt;
@@ -3799,7 +3908,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderWorkspaceTable(){
     const box=content.querySelector(&#x27;#ed-workspace-list&#x27;);if(!box)return;
     const allRows=eligibleList(),total=allRows.length,pages=Math.max(1,Math.ceil(total/25));workspacePage=Math.min(workspacePage,pages);const rows=allRows.slice((workspacePage-1)*25,workspacePage*25);
-    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${filter.lookup?&#x27;相关资料&#x27;:esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;${filter.lookup?`&lt;span class=&quot;ed-query-key&quot; title=&quot;${esc(filter.lookup.query)}&quot;&gt;${esc(filter.lookup.query)}&lt;/span&gt;`:&#x27;&#x27;}&lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;${filter.lookup?link(&#x27;返回资料列表&#x27;,&#x27;workspace-clear-lookup&#x27;):&#x27;&#x27;}&lt;form id=&quot;ed-library-filter&quot;  class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;查询资料&quot; placeholder=&quot;${filter.lookup?&#x27;在相关资料中查询&#x27;:&#x27;输入资料名称或关键词&#x27;}&quot;  value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;${icon(&#x27;search&#x27;)}查询&lt;/button&gt;${filter.q?button(&#x27;重置&#x27;,&#x27;workspace-keyword-reset&#x27;):&#x27;&#x27;}&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col&gt;&lt;col style=&quot;width:12%&quot;&gt;&lt;col style=&quot;width:16%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:106px&quot;&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;col style=&quot;width:104px&quot;&gt;&#x27;}&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;安全等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;审核状态&lt;/th&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;th&gt;操作&lt;/th&gt;&#x27;}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(workspaceRow).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;${filter.lookup?&#x27;未找到匹配资料&#x27;:&#x27;当前分类或条件下没有资料&#x27;}&lt;/h3&gt;&lt;p&gt;${filter.lookup?&#x27;请尝试其他资料名、型号或关键词。&#x27;:&#x27;调整查询条件，或上传资料后核对分类。&#x27;}&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(&#x27;新建资料&#x27;,&#x27;workspace-empty-create&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
+    box.innerHTML=`&lt;section class=&quot;ed-panel&quot; aria-label=&quot;内容资产列表&quot;&gt;&lt;div class=&quot;ed-list-caption&quot;&gt;&lt;strong&gt;${filter.lookup?&#x27;相关资料&#x27;:esc(filter.type||&#x27;全部资料&#x27;)}&lt;/strong&gt;${filter.lookup?`&lt;span class=&quot;ed-query-key&quot; title=&quot;${esc(filter.lookup.query)}&quot;&gt;${esc(filter.lookup.query)}&lt;/span&gt;`:&#x27;&#x27;}&lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;${total} 条结果${filter.q?&#x27; · 关键词：&#x27;+esc(filter.q):&#x27;&#x27;}&lt;/span&gt;${filter.lookup?link(&#x27;返回资料列表&#x27;,&#x27;workspace-clear-lookup&#x27;):&#x27;&#x27;}&lt;form id=&quot;ed-library-filter&quot;  class=&quot;ed-library-filter&quot;&gt;&lt;input name=&quot;keyword&quot; aria-label=&quot;查询资料&quot; placeholder=&quot;${filter.lookup?&#x27;在相关资料中查询&#x27;:&#x27;输入资料名称或关键词&#x27;}&quot;  value=&quot;${esc(filter.q||&#x27;&#x27;)}&quot;&gt;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button&quot;&gt;${icon(&#x27;search&#x27;)}查询&lt;/button&gt;${filter.q?button(&#x27;重置&#x27;,&#x27;workspace-keyword-reset&#x27;):&#x27;&#x27;}&lt;/form&gt;&lt;/div&gt;&lt;div id=&quot;ed-batch&quot;&gt;&lt;/div&gt;${rows.length?`&lt;table class=&quot;ed-table ed-workspace-table&quot;&gt;&lt;colgroup&gt;${role===&#x27;admin&#x27;?&#x27;&lt;col style=&quot;width:32px&quot;&gt;&#x27;:&#x27;&#x27;}&lt;col&gt;&lt;col style=&quot;width:12%&quot;&gt;&lt;col style=&quot;width:16%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:10%&quot;&gt;&lt;col style=&quot;width:106px&quot;&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;col style=&quot;width:104px&quot;&gt;&#x27;}&lt;/colgroup&gt;&lt;thead&gt;&lt;tr&gt;${role===&#x27;admin&#x27;?&#x27;&lt;th&gt;&lt;input id=&quot;ed-select-all&quot; type=&quot;checkbox&quot; aria-label=&quot;选择全部筛选结果，包含其他页&quot;&gt;&lt;/th&gt;&#x27;:&#x27;&#x27;}&lt;th&gt;内容名称 / 版本&lt;/th&gt;&lt;th&gt;分类&lt;/th&gt;&lt;th&gt;品牌 / 业务单元&lt;/th&gt;&lt;th&gt;安全等级&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;审核状态&lt;/th&gt;${role===&#x27;sales&#x27;?&#x27;&#x27;:&#x27;&lt;th&gt;操作&lt;/th&gt;&#x27;}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(workspaceRow).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`:`&lt;div class=&quot;ed-empty&quot;&gt;&lt;h3&gt;${filter.lookup?&#x27;未找到匹配资料&#x27;:&#x27;当前分类或条件下没有资料&#x27;}&lt;/h3&gt;&lt;p&gt;${filter.lookup?&#x27;请尝试其他资料名、型号或关键词。&#x27;:&#x27;调整查询条件，或上传资料后核对分类。&#x27;}&lt;/p&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(&#x27;新建智库&#x27;,&#x27;workspace-empty-create&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}&lt;div class=&quot;ed-table-foot&quot;&gt;&lt;span&gt;共 ${total} 条资料${role===&#x27;sales&#x27;?&#x27; · 仅可对外取用的当前版本&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;上一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage-1}&quot; ${workspacePage===1?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;span&gt;第 ${workspacePage} / ${pages} 页 · 每页 25 份&lt;/span&gt;${button(&#x27;下一页&#x27;,&#x27;workspace-page&#x27;,false,`data-page=&quot;${workspacePage+1}&quot; ${workspacePage===pages?&#x27;disabled&#x27;:&#x27;&#x27;}`)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
     updateBatch();
   }
   function renderWorkspaceUploads(){
@@ -3853,7 +3962,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const revisions=assets.some(item=&gt;item.parentId===a.id);
     dlg.innerHTML=`&lt;h2 id=&quot;ed-delete-title&quot;&gt;确认删除资料？&lt;/h2&gt;
       &lt;div id=&quot;ed-delete-desc&quot;&gt;&lt;strong&gt;${esc(a.title)}&lt;/strong&gt;
-      &lt;p class=&quot;ed-sub&quot;&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${esc(a.file)}&lt;/p&gt;
+      &lt;p class=&quot;ed-sub&quot;&gt;${esc(a.version||&#x27;版本待补充&#x27;)} · ${a.attachmentCount&gt;1?a.attachmentCount+&#x27; 份附件&#x27;:esc(a.file)}&lt;/p&gt;
       &lt;p&gt;将从本次智库列表中移除这份资料，保留修改日志。${linked?&#x27;关联的演示同步记录和排期也会移除。&#x27;:&#x27;&#x27;}${revisions?&#x27;已有修订稿将作为独立资料保留。&#x27;:&#x27;&#x27;}电脑上的原文件不受影响。&lt;/p&gt;&lt;/div&gt;
       &lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;取消&#x27;,&#x27;workspace-delete-cancel&#x27;,false,&#x27;autofocus&#x27;)}${button(&#x27;确认删除&#x27;,&#x27;workspace-delete-confirm&#x27;)}&lt;/div&gt;`;
     content.append(dlg);
@@ -4169,8 +4278,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     const long=j.text.length&gt;260;
     const meta={分类:a.type||&#x27;待分类&#x27;,品牌:a.brand||&#x27;未识别&#x27;,型号:a.models?.join(&#x27;、&#x27;)||&#x27;未识别&#x27;,业务单元:a.bu||&#x27;未识别&#x27;,产品线:a.product||&#x27;未识别&#x27;,语言:a.lang,版本:a.version};
     dialog.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;strong&gt;解析结果&lt;/strong&gt;&lt;button type=&quot;button&quot; class=&quot;ed-button&quot; data-close-reading&gt;关闭&lt;/button&gt;&lt;/div&gt;
-      &lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;h2&gt;${esc(a.file)}&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;${esc(j.location)} · ${j.text.length.toLocaleString()} 字&lt;/p&gt;
+      &lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;h2&gt;${esc(j.materialTitle?a.title:a.file)}&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;${esc(j.location)} · ${j.text.length.toLocaleString()} 字&lt;/p&gt;
       &lt;dl class=&quot;ed-parsed-fields&quot;&gt;${Object.entries(meta).map(([k,v])=&gt;&#x27;&lt;div&gt;&lt;dt&gt;&#x27;+k+&#x27;&lt;/dt&gt;&lt;dd&gt;&#x27;+esc(v)+&#x27;&lt;/dd&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}&lt;/dl&gt;
+      ${j.parts?.length?`&lt;div class=&quot;ed-created-file-list&quot;&gt;${j.parts.map(part=&gt;`&lt;div&gt;${esc(part.file.name)} · ${esc(part.location)}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}
       ${j.notes?.length?&#x27;&lt;p class=&quot;ed-note warning&quot;&gt;&#x27;+esc(j.notes.join(&#x27; &#x27;))+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;}
       &lt;div class=&quot;ed-section-title&quot;&gt;&lt;strong&gt;解析正文&lt;/strong&gt;${long?&#x27;&lt;button type=&quot;button&quot; class=&quot;ed-button&quot; aria-expanded=&quot;false&quot; data-read-all&gt;展开全文&lt;/button&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;ed-parsed-body&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;
       &lt;details&gt;&lt;summary&gt;查看提取依据&lt;/summary&gt;${(j.evidence||[]).map(e=&gt;&#x27;&lt;p&gt;&#x27;+esc(e.origin)+&#x27;命中“&#x27;+esc(e.keyword)+&#x27;” → &#x27;+esc(ruleFields[e.field])+&#x27;：&#x27;+esc(e.value)+&#x27;&lt;/p&gt;&#x27;).join(&#x27;&#x27;)}&lt;p&gt;${esc(j.classification||&#x27;按正文整理&#x27;)}&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;`;
