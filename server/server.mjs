@@ -34,7 +34,7 @@ export function createDemoServer({env=process.env,fetchImpl=fetch}={}){
         const id=randomBytes(32).toString('hex');sessions.set(id,{expires:now+8*3600000,requests:[],active:0});
         const secure=req.socket.encrypted||req.headers['x-forwarded-proto']==='https';res.writeHead(303,{Location:'/', 'Set-Cookie':`emerson_session=${id}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${secure?'; Secure':''}`});return res.end();
       }
-      if(/^\/media\/(ocr|speech)-1-[0-9]+\.bin$/.test(path)&&req.method==='GET'){
+      if(/^\/media\/(?:(?:ocr|speech)-1-[0-9]+|(?:pdfreader|pdfwriter|slides|examples)-[0-9a-f]{16})\.bin$/.test(path)&&req.method==='GET'){
         if(configured&&!authenticated)return send(401,{error:'请先登录。'});
         try{const data=await readFile(resolve(root,path.slice(1)));res.writeHead(200,{'Content-Type':'application/octet-stream','Cache-Control':'private, max-age=86400'});res.end(data);return;}
         catch{return send(404,{error:'识别资源不存在。'});}
