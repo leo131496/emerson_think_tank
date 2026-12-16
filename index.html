@@ -2807,18 +2807,11 @@ html&gt;body{padding:0}&lt;/style&gt;
 #emerson-dam .ed-store{gap:2px;font-size:12px;background:transparent;border:none;color:#536981;padding:4px 0}
 #emerson-dam .ed-store:hover{color:var(--ed-blue);text-decoration:underline}
 #emerson-dam .ed-store svg{width:14px;height:14px}
-#emerson-dam .ed-workspace-query-row{display:flex;align-items:stretch;flex-direction:column;gap:0;border:1px solid #c3d3e1;border-radius:7px;background:#fff;padding:9px 12px}
-#emerson-dam .ed-workspace-query-row:focus-within{border-color:#3774a0;box-shadow:0 0 0 2px #e6f1fa}
-#emerson-dam .ed-workspace-query-row textarea,#emerson-dam .ed-workspace-query-row textarea:focus{padding:0;min-height:44px;border:0;outline:none;box-shadow:none}
-#emerson-dam .ed-query-actions{flex-wrap:nowrap;gap:12px}
-#emerson-dam .ed-query-actions button[data-action=chat-upload]{margin-right:auto;padding:3px 0;border:none;color:#174b77}
-#emerson-dam .ed-query-actions button[data-action=workspace-reset]{order:1;padding:3px 0;color:#536981;border:none}
-#emerson-dam .ed-query-actions button[type=submit]{order:2;min-height:32px;padding-block:5px}
-#emerson-dam .ed-session-caption{font-size:12px;color:#536981;margin-top:12px}
-#emerson-dam .ed-session-file{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 0;border-bottom:1px solid var(--ed-line);font-size:12px;color:#536981}
-#emerson-dam .ed-session-file strong{overflow-wrap:anywhere;color:#26354a}
-#emerson-dam .ed-session-file svg{width:15px;height:15px}
-#emerson-dam .ed-session-file&gt;div{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+#emerson-dam .ed-dialog-heading [data-action=workspace-reset]{margin-left:auto;padding:3px 1px;border:0;color:#536981;background:transparent;font-size:13px}
+#emerson-dam .ed-dialog-heading [data-action=workspace-reset]:hover{color:#174b77;text-decoration:underline}
+#emerson-dam .ed-workspace-query-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+#emerson-dam .ed-workspace-query-row textarea{min-height:70px;padding:10px 12px;line-height:1.65;resize:vertical}
+#emerson-dam .ed-workspace-query-row&gt;button,#emerson-dam .ed-reply-actions button{min-width:84px;min-height:38px}
 #emerson-dam .ed-availability{color:#536981;white-space:nowrap;font-size:12px}
 #emerson-dam .ed-availability.active{color:#197351}
 #emerson-dam .ed-availability.disabled{color:#974f14}
@@ -2870,15 +2863,10 @@ html&gt;body{padding:0}&lt;/style&gt;
  #emerson-dam .ed-workspace-table td[data-label=&quot;操作&quot;]{grid-column:1/-1}
  #emerson-dam .ed-dialog-heading{justify-content:space-between}
  #emerson-dam .ed-dialog-heading .ed-sub{font-size:11px}
- #emerson-dam .ed-query-actions{gap:8px}
- #emerson-dam .ed-query-actions .primary{min-width:54px}
- #emerson-dam .ed-workspace-query-row{padding:8px}
- #emerson-dam .ed-field:has([name=query]){width:100%}
 }
 @media(max-width:370px){
  #emerson-dam .ed-tabs{gap:9px}
  #emerson-dam .ed-tabs .ed-count{display:none}
- #emerson-dam .ed-query-actions svg{display:none}
 }
 
 @container (min-width:890px) and (max-width:1150px){
@@ -2890,6 +2878,14 @@ html&gt;body{padding:0}&lt;/style&gt;
  #emerson-dam .ed-category-panel .ed-category-item{flex:0 0 auto;white-space:nowrap}
  #emerson-dam .ed-category-panel .ed-category-caption{display:none}
 }
+@container (max-width:580px){
+ #emerson-dam .ed-dialog-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ #emerson-dam .ed-dialog-heading .ed-sub{grid-column:1/-1;grid-row:2}
+ #emerson-dam .ed-dialog-heading [data-action=workspace-reset]{grid-column:2;grid-row:1}
+ #emerson-dam .ed-workspace-query-row{grid-template-columns:1fr;gap:9px}
+ #emerson-dam .ed-workspace-query-row&gt;button{justify-self:end}
+}
+
 &lt;/style&gt;
 &lt;div id=&quot;emerson-dam&quot; aria-label=&quot;艾默生智库内容配置评审原型&quot;&gt;
   &lt;header class=&quot;ed-top&quot;&gt;
@@ -2933,8 +2929,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const icon=n=&gt;&#x27;&lt;i data-lucide=&quot;&#x27;+n+&#x27;&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&#x27;;
   const button=(text,action,primary=false,extra=&#x27;&#x27;)=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;ed-button cursor-interaction&#x27;+(primary?&#x27; primary&#x27;:&#x27;&#x27;)+&#x27;&quot; data-action=&quot;&#x27;+action+&#x27;&quot; &#x27;+extra+&#x27;&gt;&#x27;+text+&#x27;&lt;/button&gt;&#x27;;
   const link=(text,action,extra=&#x27;&#x27;)=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;ed-link cursor-interaction&quot; data-action=&quot;&#x27;+action+&#x27;&quot; &#x27;+extra+&#x27;&gt;&#x27;+text+&#x27;&lt;/button&gt;&#x27;;
-  const privateFiles=new Map();
-  const find=id=&gt;privateFiles.get(Number(id))?.record||assets.find(a=&gt;a.id===Number(id));
+  const find=id=&gt;assets.find(a=&gt;a.id===Number(id));
   const statusNames={active:&#x27;已入库&#x27;,pending:&#x27;待补充&#x27;,review:&#x27;待审批&#x27;,rejected:&#x27;已退回&#x27;,disabled:&#x27;已停用&#x27;};
   const stateTag=a=&gt;&#x27;&lt;span class=&quot;ed-tag &#x27;+(a.status===&#x27;active&#x27;?&#x27;good&#x27;:[&#x27;pending&#x27;,&#x27;review&#x27;,&#x27;rejected&#x27;].includes(a.status)?&#x27;wait&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;span class=&quot;ed-dot&quot;&gt;&lt;/span&gt;&#x27;+statusNames[a.status]+&#x27;&lt;/span&gt;&#x27;;
   const safe=a=&gt;!!a&amp;&amp;a.status===&#x27;active&#x27;&amp;&amp;a.security===&#x27;Public&#x27;&amp;&amp;(!a.generated||generationSourcesValid(a.generated));
@@ -3305,7 +3300,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   let generation=null,queryMode=&#x27;qa&#x27;,queryAudience=&#x27;市场部介绍&#x27;,queryPages=4,queryChannel=&#x27;微信公众号&#x27;,sourcePicked=new Set(),activeSlide=0,retrievedQuery=&#x27;&#x27;;
   const modeNames={qa:&#x27;检索资料&#x27;,ppt:&#x27;生成 PPT&#x27;,article:&#x27;生成图文&#x27;,pitch:&#x27;销售话术&#x27;,pdf:&#x27;生成 PDF 说明书&#x27;};
   function sourceSnapshot(a){return structuredClone({id:a.id,title:a.title,version:a.version,sourceVersion:a.sourceVersion,summary:a.summary,file:a.file,url:a.url,profile:a.profile,location:a.location||&#x27;演示资产摘要&#x27;,excerpts:a.excerpts||a.summary.split(/(?&lt;=[。；])/).filter(Boolean).map((text,i)=&gt;({title:a.type+&#x27;要点 &#x27;+(i+1),text,location:a.location||&#x27;演示资产摘要&#x27;})),images:a.images||[]});}
-  function generationSourcesValid(g){return !!g&amp;&amp;(g.sources.length&gt;0||g.modelContent)&amp;&amp;g.sources.every(s=&gt;{const a=find(s.id);return s.sessionAttachment?conversationSourceValid(s):a&amp;&amp;a.status===&#x27;active&#x27;&amp;&amp;a.security===&#x27;Public&#x27;&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts)&amp;&amp;a.url===s.url;});}
+  function generationSourcesValid(g){return !!g&amp;&amp;(g.sources.length&gt;0||g.modelContent)&amp;&amp;g.sources.every(s=&gt;{const a=find(s.id);return chatEligible(a)&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts)&amp;&amp;a.url===s.url;});}
   function reconcileGeneratedDistribution(){assets.filter(a=&gt;a.generated&amp;&amp;!generationSourcesValid(a.generated)).forEach(a=&gt;{syncs.forEach(t=&gt;{if(t.asset===a.id&amp;&amp;t.state!==&#x27;withdrawn&#x27;){t.state=&#x27;withdrawn&#x27;;t.reason=&#x27;引用来源失效，联动下架（演示）&#x27;;}});tasks.forEach(t=&gt;{if(t.asset===a.id&amp;&amp;t.state===&#x27;scheduled&#x27;){t.state=&#x27;canceled&#x27;;t.reason=&#x27;生成稿的引用来源已失效，请重新生成并审核&#x27;;}});});}
   function generationStatus(g){const a=g.assetId&amp;&amp;find(g.assetId);return a?statusNames[a.status]:&#x27;草稿&#x27;;}
   function generationLocked(g){const a=g.assetId&amp;&amp;find(g.assetId);return !!a&amp;&amp;[&#x27;review&#x27;,&#x27;active&#x27;,&#x27;disabled&#x27;].includes(a.status);}
@@ -3393,7 +3388,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function refreshGeneratedPreview(){const el=content.querySelector(&#x27;#ed-generated-preview&#x27;);if(el)el.innerHTML=previewGeneration(generation);}
   function generatedReadonly(a){if(!a.generated)return &#x27;&#x27;;const g=a.generated;return &#x27;&lt;section class=&quot;ed-review-generated&quot;&gt;&lt;h3&gt;生成内容全文与引用&lt;/h3&gt;&lt;p&gt;&#x27;+esc(g.query)+&#x27;&lt;/p&gt;&#x27;+generatedSourcesHtml(g)+(g.mode===&#x27;ppt&#x27;?g.parts.map((p,i)=&gt;&#x27;&lt;details open&gt;&lt;summary&gt;第 &#x27;+(i+1)+&#x27; 页 · &#x27;+esc(p.title)+&#x27;&lt;/summary&gt;&lt;p&gt;&#x27;+esc(p.body)+&#x27;&lt;/p&gt;&lt;p&gt;引用：&#x27;+p.refs.map(r=&gt;&#x27;[&#x27;+(r+1)+&#x27;]&#x27;).join(&#x27; &#x27;)+&#x27;&lt;/p&gt;&lt;/details&gt;&#x27;).join(&#x27;&#x27;):&#x27;&lt;details open&gt;&lt;summary&gt;&#x27;+(g.mode===&#x27;pdf&#x27;?&#x27;PDF 说明书正文&#x27;:&#x27;图文排版预览&#x27;)+&#x27;&lt;/summary&gt;&lt;div class=&quot;ed-article-preview&quot;&gt;&#x27;+articleBodyHtml(g)+&#x27;&lt;/div&gt;&lt;/details&gt;&#x27;)+&#x27;&lt;/section&gt;&#x27;;}
   function submitGenerated(){
-    const g=generation,err=content.querySelector(&#x27;#ed-gen-error&#x27;);if(generationLocked(g))return;if(!generationSourcesValid(g)){err.textContent=&#x27;引用来源已失效，请重新检索生成。&#x27;;return;}if(g.sources.some(s=&gt;s.sessionAttachment&amp;&amp;find(s.id)?.status!==&#x27;active&#x27;)){err.textContent=&#x27;本轮附件尚未完成入库审核。可先下载草稿，来源审核后再提交生成稿。&#x27;;return;}if(g.security===&#x27;Public&#x27;&amp;&amp;g.sources.some(s=&gt;s.sessionAttachment&amp;&amp;find(s.id)?.security!==&#x27;Public&#x27;)){err.textContent=&#x27;引用附件未获准对外使用，请核对内容等级。&#x27;;return;}if(!g.title.trim()||g.parts.some(p=&gt;!p.title.trim()||!p.body.trim())){err.textContent=&#x27;标题、小标题和正文不能为空。&#x27;;return;}if(!g.security||!g.origin){err.textContent=&#x27;请手动选择生成稿的安全等级和内容来源。&#x27;;return;}if(!g.confirmed){err.textContent=&#x27;请先核对文字、引用和配图并勾选人工确认。&#x27;;return;}
+    const g=generation,err=content.querySelector(&#x27;#ed-gen-error&#x27;);if(generationLocked(g))return;if(!generationSourcesValid(g)){err.textContent=&#x27;引用来源已失效，请重新检索生成。&#x27;;return;}if(!g.title.trim()||g.parts.some(p=&gt;!p.title.trim()||!p.body.trim())){err.textContent=&#x27;标题、小标题和正文不能为空。&#x27;;return;}if(!g.security||!g.origin){err.textContent=&#x27;请手动选择生成稿的安全等级和内容来源。&#x27;;return;}if(!g.confirmed){err.textContent=&#x27;请先核对文字、引用和配图并勾选人工确认。&#x27;;return;}
     const first=find(g.sources[0]?.id)||{brand:&#x27;Emerson&#x27;,bu:&#x27;&#x27;,product:&#x27;AI 对话&#x27;},channel=content.querySelector(&#x27;#ed-gen-channel&#x27;).value;g.channel=channel;
     const id=g.assetId||allocateAssetId();g.assetId=id;
     const record={id,title:g.title,file:g.title+(g.mode===&#x27;pdf&#x27;?&#x27;.pdf&#x27;:g.mode===&#x27;ppt&#x27;?&#x27;.pptx&#x27;:&#x27;.html&#x27;),brand:first.brand,bu:first.bu,product:first.product,type:g.mode===&#x27;pdf&#x27;?&#x27;产品资料&#x27;:g.mode===&#x27;ppt&#x27;?&#x27;演示文稿&#x27;:g.mode===&#x27;pitch&#x27;?&#x27;销售话术&#x27;:channel===&#x27;微信公众号&#x27;?&#x27;微信文章&#x27;:&#x27;图文文章&#x27;,lang:&#x27;中文&#x27;,version:&#x27;V1.0&#x27;,security:g.security,source:g.origin,summary:g.parts.filter(p=&gt;p.kind===&#x27;content&#x27;).map(p=&gt;p.body).join(&#x27;\n&#x27;),status:&#x27;review&#x27;,channels:g.security===&#x27;Public&#x27;?[channel]:[],date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),ownerRole:role,owner:role===&#x27;sales&#x27;?&#x27;Sales&#x27;:role===&#x27;bu&#x27;?&#x27;BU Marketing&#x27;:&#x27;内容管理员&#x27;,history:[],generated:JSON.parse(JSON.stringify(g))};
@@ -3908,7 +3903,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(!accepted.length){toast(&#x27;这些附件已添加，请在资料列表中查看。&#x27;);return;}
     clearLookup();
 
-    conversationRecentUploads=[];
+    
     for(const f of accepted)batchJobs.push({file:f.name,path:f.webkitRelativePath||f.name,size:f.size,modified:f.lastModified,attachment:f,local:true,state:&#x27;queued&#x27;,uploader:role});
 
     view=&#x27;assets&#x27;;uploadTasksOpen=true;bulkMessage=accepted.length?&#x27;已添加 &#x27;+accepted.length+&#x27; 份附件，将自动读取并分类。&#x27;:&#x27;&#x27;;if(duplicates)bulkMessage+=&#x27;已跳过 &#x27;+duplicates+&#x27; 份重复选择的附件（按路径、大小与修改时间判断）。&#x27;;
@@ -3921,9 +3916,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     batchJobs.push(job);
     clearLookup();
     if(filter.type&amp;&amp;filter.type!==find(job.asset)?.type){filter.type=&#x27;&#x27;;syncChatScope();}
-    uploadTasksOpen=false;bulkMessage=&#x27;&#x27;;conversationRecentUploads=[];
+    uploadTasksOpen=false;bulkMessage=&#x27;&#x27;;
     // Saving a library entry never starts an external analysis.
-    conversationRecentUploads=[job.asset];
     refreshWorkspaceData();
     toast(&#x27;资料已保存，可在列表中查看或提交审核。&#x27;);
   }
@@ -3942,11 +3936,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     j.detectedVersion=detected;
     const record={id,title:j.materialTitle||j.file.replace(/\.[^.]+$/,&#x27;&#x27;),file:j.file,fileBytes:j.size,brand:values.brand.length===1?values.brand[0]:&#x27;&#x27;,bu:values.bu.join(&#x27;、&#x27;),bus:values.bu,product:values.product.join(&#x27;、&#x27;),products:values.product,type:values.type.length===1?values.type[0]:&#x27;&#x27;,lang:/[\u4e00-\u9fff]/.test(j.text)?&#x27;中文&#x27;:/[a-z]/i.test(j.text)?&#x27;英文&#x27;:&#x27;&#x27;,version,sourceVersion:detected.value,summary:j.text.length&gt;800?j.text.slice(0,799)+&#x27;…&#x27;:j.text,security:&#x27;&#x27;,source:&#x27;&#x27;,channels:[],status:&#x27;pending&#x27;,date:new Date().toLocaleDateString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}),owner:j.uploader===&#x27;admin&#x27;?&#x27;内容管理员&#x27;:&#x27;BU Marketing&#x27;,ownerRole:j.uploader||&#x27;bu&#x27;,history:old?.history||[],manual:true,models:conversationModels(j.file+&#x27; &#x27;+j.text),localParsed:!!j.local,batchKey:jobIndex,ruleVersion:rulesVersion,location:j.location||&#x27;固定演示样例&#x27;,classificationEvidence:j.evidence,excerpts:conversationTextExcerpts(j.text,j.location||&#x27;固定演示样例&#x27;)};
     if(j.parts)record.attachmentCount=j.parts.length;
-    if(j.temporary){
-      record.temporary=true;delete record.batchKey;
-      j.record=record;j.classification=match.reason;j.asset=id;j.state=&#x27;ready&#x27;;
-      return;
-    }
     if(old)Object.assign(old,record);else assets.unshift(record);bulkAssetMap.set(id,old||record);
     recordChange(j.materialTitle?&#x27;新建智库&#x27;:&#x27;附件读取与分类&#x27;,find(id),before,j.materialTitle?match.reason+&#x27;，包含 &#x27;+j.parts.length+&#x27; 份附件。&#x27;:j.local?&#x27;依据文件名和正文自动分类；公共信息支持批量设置。&#x27;:&#x27;固定演示样例分类。&#x27;);
     j.asset=id;j.state=&#x27;review&#x27;;j.classification=match.reason;j.result=match.reason+(values.type.length===1?&#x27;；已自动归类，可批量提交。&#x27;:&#x27;；请在异常清单中批量指定分类。&#x27;);if(values.type.length===1)bulkPicked.add(id);
@@ -3964,7 +3953,6 @@ html&gt;body{padding:0}&lt;/style&gt;
         if(run!==batchRun)return;
         indexMaterial(j,jobIndex);
       }catch(e){if(run!==batchRun)return;j.state=&#x27;failed&#x27;;j.result=e.name===&#x27;PasswordException&#x27;?&#x27;附件已加密，请先解密或手工补录。&#x27;:/^Invalid PDF|Invalid or corrupted|End of data|Can&#x27;t find end/.test(e.message)?&#x27;附件损坏或格式不正确，请重新选择或手工补录。&#x27;:e.message||&#x27;未能读取附件，请检查格式后重试。&#x27;;}
-      if(j.asset){conversationRecentUploads.push(j.asset);if(conversationRecentUploads.length&gt;20)conversationRecentUploads.shift();}
       if(Date.now()-lastPaint&gt;200&amp;&amp;view===&#x27;assets&#x27;){refreshWorkspaceData();lastPaint=Date.now();}
     }
     batchRunning=false;saveWorkspace();if(view===&#x27;assets&#x27;)refreshWorkspaceData();const failed=batchJobs.filter(x=&gt;x.state===&#x27;failed&#x27;).length;toast(failed?&#x27;有 &#x27;+failed+&#x27; 份附件未解析成功，请在上传任务中查看原因。&#x27;:&#x27;附件已添加到资料列表，可点击“查看解析”阅读完整内容。&#x27;);
@@ -4138,17 +4126,17 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function workspaceQueryForm(){
     return `&lt;form id=&quot;ed-search-form&quot; class=&quot;ed-workspace-query&quot;&gt;
+      &lt;div class=&quot;ed-dialog-heading&quot;&gt;
+        &lt;h2&gt;${icon(&#x27;messages-square&#x27;)}AI 智库对话&lt;/h2&gt;
+        &lt;span class=&quot;ed-sub&quot;&gt;仅引用审核通过且已启用的公开资料&lt;/span&gt;
+        ${button(&#x27;清空对话&#x27;,&#x27;workspace-reset&#x27;,false,&#x27;title=&quot;清空本次对话，保留资料和查询条件&quot;&#x27;)}
+      &lt;/div&gt;
       &lt;div class=&quot;ed-workspace-query-row&quot;&gt;
         &lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label ed-sr-only&quot;&gt;对话内容&lt;/span&gt;
-          &lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;向智库提问，或添加附件后请我分析内容&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;
+          &lt;textarea name=&quot;query&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;输入问题，例如「化工行业有哪些流量测量产品？」&quot;&gt;${esc(searchValue)}&lt;/textarea&gt;
         &lt;/label&gt;
-        &lt;div class=&quot;ed-query-actions&quot;&gt;
-          ${button(icon(&#x27;paperclip&#x27;)+&#x27;添加附件&#x27;,&#x27;chat-upload&#x27;,false,&#x27;title=&quot;仅用于本次对话，可另存到智库&quot;&#x27;)}
-          &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;${icon(&#x27;send&#x27;)}发送&lt;/button&gt;
-          ${button(&#x27;清空对话&#x27;,&#x27;workspace-reset&#x27;,false,&#x27;title=&quot;清空本次对话，保留资料和查询条件&quot;&#x27;)}
-        &lt;/div&gt;
+        &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;${icon(&#x27;send&#x27;)}发送&lt;/button&gt;
       &lt;/div&gt;
-      &lt;input id=&quot;ed-chat-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;
     &lt;/form&gt;`;
   }
   function categoryNameError(name){
@@ -4192,7 +4180,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;div class=&quot;ed-create-footer&quot;&gt;
         &lt;div class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
         &lt;div class=&quot;ed-create-bar&quot;&gt;
-          &lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;资料内容和附件至少填写一项。&lt;/span&gt;
+          &lt;span class=&quot;ed-sub&quot; role=&quot;status&quot;&gt;填写内容或上传附件。保存后需提交审核。&lt;/span&gt;
           &lt;div class=&quot;ed-actions&quot;&gt;&lt;button type=&quot;button&quot; data-create-close class=&quot;ed-button&quot;&gt;取消&lt;/button&gt;
             &lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; data-create-save class=&quot;ed-button primary&quot;&gt;保存&lt;/button&gt;
           &lt;/div&gt;
@@ -4318,17 +4306,17 @@ html&gt;body{padding:0}&lt;/style&gt;
   function linkQueryResults(q,turn){
     // Only keep candidate IDs here. The library changes on explicit request.
     const ids=new Set(turn.sources.map(s=&gt;s.id)),words=lookupWords(q);
-    for(const a of assets)if((role!==&#x27;sales&#x27;||safe(a))&amp;&amp;lookupMatches(a,words))ids.add(a.id);
+    for(const a of assets)if(chatEligible(a)&amp;&amp;lookupMatches(a,words))ids.add(a.id);
     if(ids.size&amp;&amp;!turn.sources.length&amp;&amp;!turn.facts.length&amp;&amp;!turn.continued){
       if(!turn.sector)turn.missing=&#x27;没有找到足够的公开资料回答这个问题。可查看 &#x27;+ids.size+&#x27; 份匹配资料及其审核状态。&#x27;;
     }
     turn.related={query:q,ids};
   }
   function relatedToTurn(t){
-    if(!t||t.freshFiles||t.pending||t.stopped||t.provider===&#x27;openai-error&#x27;)return null;
+    if(!t||t.pending||t.stopped||t.provider===&#x27;openai-error&#x27;)return null;
     const ids=new Set(t.sources.map(s=&gt;s.id));
     for(const id of t.related?.ids||[])ids.add(id);
-    const visible=new Set(assets.filter(a=&gt;role!==&#x27;sales&#x27;||safe(a)).map(a=&gt;a.id));
+    const visible=new Set(assets.filter(chatEligible).map(a=&gt;a.id));
     return {query:t.query,ids:new Set([...ids].filter(id=&gt;visible.has(id)))};
   }
   function returnToLibrary(){
@@ -4360,12 +4348,12 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(filter.library)rows=rows.filter(a=&gt;libraryRowMatches(a,filter.library));
     if(!filter.lookup)return rows;
     const byId=new Map(rows.map(a=&gt;[a.id,a]));
-    return Array.from(filter.lookup.ids,id=&gt;byId.get(id)).filter(Boolean);
+    return Array.from(filter.lookup.ids,id=&gt;byId.get(id)).filter(chatEligible);
   };
   function renderWorkspace(){
     const work=content.querySelector(&#x27;#ed-work&#x27;);
     content.querySelector(&#x27;[data-action=review-inbox]&#x27;)?.closest(&#x27;.ed-note&#x27;)?.remove();
-    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div class=&quot;ed-library-brand&quot;&gt;&lt;h2&gt;智库资料&lt;/h2&gt;&lt;button type=&quot;button&quot; class=&quot;ed-store&quot; data-action=&quot;local-options&quot;&gt;&lt;span data-storage-status aria-live=&quot;polite&quot;&gt;${esc(storageStatus)}&lt;/span&gt;${icon(&#x27;chevron-down&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;)+&#x27;新建智库&#x27;,&#x27;workspace-create&#x27;,true,&#x27;aria-haspopup=&quot;dialog&quot;&#x27;)+button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;&lt;div class=&quot;ed-dialog-heading&quot;&gt;&lt;h2&gt;${icon(&#x27;messages-square&#x27;)}AI 智库对话&lt;/h2&gt;&lt;span class=&quot;ed-sub&quot;&gt;全部可用资料与本次附件&lt;/span&gt;&lt;/div&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-session-files&quot;&gt;&lt;/div&gt;&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    work.innerHTML=`&lt;div class=&quot;ed-workspace&quot;&gt;&lt;aside id=&quot;ed-workspace-categories&quot; class=&quot;ed-category-panel&quot;&gt;&lt;/aside&gt;&lt;div class=&quot;ed-workspace-main&quot;&gt;&lt;div class=&quot;ed-library-toolbar&quot;&gt;&lt;div class=&quot;ed-library-brand&quot;&gt;&lt;h2&gt;智库资料&lt;/h2&gt;&lt;button type=&quot;button&quot; class=&quot;ed-store&quot; data-action=&quot;local-options&quot;&gt;&lt;span data-storage-status aria-live=&quot;polite&quot;&gt;${esc(storageStatus)}&lt;/span&gt;${icon(&#x27;chevron-down&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${role!==&#x27;sales&#x27;?button(icon(&#x27;plus&#x27;)+&#x27;新建智库&#x27;,&#x27;workspace-create&#x27;,true,&#x27;aria-haspopup=&quot;dialog&quot;&#x27;)+button(icon(&#x27;files&#x27;)+&#x27;批量上传&#x27;,&#x27;workspace-upload&#x27;,false,&#x27;aria-label=&quot;批量上传资料，可一次选择多个文件&quot;&#x27;)+button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)+&#x27;&lt;input id=&quot;ed-workspace-files&quot; type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; hidden&gt;&lt;input id=&quot;ed-workspace-folder&quot; type=&quot;file&quot; multiple webkitdirectory hidden&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;ed-workspace-uploads&quot;&gt;&lt;/div&gt;&lt;section class=&quot;ed-panel ed-workspace-toolbar&quot;&gt;${workspaceQueryForm()}&lt;div id=&quot;ed-search-results&quot; hidden&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;ed-workspace-list&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
     refreshWorkspaceData();
   }
   // Keep ids stable for citations, change logs and simultaneous batch imports.
@@ -4377,9 +4365,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   };
   function workspaceRow(a){
     const [status,tone]=reviewLabels[a.status]||[&#x27;未审核&#x27;,&#x27;&#x27;];
-    const attr=&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;,local=a.localParsed&amp;&amp;conversationOwnAttachment(a);
+    const attr=&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;,local=a.localParsed&amp;&amp;canInspectFile(a);
     const reading=local?link(&#x27;查看解析&#x27;,&#x27;attachment-view&#x27;,attr)+(batchJobs[a.batchKey]?.notes?.length?&#x27; &lt;small&gt;部分内容未识别&lt;/small&gt;&#x27;:&#x27;&#x27;):&#x27;&#x27;;
-    const chat=(safe(a)||local)&amp;&amp;!a.generated?link(&#x27;对话&#x27;,&#x27;chat-asset&#x27;,attr):&#x27;&#x27;;
+    const chat=chatEligible(a)?link(&#x27;对话&#x27;,&#x27;chat-asset&#x27;,attr):&#x27;&#x27;;
     const actions=role===&#x27;sales&#x27;?&#x27;&#x27;:`&lt;td data-label=&quot;操作&quot;&gt;&lt;div class=&quot;ed-row-actions&quot;&gt;${link(&#x27;编辑&#x27;,&#x27;workspace-edit&#x27;,attr)}${link(&#x27;删除&#x27;,&#x27;workspace-delete&#x27;,attr)}&lt;/div&gt;&lt;/td&gt;`;
     return `&lt;tr data-asset=&quot;${a.id}&quot;&gt;
       ${role===&#x27;admin&#x27;?`&lt;td class=&quot;ed-selection&quot;&gt;&lt;input type=&quot;checkbox&quot; data-select=&quot;${a.id}&quot; aria-label=&quot;选择 ${esc(a.title)}&quot; ${selected.has(a.id)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/td&gt;`:&#x27;&#x27;}
@@ -4422,7 +4410,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       const input=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
       input?.focus();toast(&#x27;请输入想向智库提问的内容。&#x27;);return;
     }
-    submitChat(inferredMode(),!!chatTurns.at(-1)?.freshFiles,searchValue,true);
+    submitChat(inferredMode(),false,searchValue,true);
   };
   draw=function(){
     if(view===&#x27;batch&#x27;){view=&#x27;assets&#x27;;uploadTasksOpen=true;}
@@ -4490,8 +4478,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     for(let i=notices.length-1;i&gt;=0;i--)if(notices[i].asset===id)notices.splice(i,1);
     for(let i=generationDrafts.length-1;i&gt;=0;i--)if(generationDrafts[i].assetId===id)generationDrafts.splice(i,1);
     if(generation?.assetId===id)generation=null;
-    conversationAttachments.delete(id);
-    conversationRecentUploads=conversationRecentUploads.filter(x=&gt;x!==id);
     const affected=chatTurns.findIndex(t=&gt;t.sources.some(s=&gt;s.id===id)||t.materialSources?.some(s=&gt;s.id===id));
     if(affected&gt;=0){
       chatRequest++;
@@ -4506,7 +4492,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function clearWorkspaceChat(){
     const input=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
     searchValue=&#x27;&#x27;;queryMode=&#x27;qa&#x27;;workspaceSources=false;searchDone=false;
-    resetChat();conversationRecentUploads=[];
+    resetChat();
     if(input)input.value=&#x27;&#x27;;
     if(filter.lookup)returnToLibrary();
     renderChat();symbols();input?.focus({preventScroll:true});
@@ -4626,9 +4612,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     {name:&#x27;数字化&#x27;,re:/智能工厂|数字化/,terms:[&#x27;智能工厂&#x27;,&#x27;数字化&#x27;]}
   ];
   function currentChatScope(){return role;}
-  function resetChat(notice=&#x27;&#x27;){chatRequest++;chatBusy=0;cancelLiveModel();conversationReset();chatTurns=[];followupDraft=&#x27;&#x27;;chatScope=currentChatScope();chatNotice=notice;sourcePicked.clear();}
+  function resetChat(notice=&#x27;&#x27;){chatRequest++;chatBusy=0;cancelLiveModel();chatTurns=[];followupDraft=&#x27;&#x27;;chatScope=currentChatScope();chatNotice=notice;sourcePicked.clear();}
   function syncChatScope(){const next=currentChatScope();if(chatScope&amp;&amp;chatScope!==next)resetChat(&#x27;资料范围或演示角色已变更，已开始新对话。&#x27;);chatScope=next;}
-  function chatSourceValid(s){if(s.sessionAttachment)return conversationSourceValid(s);const a=find(s.id);return safe(a)&amp;&amp;!a.generated&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts)&amp;&amp;JSON.stringify(a.profile)===JSON.stringify(s.profile)&amp;&amp;a.url===s.url;}
+  function chatSourceValid(s){const a=find(s.id);return chatEligible(a)&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts)&amp;&amp;JSON.stringify(a.profile)===JSON.stringify(s.profile)&amp;&amp;a.url===s.url;}
   function chatTurnValid(t){return t.scope===currentChatScope()&amp;&amp;(t.sources.length&gt;0||t.provider===&#x27;openai&#x27;&amp;&amp;t.facts.length&gt;0)&amp;&amp;t.sources.every(chatSourceValid);}
   function chatTerms(q){return [&#x27;安装&#x27;,&#x27;接线&#x27;,&#x27;布线&#x27;,&#x27;电缆&#x27;,&#x27;接地&#x27;,&#x27;电源&#x27;,&#x27;供电&#x27;,&#x27;环境&#x27;,&#x27;危险区域&#x27;,&#x27;认证&#x27;].filter(k=&gt;q.includes(k)).map(k=&gt;k===&#x27;供电&#x27;?&#x27;电源&#x27;:k);}
   function retrieveChat(q,mode,followup=false){
@@ -4684,7 +4670,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     return {...meta,sources,facts,productAnswer:true,missing,intro,next};
   }
   function chatReferencesHtml(t){
-    return `&lt;details class=&quot;ed-chat-references&quot; ${t.intent?.modes.length||t.referencesRequested?&#x27;&#x27;:&#x27;hidden&#x27;}&gt;&lt;summary&gt;参考来源 · ${t.sources.length} 份&lt;/summary&gt;&lt;div class=&quot;ed-chat-sources&quot;&gt;${t.sources.map((s,i)=&gt;`&lt;details class=&quot;ed-chat-source&quot; id=&quot;ed-chat-source-${t.id}-${i}&quot;&gt;&lt;summary&gt;&lt;span class=&quot;ed-chat-source-number&quot;&gt;[${i+1}]&lt;/span&gt;&lt;span&gt;&lt;strong&gt;${esc(s.title)}&lt;/strong&gt;&lt;small&gt;${esc(s.sourceVersion===undefined?s.version:(s.sourceVersion||&#x27;原文件版本未标明&#x27;))} · ${s.id===1?&#x27;客户 PPT 中的手册摘要&#x27;:s.location===&#x27;演示资产摘要&#x27;?&#x27;流程演示样例&#x27;:esc(s.location)}&lt;/small&gt;&lt;/span&gt;&lt;/summary&gt;&lt;div class=&quot;ed-chat-excerpts&quot;&gt;${s.excerpts.map(e=&gt;`&lt;p&gt;${esc(e.text)}&lt;small&gt;${esc(e.location||s.location)}&lt;/small&gt;&lt;/p&gt;`).join(&#x27;&#x27;)}${s.url&amp;&amp;/^https:\/\/www\.emerson\.com\//.test(s.url)?`&lt;a href=&quot;${esc(s.url)}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;查看艾默生官网原文 ↗&lt;/a&gt;`:link(&#x27;打开来源详情&#x27;,s.sessionAttachment?&#x27;attachment-view&#x27;:&#x27;wf-source&#x27;,&#x27;data-id=&quot;&#x27;+s.id+&#x27;&quot;&#x27;)}&lt;/div&gt;&lt;/details&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/details&gt;`;
+    return `&lt;details class=&quot;ed-chat-references&quot; ${t.intent?.modes.length||t.referencesRequested?&#x27;&#x27;:&#x27;hidden&#x27;}&gt;&lt;summary&gt;参考来源 · ${t.sources.length} 份&lt;/summary&gt;&lt;div class=&quot;ed-chat-sources&quot;&gt;${t.sources.map((s,i)=&gt;`&lt;details class=&quot;ed-chat-source&quot; id=&quot;ed-chat-source-${t.id}-${i}&quot;&gt;&lt;summary&gt;&lt;span class=&quot;ed-chat-source-number&quot;&gt;[${i+1}]&lt;/span&gt;&lt;span&gt;&lt;strong&gt;${esc(s.title)}&lt;/strong&gt;&lt;small&gt;${esc(s.sourceVersion===undefined?s.version:(s.sourceVersion||&#x27;原文件版本未标明&#x27;))} · ${s.id===1?&#x27;客户 PPT 中的手册摘要&#x27;:s.location===&#x27;演示资产摘要&#x27;?&#x27;流程演示样例&#x27;:esc(s.location)}&lt;/small&gt;&lt;/span&gt;&lt;/summary&gt;&lt;div class=&quot;ed-chat-excerpts&quot;&gt;${s.excerpts.map(e=&gt;`&lt;p&gt;${esc(e.text)}&lt;small&gt;${esc(e.location||s.location)}&lt;/small&gt;&lt;/p&gt;`).join(&#x27;&#x27;)}${s.url&amp;&amp;/^https:\/\/www\.emerson\.com\//.test(s.url)?`&lt;a href=&quot;${esc(s.url)}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;查看艾默生官网原文 ↗&lt;/a&gt;`:link(&#x27;打开来源详情&#x27;,canInspectFile(find(s.id))?&#x27;attachment-view&#x27;:&#x27;wf-source&#x27;,&#x27;data-id=&quot;&#x27;+s.id+&#x27;&quot;&#x27;)}&lt;/div&gt;&lt;/details&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/details&gt;`;
   }
   function chatGenerationHtml(t){
     if(t.pending||!t.facts.length||!t.intent?.modes.length)return &#x27;&#x27;;
@@ -4705,17 +4691,11 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderChat(scroll=false){
     const box=content.querySelector(&#x27;#ed-search-results&#x27;);if(!box)return;syncChatScope();
     const previousInput=box.querySelector(&#x27;[name=followup]&#x27;),focused=previousInput===document.activeElement,caret=previousInput?.selectionStart||0,scrollTop=box.querySelector(&#x27;.ed-chat-thread&#x27;)?.scrollTop||0;
-    renderSessionFiles();
     const related=relatedToTurn(chatTurns.at(-1));
-    const visibleTurns=chatTurns.filter(t=&gt;!t.freshFiles);
-    const latest=chatTurns.at(-1),query=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);
-    if(query){
-      if(!query.dataset.prompt)query.dataset.prompt=query.placeholder;
-      query.placeholder=latest?.freshFiles&amp;&amp;latest.sources.length?&#x27;继续询问&#x27;+(latest.sources.length===1?&#x27;《&#x27;+latest.sources[0].title+&#x27;》&#x27;:&#x27;已解析附件&#x27;)+&#x27;的内容&#x27;:query.dataset.prompt;
-    }
+    const visibleTurns=chatTurns;
     box.hidden=!visibleTurns.length;
     if(box.hidden){box.innerHTML=&#x27;&#x27;;return;}
-    box.innerHTML=`${related?.ids.size?`&lt;div class=&quot;ed-lookup-summary&quot;&gt;&lt;strong&gt;对话记录&lt;/strong&gt;${link(&#x27;查看相关资料（&#x27;+related.ids.size+&#x27;）&#x27;+icon(&#x27;arrow-down&#x27;),&#x27;workspace-go-results&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}&lt;section class=&quot;ed-conversation&quot;  aria-label=&quot;智库对话与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${visibleTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:t.localOnly?&#x27;仅本地解析&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${button(icon(&#x27;paperclip&#x27;)+&#x27;添加附件&#x27;,&#x27;chat-upload&#x27;)}${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
+    box.innerHTML=`${related?.ids.size?`&lt;div class=&quot;ed-lookup-summary&quot;&gt;&lt;strong&gt;对话记录&lt;/strong&gt;${link(&#x27;查看相关资料（&#x27;+related.ids.size+&#x27;）&#x27;+icon(&#x27;arrow-down&#x27;),&#x27;workspace-go-results&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}&lt;section class=&quot;ed-conversation&quot;  aria-label=&quot;智库对话与继续提问&quot;&gt;&lt;div class=&quot;ed-chat-thread&quot; role=&quot;log&quot; aria-label=&quot;智库问答记录&quot; aria-live=&quot;polite&quot; tabindex=&quot;0&quot;&gt;${visibleTurns.map(t=&gt;`&lt;article class=&quot;ed-chat-turn&quot; data-chat-turn=&quot;${t.id}&quot;&gt;&lt;div class=&quot;ed-chat-user&quot;&gt;&lt;span&gt;你&lt;/span&gt;&lt;p&gt;${esc(t.query)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-assistant&quot;&gt;&lt;div class=&quot;ed-chat-avatar&quot; aria-hidden=&quot;true&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-chat-answer&quot;&gt;&lt;div class=&quot;ed-chat-byline&quot;&gt;AI 助手 &lt;span&gt;${t.provider===&#x27;openai&#x27;?&#x27;OpenAI · &#x27;+esc(t.model||&#x27;&#x27;):t.provider===&#x27;openai-error&#x27;?&#x27;模型连接异常&#x27;:t.localOnly?&#x27;仅本地解析&#x27;:&#x27;模拟演示&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-chat-context&quot;&gt;${t.continued?&#x27;继续讨论&#x27;:&#x27;本轮主题&#x27;}：${esc(t.topic)}&lt;/div&gt;${chatAnswerHtml(t)}&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;form id=&quot;ed-followup-form&quot; class=&quot;ed-followup-form&quot;&gt;&lt;label class=&quot;ed-field&quot;&gt;&lt;span class=&quot;ed-field-label&quot;&gt;继续提问&lt;/span&gt;&lt;textarea name=&quot;followup&quot; rows=&quot;2&quot; maxlength=&quot;600&quot; placeholder=&quot;请输入你想继续了解的问题&quot;&gt;${esc(followupDraft)}&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;ed-reply-actions&quot;&gt;${chatBusy?button(&#x27;停止回答&#x27;,&#x27;chat-stop&#x27;): &#x27;&lt;button type=&quot;submit&quot; data-action=&quot;form-submit&quot; class=&quot;ed-button primary&quot;&gt;追问&lt;/button&gt;&#x27;}&lt;/div&gt;${chatNotice?`&lt;p class=&quot;ed-chat-notice&quot; role=&quot;status&quot;&gt;${esc(chatNotice)}&lt;/p&gt;`:&#x27;&#x27;}&lt;p id=&quot;ed-generation-source-error&quot; class=&quot;ed-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;`;
     const thread=box.querySelector(&#x27;.ed-chat-thread&#x27;);thread.scrollTop=scrollTop;
     if(scroll){const last=thread.lastElementChild;if(last)thread.scrollTop+=last.getBoundingClientRect().top-thread.getBoundingClientRect().top;}
     if(focused){const input=box.querySelector(&#x27;[name=followup]&#x27;);input.focus({preventScroll:true});input.setSelectionRange(caret,caret);}
@@ -4727,7 +4707,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   async function submitChat(mode=&#x27;qa&#x27;,followup=false,question=null,lookup=false){
     if(chatBusy){toast(&#x27;可以先停止当前回答，再发送新问题。&#x27;);return;}
-    if([...privateFiles.values()].some(j=&gt;j.state===&#x27;processing&#x27;)){toast(&#x27;正在读取附件，完成后即可继续提问。&#x27;);return;}
     syncChatScope();const q=(question===null?searchValue:question).trim().slice(0,600);if(!q){toast(&#x27;请输入问题或需要生成的内容。&#x27;);return;}
     const pageMatch=q.match(/(\d+)\s*页/);if(pageMatch)queryPages=Number(pageMatch[1]);
     if(/培训/.test(q))queryAudience=&#x27;客户培训&#x27;;else if(/拜访/.test(q))queryAudience=&#x27;销售拜访&#x27;;
@@ -4736,7 +4715,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const retrieved=retrieveChat(q,mode,followup||mode===&#x27;pdf&#x27;&amp;&amp;!!previous);
     if(mode===&#x27;pdf&#x27;&amp;&amp;!modelCapabilities.enabled){
       if(!retrieved.sources.length&amp;&amp;!/已变化|变更/.test(retrieved.missing||&#x27;&#x27;)){
-        retrieved.missing=&#x27;请先告诉我产品名称或型号，或上传产品资料，再生成 PDF 说明书。&#x27;;
+        retrieved.missing=&#x27;请先告诉我产品名称或型号，或选择已审核的产品资料，再生成 PDF 说明书。&#x27;;
       }else if(retrieved.sources.length===1&amp;&amp;retrieved.sources[0].profile&amp;&amp;!/仅|只要|只写|重点|精简|上面|上述/.test(q)){
         retrieved.facts=retrieved.sources[0].excerpts.map(e=&gt;({...e,ref:0}));
         retrieved.missing=&#x27;&#x27;;
@@ -4744,13 +4723,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     const result=conversationPrepare(retrieved,q,previous);
     const intent=request.modes.length||request.cancelled?request:mode!==&#x27;qa&#x27;?{modes:[mode],sync:false}:result.continued&amp;&amp;!result.focusChanged&amp;&amp;previous?.intent?structuredClone(previous.intent):{modes:[],sync:false};
-    const t={...result,freshFiles:false,id:++chatSerial,pdfDraftId:null,query:q,scope:currentChatScope(),intent,referencesRequested:false,pending:&#x27;正在理解本轮问题…&#x27;},run=++chatRequest;chatTurns.push(t);chatBusy=t.id;chatNotice=&#x27;&#x27;;followupDraft=&#x27;&#x27;;searchDone=true;workspaceSources=false;
+    const t={...result,id:++chatSerial,pdfDraftId:null,query:q,scope:currentChatScope(),intent,referencesRequested:false,pending:&#x27;正在理解本轮问题…&#x27;},run=++chatRequest;chatTurns.push(t);chatBusy=t.id;chatNotice=&#x27;&#x27;;followupDraft=&#x27;&#x27;;searchDone=true;workspaceSources=false;
     if(lookup){
       linkQueryResults(q,t);
     }
     if(lookup||!followup){searchValue=&#x27;&#x27;;const input=content.querySelector(&#x27;#ed-search-form [name=query]&#x27;);if(input)input.value=&#x27;&#x27;;}queryMode=&#x27;qa&#x27;;
     renderChat(true);focusChatReply();
-    const blocked=conversationMaterial(t).sources.some(s=&gt;!canSendSource(s));
+    const blocked=conversationMaterial(t).sources.some(s=&gt;!chatSourceValid(s));
     if(blocked&amp;&amp;modelCapabilities.enabled)t.localOnly=true;
     if(!blocked&amp;&amp;(modelCapabilities.enabled||modelCapabilities.error)){
       t.pending=&#x27;正在调用 OpenAI 模型，结合资料与对话生成回答…&#x27;;t.provider=&#x27;openai&#x27;;t.model=modelCapabilities.model;renderChat();
@@ -4758,7 +4737,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       catch(e){if(run!==chatRequest)return;t.sources=[];t.facts=[];t.materialSources=[];t.materialFacts=[];t.intro=&#x27;&#x27;;t.next=&#x27;&#x27;;t.missing=e.message;t.provider=&#x27;openai-error&#x27;;t.intent={modes:[]};mode=&#x27;qa&#x27;;}
       if(run!==chatRequest)return;t.pending=&#x27;&#x27;;chatBusy=0;renderChat(true);focusChatReply();if(mode!==&#x27;qa&#x27;&amp;&amp;t.facts.length)generateChatTurn(t,mode);return;
     }
-    for(const stage of [t.documentAnswer?&#x27;正在检索附件正文…&#x27;:&#x27;正在检索相关资料…&#x27;,&#x27;正在结合沟通要求整理回答…&#x27;]){await new Promise(r=&gt;setTimeout(r,250));if(run!==chatRequest)return;t.pending=stage;const status=content.querySelector(`[data-chat-turn=&quot;${t.id}&quot;] .ed-chat-processing`);if(status)status.innerHTML=&#x27;&lt;span class=&quot;ed-processing-dot&quot;&gt;&lt;/span&gt;&#x27;+esc(stage);}
+    for(const stage of [t.documentAnswer?&#x27;正在检索智库正文…&#x27;:&#x27;正在检索相关资料…&#x27;,&#x27;正在结合沟通要求整理回答…&#x27;]){await new Promise(r=&gt;setTimeout(r,250));if(run!==chatRequest)return;t.pending=stage;const status=content.querySelector(`[data-chat-turn=&quot;${t.id}&quot;] .ed-chat-processing`);if(status)status.innerHTML=&#x27;&lt;span class=&quot;ed-processing-dot&quot;&gt;&lt;/span&gt;&#x27;+esc(stage);}
     await new Promise(r=&gt;setTimeout(r,200));if(run!==chatRequest)return;t.pending=&#x27;&#x27;;chatBusy=0;renderChat(true);focusChatReply();
     if(mode!==&#x27;qa&#x27;&amp;&amp;t.sources.length&amp;&amp;t.facts.length)generateChatTurn(t,mode);
   }
@@ -4798,7 +4777,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function viewParsedFile(id){
     const a=find(id),j=a&amp;&amp;jobFor(a);
-    if(!j?.text||!conversationOwnAttachment(a))return;
+    if(!j?.text||!canInspectFile(a))return;
     const dialog=document.createElement(&#x27;dialog&#x27;);
     dialog.className=&#x27;ed-workspace-dialog ed-reading-dialog&#x27;;
     dialog.setAttribute(&#x27;aria-label&#x27;,&#x27;附件解析结果&#x27;);
@@ -4808,7 +4787,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;h2&gt;${esc(j.materialTitle?a.title:a.file)}&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;${esc(j.location)} · ${j.text.length.toLocaleString()} 字 · 本地规则解析&lt;/p&gt;
       &lt;div class=&quot;ed-evidence-head&quot;&gt;&lt;span&gt;资料字段&lt;/span&gt;&lt;span&gt;当前值&lt;/span&gt;&lt;span&gt;提取依据&lt;/span&gt;&lt;/div&gt;
       &lt;dl class=&quot;ed-parsed-fields&quot;&gt;${Object.entries(meta).map(([k,v])=&gt;&#x27;&lt;div&gt;&lt;dt&gt;&#x27;+k+&#x27;&lt;/dt&gt;&lt;dd&gt;&#x27;+esc(v||&#x27;未识别&#x27;)+&#x27;&lt;/dd&gt;&lt;dd class=&quot;ed-field-evidence&quot;&gt;&#x27;+esc(fieldOrigin(k,v,j))+&#x27;&lt;/dd&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}&lt;/dl&gt;
-      &lt;div class=&quot;ed-reading-status&quot;&gt;&lt;span&gt;${esc(a.temporary?&#x27;仅本次对话&#x27;:&#x27;智库修订版本 &#x27;+a.version)} · ${esc(a.type?&#x27;已归类&#x27;:&#x27;分类待确认&#x27;)}&lt;/span&gt;${a.temporary?link(&#x27;保存到智库&#x27;,&#x27;session-save&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;):link(&#x27;编辑资料&#x27;,&#x27;workspace-edit&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}&lt;/div&gt;
+      &lt;div class=&quot;ed-reading-status&quot;&gt;&lt;span&gt;${esc(&#x27;智库修订版本 &#x27;+a.version)} · ${esc(a.type?&#x27;已归类&#x27;:&#x27;分类待确认&#x27;)}&lt;/span&gt;${link(&#x27;编辑资料&#x27;,&#x27;workspace-edit&#x27;,&#x27;data-id=&quot;&#x27;+a.id+&#x27;&quot;&#x27;)}&lt;/div&gt;
       ${j.parts?.length?`&lt;div class=&quot;ed-created-file-list&quot;&gt;${j.parts.map(part=&gt;`&lt;div&gt;${esc(part.file.name)} · ${esc(part.location)}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}
       ${j.notes?.length?&#x27;&lt;p class=&quot;ed-note warning&quot;&gt;&#x27;+esc(j.notes.join(&#x27; &#x27;))+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;}
       &lt;div class=&quot;ed-section-title&quot;&gt;&lt;strong&gt;解析正文&lt;/strong&gt;${long?&#x27;&lt;button type=&quot;button&quot; class=&quot;ed-button&quot; aria-expanded=&quot;false&quot; data-read-all&gt;展开全文&lt;/button&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;ed-parsed-body&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;
@@ -4831,14 +4810,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   });
 
   // Local extraction and fallback conversation; model-client connects the deployed service.
-  let conversationEpoch=1,conversationAttachments=new Set(),conversationRecentUploads=[];
-  function conversationReset(){
-    conversationEpoch++;conversationAttachments.clear();privateFiles.clear();
-    for(let i=generationDrafts.length-1;i&gt;=0;i--)if(generationDrafts[i].sources.some(s=&gt;s.temporary))generationDrafts.splice(i,1);
-  }
-  function conversationOwnAttachment(a){return !!a&amp;&amp;a.localParsed&amp;&amp;!a.generated&amp;&amp;a.status!==&#x27;disabled&#x27;&amp;&amp;(role===&#x27;admin&#x27;||a.ownerRole===role);}
-  function conversationSourceValid(s){const a=find(s.id);return conversationOwnAttachment(a)&amp;&amp;a.version===s.version&amp;&amp;a.summary===s.summary&amp;&amp;JSON.stringify(sourceSnapshot(a).excerpts)===JSON.stringify(s.excerpts);}
-  function conversationSnapshot(a){return {...sourceSnapshot(a),sessionAttachment:conversationOwnAttachment(a),temporary:!!a.temporary,metadata:{brand:a.brand,bu:a.bu,product:a.product,type:a.type,lang:a.lang,version:a.sourceVersion||&#x27;&#x27;,models:a.models||[]}};}
+  function conversationSnapshot(a){return {...sourceSnapshot(a),metadata:{brand:a.brand,bu:a.bu,product:a.product,type:a.type,lang:a.lang,version:a.sourceVersion||&#x27;&#x27;,models:a.models||[]}};}
   function conversationModels(text){return [...new Set(text.match(/\b[A-Z]{1,8}[- ]?\d{2,6}[A-Z0-9-]*\b/g)||[])].slice(0,8);}
   function conversationTextExcerpts(text,location){
     let parts=text.split(/(?&lt;=[。；！？])|\n+/).flatMap(p=&gt;p.trim().match(/[\s\S]{1,450}/g)||[]).filter(p=&gt;p.trim());
@@ -4862,7 +4834,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       return {sources,facts,continued,documentAnswer:true,topic:&#x27;原文件版本&#x27;,intro:&#x27;&#x27;,missing:missing?missing+&#x27; 未找到明确的原文件版本号，请核对原件。&#x27;:&#x27;&#x27;,next:&#x27;&#x27;};
     }
     if(/品牌|分类|语言|版本|型号/.test(q)&amp;&amp;sources.some(s=&gt;s.metadata))facts=sources.map((s,ref)=&gt;({title:s.title,text:Object.entries({品牌:s.metadata?.brand,型号:s.metadata?.models?.join(&#x27;、&#x27;),分类:s.metadata?.type,语言:s.metadata?.lang,版本:s.metadata?.version}).filter(([k,v])=&gt;v&amp;&amp;q.includes(k)).map(([k,v])=&gt;k+&#x27;：&#x27;+v).join(&#x27;；&#x27;)||&#x27;附件中未识别到所问字段。&#x27;,ref}));
-    return {sources,facts,continued,documentAnswer:true,topic:sources.length===1?sources[0].title:&#x27;本轮附件&#x27;,intro:facts.length?(general?&#x27;我已整理附件中的相关内容：&#x27;:&#x27;附件中与这个问题相关的内容是：&#x27;):&#x27;&#x27;,missing:!sources.length?&#x27;没有找到可读取的附件，请先上传资料。&#x27;:!facts.length?&#x27;当前附件没有找到这个问题的明确依据。可以换一个具体问题，或继续补充附件。&#x27;:&#x27;&#x27;,next:&#x27;&#x27;};
+    return {sources,facts,continued,documentAnswer:true,topic:sources.length===1?sources[0].title:&#x27;智库资料&#x27;,intro:facts.length?(general?&#x27;我已整理附件中的相关内容：&#x27;:&#x27;附件中与这个问题相关的内容是：&#x27;):&#x27;&#x27;,missing:!sources.length?&#x27;没有找到可用的智库资料。&#x27;:!facts.length?&#x27;当前附件没有找到这个问题的明确依据。可以换一个具体问题，或选择其他已审核资料。&#x27;:&#x27;&#x27;,next:&#x27;&#x27;};
   }
   const conversationBaseRetrieve=retrieveChat;
   retrieveChat=function(q,mode,followup=false){
@@ -4878,20 +4850,18 @@ html&gt;body{padding:0}&lt;/style&gt;
       const start=conversationStart(previous),seen=new Set(chatTurns.slice(start).flatMap(t=&gt;t.sources.map(s=&gt;s.id)));
       const fresh=assets.filter(a=&gt;a.profile&amp;&amp;safe(a)&amp;&amp;!seen.has(a.id)).slice(0,4).map(sourceSnapshot);
       if(fresh.length)return {...productChatFacts(fresh,q,{continued:true,industry:true,topic:previous.topic}),intro:&#x27;有，除了前面介绍的产品，还可以了解这些类别：&#x27;,more:true};
-      return {...previous,continued:true,uploadJobs:undefined,intro:&#x27;当前资料库中可核对的相关产品类别已经介绍完了。&#x27;,facts:[],missing:&#x27;暂时没有更多已收录的类别。可以继续深入某一类产品，或上传新资料后再补充。&#x27;,next:&#x27;&#x27;,exhausted:true};
+      return {...previous,continued:true,intro:&#x27;当前资料库中可核对的相关产品类别已经介绍完了。&#x27;,facts:[],missing:&#x27;暂时没有更多已收录的类别。可以继续深入某一类产品，或在新资料审核通过后再补充。&#x27;,next:&#x27;&#x27;,exhausted:true};
     }
-    const attached=[...conversationAttachments].map(find).filter(conversationOwnAttachment),mentionsUpload=/附件|上传|文档|这份资料|这些资料/.test(q);
-    if(mentionsUpload&amp;&amp;!attached.length){conversationRecentUploads.slice(-20).map(find).filter(conversationOwnAttachment).forEach(a=&gt;conversationAttachments.add(a.id));}
-    const docs=[...conversationAttachments].map(find).filter(conversationOwnAttachment);
-    const explicitProduct=assets.some(a=&gt;a.profile?.aliases.some(k=&gt;q.toLowerCase().includes(k)))||/\b(?:1700|2700)\b/.test(q);
-    const namedDocs=docs.filter(a=&gt;q.includes(a.title)||q.includes(a.file));
-    if(docs.length&amp;&amp;(mentionsUpload||namedDocs.length||(followup&amp;&amp;previous?.documentAnswer&amp;&amp;(!explicitProduct||previous.sources.some(s=&gt;s.excerpts.some(e=&gt;conversationTerms(q).some(k=&gt;e.text.toLowerCase().includes(k)))))))){
-      const activeDocs=previous?.freshFiles&amp;&amp;q.includes(&#x27;刚上传&#x27;)?previous.sources.map(s=&gt;find(s.id)).filter(conversationOwnAttachment):docs;
-      const scope=previous?.documentAnswer&amp;&amp;!/所有附件|全部附件|所有文档/.test(q)&amp;&amp;previous.sources.length?previous.sources.map(s=&gt;find(s.id)).filter(conversationOwnAttachment):activeDocs;
-      const sources=(namedDocs.length?namedDocs:scope).map(conversationSnapshot);
-      if(followup&amp;&amp;previous?.documentAnswer&amp;&amp;!chatTurnValid(previous))return {sources:[],facts:[],topic:&#x27;本轮附件&#x27;,continued:true,missing:&#x27;上一轮附件已变化，无法继续引用。请重新选择或上传资料。&#x27;};
-      if(contentGenerationIntent(q).modes.length&amp;&amp;previous?.documentAnswer&amp;&amp;chatTurnValid(previous)&amp;&amp;!namedDocs.length)return {...previous,uploadJobs:undefined,continued:true};
-      return conversationDocumentAnswer(sources,q,!!previous&amp;&amp;followup);
+    // An explicit title selects an approved file. Follow-ups can use only valid prior sources.
+    const named=assets.filter(a=&gt;a.localParsed&amp;&amp;chatEligible(a)&amp;&amp;((a.title&amp;&amp;q.includes(a.title))||(a.file&amp;&amp;a.file!==&#x27;文字录入&#x27;&amp;&amp;q.includes(a.file))));
+    if(named.length)return conversationDocumentAnswer(named.slice(0,20).map(conversationSnapshot),q,false);
+    if(previous?.documentAnswer&amp;&amp;(followup||/这份资料|这份文档|上述资料/.test(q))){
+      if(!chatTurnValid(previous))return {sources:[],facts:[],topic:&#x27;智库资料&#x27;,continued:true,missing:&#x27;上一轮资料已变更或停用，请重新选择审核通过的资料。&#x27;};
+      const explicitProduct=assets.some(a=&gt;a.profile?.aliases.some(k=&gt;q.toLowerCase().includes(k)))||/\b(?:1700|2700)\b/.test(q);
+      if(!explicitProduct||previous.sources.some(s=&gt;s.excerpts.some(e=&gt;conversationTerms(q).some(k=&gt;e.text.toLowerCase().includes(k))))){
+        if(contentGenerationIntent(q).modes.length)return {...previous,continued:true};
+        return conversationDocumentAnswer(previous.sources,q,true);
+      }
     }
     return conversationBaseRetrieve(q,mode,followup);
   };
@@ -4930,28 +4900,22 @@ html&gt;body{padding:0}&lt;/style&gt;
   function conversationStop(){chatRequest++;chatBusy=0;cancelLiveModel();const t=chatTurns.find(t=&gt;t.pending);if(t){t.stopped=true;t.pending=&#x27;&#x27;;t.sources=[];t.facts=[];t.materialSources=[];t.materialFacts=[];t.missing=&#x27;已停止回答。可以修改问题后重新发送。&#x27;;}renderChat();}
   root.addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;[data-action]&#x27;);if(!b||b.disabled)return;
     if(b.dataset.action===&#x27;chat-stop&#x27;)conversationStop();
-    if(b.dataset.action===&#x27;chat-upload&#x27;)content.querySelector(&#x27;#ed-chat-files&#x27;)?.click();
     if(b.dataset.action===&#x27;chat-asset&#x27;){
-      const a=find(b.dataset.id);if(!a||!(safe(a)||conversationOwnAttachment(a)))return;
-      if(conversationOwnAttachment(a)){conversationAttachments.add(a.id);const t={...conversationDocumentAnswer([conversationSnapshot(a)],&#x27;总结附件&#x27;,false),id:++chatSerial,query:&#x27;解析并讨论：&#x27;+a.title,scope:currentChatScope(),intent:{modes:[]},brief:{}};t.materialSources=t.sources;t.materialFacts=t.facts;chatScope=currentChatScope();chatTurns.push(t);renderChat(true);focusChatReply();}
+      const a=find(b.dataset.id);if(!chatEligible(a)||chatBusy)return;
+      if(a.localParsed){const t={...conversationDocumentAnswer([conversationSnapshot(a)],&#x27;总结附件&#x27;,false),id:++chatSerial,query:&#x27;请概括《&#x27;+a.title+&#x27;》的内容&#x27;,scope:currentChatScope(),intent:{modes:[]},brief:{}};t.materialSources=t.sources;t.materialFacts=t.facts;chatScope=currentChatScope();chatTurns.push(t);renderChat(true);focusChatReply();}
       else{searchValue=a.profile?.label||a.title;submitChat(&#x27;qa&#x27;);}
     }
   });
-  function attachToConversation(files){
-    if(chatBusy){toast(&#x27;请先停止当前回答，再上传附件。&#x27;);return;}
-    if(files.length&gt;20){toast(&#x27;每轮对话最多选择 20 份附件，更多资料可使用批量上传入库。&#x27;);return;}
-    readSessionFiles(files);
+  // Keep pasted text usable while directing files to the reviewed upload flow.
+  for(const eventName of [&#x27;paste&#x27;,&#x27;dragover&#x27;,&#x27;drop&#x27;]){
+    root.addEventListener(eventName,e=&gt;{
+      if(!e.target.closest(&#x27;#ed-search-form,#ed-followup-form&#x27;))return;
+      const transfer=e.clipboardData||e.dataTransfer;
+      if(!transfer?.files?.length&amp;&amp;!Array.from(transfer?.types||[]).includes(&#x27;Files&#x27;))return;
+      e.preventDefault();
+      if(e.type!==&#x27;dragover&#x27;)toast(&#x27;请通过“新建智库”或“批量上传”提交资料，审核通过后再提问。&#x27;);
+    });
   }
-  root.addEventListener(&#x27;change&#x27;,e=&gt;{
-    if(e.target.id!==&#x27;ed-chat-files&#x27;||!e.target.files.length)return;
-    const files=[...e.target.files];e.target.value=&#x27;&#x27;;attachToConversation(files);
-  });
-  root.addEventListener(&#x27;paste&#x27;,e=&gt;{
-    if(!e.target.matches(&#x27;#ed-search-form textarea,#ed-followup-form textarea&#x27;))return;
-    const images=[...(e.clipboardData?.files||[])].filter(f=&gt;imageType.test(f.name));
-    if(!images.length)return;
-    e.preventDefault();attachToConversation(images);
-  });
 
   // Deterministic mass-balance examples for the offline demonstration, not product specifications.
   const calculationBaseRetrieve=retrieveChat;
@@ -4987,7 +4951,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function modelPayload(q,t){
     const material=conversationMaterial(t),terms=conversationTerms(q),selected=material.sources.slice(0,24),budget=Math.floor(96000/Math.max(1,selected.length));
     const sources=selected.map(s=&gt;{let remaining=budget;const excerpts=s.excerpts.map((e,i)=&gt;({e,i,score:terms.reduce((n,k)=&gt;n+(e.text.toLowerCase().includes(k)?1:0),0)})).sort((a,b)=&gt;b.score-a.score||a.i-b.i).slice(0,16).flatMap(x=&gt;{const text=x.e.text.slice(0,Math.min(2000,remaining));remaining-=text.length;return text?[{title:x.e.title,text,location:x.e.location||s.location}]:[];});return {id:s.id,title:s.title.slice(0,200),excerpts};});
-    const history=chatTurns.filter(x=&gt;x.id!==t.id&amp;&amp;!x.pending&amp;&amp;x.scope===t.scope&amp;&amp;x.provider!==&#x27;openai-error&#x27;&amp;&amp;!x.localOnly&amp;&amp;!x.freshFiles&amp;&amp;x.sources.every(s=&gt;chatSourceValid(s)&amp;&amp;canSendSource(s))&amp;&amp;!x.stopped).slice(-10).flatMap(x=&gt;[{role:&#x27;user&#x27;,content:x.query.slice(0,2000)},{role:&#x27;assistant&#x27;,content:[x.intro,x.missing,...x.facts.map(f=&gt;f.title+&#x27;：&#x27;+f.text)].filter(Boolean).join(&#x27;\n&#x27;).slice(0,8000)}]);
+    const history=chatTurns.filter(x=&gt;x.id!==t.id&amp;&amp;!x.pending&amp;&amp;x.scope===t.scope&amp;&amp;x.provider!==&#x27;openai-error&#x27;&amp;&amp;!x.localOnly&amp;&amp;x.sources.every(chatSourceValid)&amp;&amp;!x.stopped).slice(-10).flatMap(x=&gt;[{role:&#x27;user&#x27;,content:x.query.slice(0,2000)},{role:&#x27;assistant&#x27;,content:[x.intro,x.missing,...x.facts.map(f=&gt;f.title+&#x27;：&#x27;+f.text)].filter(Boolean).join(&#x27;\n&#x27;).slice(0,8000)}]);
     return {question:q,history,sources,brief:t.brief||{}};
   }
   function askLiveModel(q,t){
@@ -4999,7 +4963,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const reply=result.reply,sourcePool=conversationMaterial(t).sources;
     if(!reply||!Array.isArray(reply.facts))throw new Error(&#x27;模型返回内容不完整，请重试。&#x27;);
     const facts=reply.facts.map(f=&gt;{const refs=[...new Set(f.source_ids.map(id=&gt;sourcePool.findIndex(s=&gt;s.id===id)))],ref=refs[0]??null;if(refs.includes(-1))throw new Error(&#x27;模型引用了本轮之外的资料，请重试。&#x27;);return {title:f.title,text:f.text,ref,refs,kind:ref===null?&#x27;general&#x27;:&#x27;content&#x27;};});
-    t.sources=sourcePool;t.facts=facts;t.materialSources=sourcePool;t.materialFacts=facts;t.intro=reply.answer;t.next=reply.followup;t.missing=&#x27;&#x27;;t.unsupported=false;t.uploadJobs=undefined;t.provider=&#x27;openai&#x27;;t.model=result.model;t.documentAnswer=sourcePool.some(s=&gt;s.sessionAttachment);
+    t.sources=sourcePool;t.facts=facts;t.materialSources=sourcePool;t.materialFacts=facts;t.intro=reply.answer;t.next=reply.followup;t.missing=&#x27;&#x27;;t.unsupported=false;t.provider=&#x27;openai&#x27;;t.model=result.model;t.documentAnswer=sourcePool.some(s=&gt;s.metadata);
     t.brief={...t.brief,...(reply.title?{title:reply.title}:{}),...(reply.audience?{audience:reply.audience}:{}),...(reply.pages?{pages:reply.pages}:{}),...(reply.style?{style:reply.style}:{})};
     const request=contentGenerationIntent(t.query),requested=request.modes.includes(reply.intent)&amp;&amp;!request.cancelled;
     if(requested)t.intent={modes:[reply.intent],sync:request.sync};
@@ -5011,8 +4975,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   });
   window.parent.postMessage({type:&#x27;emerson-model-hello&#x27;},&#x27;*&#x27;);
 
-  // Temporary attachments are not library records or upload jobs.
-  function jobFor(a){return a.temporary?privateFiles.get(a.id):batchJobs[a.batchKey];}
+  // Reviewers can inspect a draft. Only approved public sources can be quoted.
+  function jobFor(a){return batchJobs[a.batchKey];}
+  function canInspectFile(a){return !!a?.localParsed&amp;&amp;!a.generated&amp;&amp;(role===&#x27;admin&#x27;||a.ownerRole===role);}
+  function chatEligible(a){return !!a&amp;&amp;!a.generated&amp;&amp;safe(a);}
   function extractVersion(j){
     const pattern=/(?:^|[^A-Za-z0-9])((?:Rev\.?[\s-]?[A-Z0-9]+(?:\.[A-Z0-9]+)*|V\d+(?:\.\d+)*))(?=$|[^A-Za-z0-9])/gi;
     const marks=new Map();
@@ -5034,102 +5000,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     const evidence=j.evidence?.find(e=&gt;e.field===field&amp;&amp;value.includes(e.value));
     return evidence?evidence.origin+&#x27;含“&#x27;+evidence.keyword+&#x27;”&#x27;:&#x27;人工设置&#x27;;
   }
-  function canSendSource(s){
-    const a=find(s.id);
-    if(a?.temporary)return !!jobFor(a)?.modelAllowed&amp;&amp;chatSourceValid(s);
-    return !!a&amp;&amp;a.security===&#x27;Public&#x27;&amp;&amp;a.status===&#x27;active&#x27;&amp;&amp;chatSourceValid(s);
-  }
-  function renderSessionFiles(){
-    const box=content.querySelector(&#x27;#ed-session-files&#x27;);if(!box)return;
-    if(!privateFiles.size){box.replaceChildren();return;}
-    box.innerHTML=`&lt;div class=&quot;ed-session-caption&quot;&gt;仅本次对话 · 清空或刷新后移除${modelCapabilities.enabled?&#x27; · 默认只在本地解析&#x27;:&#x27;&#x27;}&lt;/div&gt;`+[...privateFiles].map(([id,j])=&gt;{
-      const attr=&#x27;data-id=&quot;&#x27;+id+&#x27;&quot;&#x27;,ready=j.state===&#x27;ready&#x27;,failed=j.state===&#x27;failed&#x27;;
-      return `&lt;div class=&quot;ed-session-file&quot;&gt;${icon(&#x27;paperclip&#x27;)}&lt;strong&gt;${esc(j.file)}&lt;/strong&gt;
-        &lt;span role=&quot;status&quot;&gt;${ready?esc(j.record.type||&#x27;待分类&#x27;)+&#x27; · &#x27;+j.text.length.toLocaleString()+&#x27; 字&#x27;:esc(failed?j.result:j.stage||&#x27;正在解析…&#x27;)}&lt;/span&gt;
-        &lt;div&gt;${ready?link(&#x27;查看解析&#x27;,&#x27;attachment-view&#x27;,attr)+(role===&#x27;sales&#x27;?&#x27;&#x27;:link(&#x27;保存到智库&#x27;,&#x27;session-save&#x27;,attr)):failed?link(&#x27;重试解析&#x27;,&#x27;session-retry&#x27;,attr):&#x27;&#x27;}
-        ${ready&amp;&amp;modelCapabilities.enabled?link(j.modelAllowed?&#x27;停止模型使用&#x27;:&#x27;模型分析&#x27;,&#x27;session-model&#x27;,attr):&#x27;&#x27;}
-        ${link(&#x27;移除&#x27;,&#x27;session-remove&#x27;,attr)}&lt;/div&gt;&lt;/div&gt;`;
-    }).join(&#x27;&#x27;);
-    symbols();
-  }
-  function fileContext(records){
-    const sources=records.map(conversationSnapshot);
-    const data=conversationDocumentAnswer(sources,&#x27;总结附件&#x27;,false);
-    chatTurns.push({...data,id:++chatSerial,query:&#x27;本次附件&#x27;,freshFiles:true,scope:currentChatScope(),intent:{modes:[]},materialSources:sources,materialFacts:data.facts,brief:{}});
-  }
-  async function readSessionFiles(files){
-    if(privateFiles.size+files.length&gt;20){toast(&#x27;本次对话最多保留 20 份临时附件，请先移除不需要的附件。&#x27;);return;}
-    if([...privateFiles.values(),...files].reduce((sum,f)=&gt;sum+f.size,0)&gt;150*1048576){toast(&#x27;本次对话附件合计不能超过 150 MB。&#x27;);return;}
-    const epoch=conversationEpoch;
-    const jobs=files.map(file=&gt;{
-      const id=allocateAssetId();
-      const job={asset:id,temporary:true,local:true,attachment:file,file:file.name,path:file.name,size:file.size,modified:file.lastModified,state:&#x27;processing&#x27;,uploader:role};
-      privateFiles.set(id,job);return job;
-    });
-    renderSessionFiles();
-    for(const job of jobs){
-      if(epoch!==conversationEpoch)return;
-      if(!privateFiles.has(job.asset))continue;
-      try{
-        const output=await readAttachment(job.attachment,job);
-        if(epoch!==conversationEpoch||!privateFiles.has(job.asset))continue;
-        Object.assign(job,{text:output.text,location:output.location,notes:output.notes||[]});
-        indexMaterial(job,null);
-        conversationAttachments.add(job.asset);
-      }catch(e){job.state=&#x27;failed&#x27;;job.result=e.message||&#x27;无法读取，请检查附件。&#x27;;}
-      renderSessionFiles();
-    }
-    if(epoch!==conversationEpoch)return;
-    const records=jobs.filter(j=&gt;privateFiles.has(j.asset)&amp;&amp;j.record).map(j=&gt;j.record);
-    if(records.length)fileContext(records);
-    renderChat();
-    const input=content.querySelector(&#x27;#ed-followup-form textarea&#x27;)||content.querySelector(&#x27;#ed-search-form textarea&#x27;);
-    input?.focus({preventScroll:true});
-  }
-  root.addEventListener(&#x27;click&#x27;,e=&gt;{
-    const b=e.target.closest(&#x27;[data-action^=&quot;session-&quot;]&#x27;);if(!b)return;
-    const id=Number(b.dataset.id),j=privateFiles.get(id);if(!j)return;
-    if(chatBusy){toast(&#x27;请在本轮回答结束后操作。&#x27;);return;}
-    if(b.dataset.action===&#x27;session-model&#x27;){
-      if(!j.record||!modelCapabilities.enabled)return;
-      if(j.modelAllowed){j.modelAllowed=false;renderSessionFiles();return;}
-      const d=document.createElement(&#x27;dialog&#x27;);
-      d.setAttribute(&#x27;aria-label&#x27;,&#x27;模型分析授权&#x27;);d.className=&#x27;ed-workspace-dialog ed-storage-options&#x27;;
-      d.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;strong&gt;模型分析授权&lt;/strong&gt;${button(&#x27;取消&#x27;,&#x27;model-dismiss&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-dialog-body&quot;&gt;
-        &lt;p&gt;《${esc(j.file)}》&lt;/p&gt;&lt;p&gt;本次对话将把文件名、相关摘录和对话内容提交给 OpenAI。内部资料请继续使用本地解析。&lt;/p&gt;
-        &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-allow-model&gt; 我确认此附件为 Public，允许本次对话使用模型分析&lt;/label&gt;&lt;/p&gt;
-        ${button(&#x27;确认并分析&#x27;,&#x27;model-confirm&#x27;,true,&#x27;disabled&#x27;)}&lt;/div&gt;`;
-      d.onclose=()=&gt;d.remove();d.querySelector(&#x27;[data-action=model-dismiss]&#x27;).onclick=()=&gt;d.close();
-      const confirm=d.querySelector(&#x27;[data-action=model-confirm]&#x27;);
-      d.querySelector(&#x27;input&#x27;).onchange=e=&gt;{confirm.disabled=!e.target.checked;};
-      confirm.onclick=()=&gt;{
-        if(!d.querySelector(&#x27;input&#x27;).checked||!privateFiles.has(id))return;
-        d.close();j.modelAllowed=true;fileContext([j.record]);
-        submitChat(&#x27;qa&#x27;,true,&#x27;请分析刚上传的附件，概括主要内容、关键参数和待确认信息。&#x27;);
-      };
-      content.append(d);d.showModal();window.parent.postMessage({type:&#x27;emerson-dialog-open&#x27;},&#x27;*&#x27;);return;
-    }
-    if(b.dataset.action===&#x27;session-save&#x27;){
-      if(role===&#x27;sales&#x27;||!j.record)return;
-      if(liveBatchCount()&gt;=10000||batchJobs.reduce((n,x)=&gt;n+(x.size||0),j.size)&gt;150*1048576){toast(&#x27;智库演示容量不足，请清理后再保存。&#x27;);return;}
-      privateFiles.delete(id);
-      const a=j.record;
-      delete j.modelAllowed;delete j.record;delete j.temporary;delete a.temporary;
-      j.index=batchJobs.length;j.state=&#x27;review&#x27;;a.batchKey=j.index;
-      batchJobs.push(j);assets.unshift(a);
-      if(a.type)bulkPicked.add(id);
-      for(const g of generationDrafts)for(const s of g.sources)if(s.id===id)s.temporary=false;
-      recordChange(&#x27;保存对话附件&#x27;,a,{},j.classification);
-      refreshWorkspaceData();toast(&#x27;已保存为待提交资料，可在列表中编辑或批量提交。&#x27;);return;
-    }
-    privateFiles.delete(id);conversationAttachments.delete(id);
-    for(let i=chatTurns.length-1;i&gt;=0;i--)if(chatTurns[i].freshFiles&amp;&amp;chatTurns[i].sources.some(s=&gt;s.id===id))chatTurns.splice(i,1);
-    const remaining=[...privateFiles.values()].filter(x=&gt;x.record).map(x=&gt;x.record);
-    if(remaining.length)fileContext(remaining);
-    renderChat();
-    if(b.dataset.action===&#x27;session-retry&#x27;)readSessionFiles([j.attachment]);
-  });
-
   // Match a specific industry and project evidence before falling back to generic product categories.
   function industryQuery(q,prev,followup){
     const named=q.match(/煤化工|精细化工|石油化工|煤制油|煤制气|煤制甲醇/)?.[0];
@@ -5138,14 +5008,11 @@ html&gt;body{padding:0}&lt;/style&gt;
     const cases=/案例|项目|实例|业绩/.test(q);
     if(!named&amp;&amp;!cases&amp;&amp;!/资料|文档|材料/.test(q))return null;
     if(!named&amp;&amp;contentGenerationIntent(q).modes.length)return null;
-    const candidates=assets.filter(a=&gt;safe(a)&amp;&amp;!a.generated);
-    for(const id of conversationAttachments){
-      const a=find(id);if(conversationOwnAttachment(a)&amp;&amp;!safe(a))candidates.unshift(a);
-    }
+    const candidates=assets.filter(chatEligible);
     const sources=[],facts=[];
     for(const a of candidates){
       if(![a.title,a.summary,...(a.excerpts||[]).map(x=&gt;x.text)].join(&#x27; &#x27;).includes(sector))continue;
-      const s=conversationOwnAttachment(a)?conversationSnapshot(a):sourceSnapshot(a);
+      const s=a.localParsed?conversationSnapshot(a):sourceSnapshot(a);
       const hit=s.excerpts.find(e=&gt;(e.text.includes(sector)||s.title.includes(sector))&amp;&amp;(!cases||(/项目|案例|投运|投产|交付/.test(e.text)&amp;&amp;!/暂无|没有|未提供|缺少|无相关/.test(e.text))));
       if(!hit)continue;
       facts.push({title:a.title,text:hit.text,ref:sources.length});sources.push(s);
@@ -5153,7 +5020,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     const topic=sector+(cases?&#x27;项目案例&#x27;:&#x27;行业资料&#x27;);
     return {sector,topic,sources,facts,continued:!!prev&amp;&amp;!!followup,intro:sources.length?&#x27;以下内容直接摘自相关资料。&#x27;:&#x27;&#x27;,
-      missing:sources.length?&#x27;&#x27;:&#x27;在当前可用资料中未找到有原文依据的&#x27;+topic+&#x27;。可添加项目文档，或改问“化工产品有哪些”以扩大范围。&#x27;,next:&#x27;&#x27;};
+      missing:sources.length?&#x27;&#x27;:&#x27;在当前可用资料中未找到有原文依据的&#x27;+topic+&#x27;。可在智库中上传项目文档并完成审核，或改问“化工产品有哪些”以扩大范围。&#x27;,next:&#x27;&#x27;};
   }
 
   let storageStatus=&#x27;本机保存&#x27;,storeReady=false,storeQueued=false,storeReset=false;
@@ -5163,7 +5030,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function workspaceSnapshot(){
     return {version:21,assets,categoryOptions,batchJobs,changeLogs,lastAssetId,classificationRules,rulesVersion,ruleText,ruleDocument,
-      syncs,tasks,approvalLog,notices,wechatWork,generationDrafts:generationDrafts.filter(g=&gt;!g.sources.some(s=&gt;s.temporary))};
+      syncs,tasks,approvalLog,notices,wechatWork,generationDrafts};
   }
   function saveWorkspace(){
     if(!storeReady||storeReset||storeQueued||batchRunning)return;
@@ -5208,7 +5075,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(action===&#x27;local-options&#x27;){
       const d=document.createElement(&#x27;dialog&#x27;);
       d.className=&#x27;ed-workspace-dialog ed-storage-options&#x27;;d.setAttribute(&#x27;aria-label&#x27;,&#x27;本机数据&#x27;);
-      d.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;strong&gt;本机数据&lt;/strong&gt;${button(&#x27;关闭&#x27;,&#x27;local-dismiss&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;p&gt;${storeReady?&#x27;智库资料、附件、分类及审核记录保存在当前浏览器。请勿在共用设备保存敏感文件。&#x27;:&#x27;当前浏览器未启用本机保存，刷新后将恢复演示数据。&#x27;}&lt;/p&gt;&lt;p&gt;对话记录和临时附件只在本次页面中使用。&lt;/p&gt;
+      d.innerHTML=`&lt;div class=&quot;ed-dialog-top&quot;&gt;&lt;strong&gt;本机数据&lt;/strong&gt;${button(&#x27;关闭&#x27;,&#x27;local-dismiss&#x27;)}&lt;/div&gt;&lt;div class=&quot;ed-dialog-body&quot;&gt;&lt;p&gt;${storeReady?&#x27;智库资料、附件、分类及审核记录保存在当前浏览器。请勿在共用设备保存敏感文件。&#x27;:&#x27;当前浏览器未启用本机保存，刷新后将恢复演示数据。&#x27;}&lt;/p&gt;&lt;p&gt;对话记录仅在本次页面中保留。&lt;/p&gt;
        ${storeReady?&#x27;&lt;details&gt;&lt;summary&gt;恢复初始演示数据&lt;/summary&gt;&lt;p&gt;将清除此 Demo 在本机保存的全部记录，原始文件不受影响。该操作无法撤销。&lt;/p&gt;&#x27;+button(&#x27;确认清除并恢复&#x27;,&#x27;local-reset&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&lt;/details&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;`;
       d.onclose=()=&gt;d.remove();d.querySelector(&#x27;[data-action=local-dismiss]&#x27;).onclick=()=&gt;d.close();
       content.append(d);d.showModal();window.parent.postMessage({type:&#x27;emerson-dialog-open&#x27;},&#x27;*&#x27;);
