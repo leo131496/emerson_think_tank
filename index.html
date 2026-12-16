@@ -66,7 +66,7 @@
   --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
   --muted-foreground: var(
     --color-text-secondary,
-    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
   );
   --accent: var(
     --color-background-info,
@@ -102,7 +102,7 @@
   --red: light-dark(rgb(224 46 42), rgb(255 103 100));
   --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
   --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
-  --viz-series-1: var(--primary);
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
   --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
   --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
   --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
@@ -110,6 +110,13 @@
   --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
 
   /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
   --font-sans:
     -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
     Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
@@ -162,6 +169,16 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
 }
 
 html &gt; body {
@@ -403,6 +420,109 @@ pre code {
   box-shadow: none !important;
 }
 
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
 .tooltip {
   position: fixed;
   z-index: 50;
@@ -418,29 +538,62 @@ pre code {
     var(--tooltip-available-height, calc(100vh - 10px)),
     calc(100vh - 10px)
   );
-  border: 1px solid var(--border);
-  corner-shape: var(--corner-shape);
   overflow-wrap: break-word;
   white-space: normal;
   pointer-events: none;
   user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
   font-family: var(--font-sans);
   padding: 5px 12px;
   border-color: color-mix(
     in oklab,
-    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
     transparent
   );
   border-radius: var(--radius-2xl);
-  color: light-dark(var(--primary-foreground), var(--foreground));
-  background: light-dark(var(--foreground), var(--popover));
-  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
   letter-spacing: -0.15px;
   font-size: calc(var(--font-size-base) * 14 / 16);
   font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
   font-weight: 600;
   line-height: 18px;
   text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
 }
 
 .viz-grid {
@@ -1351,6 +1504,7 @@ textarea.form-control {
 @supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
   /* Match the host&#x27;s proportional text-sm scale at every text preference. */
   .tooltip,
+  body .tooltip.viz-readout,
   .viz-badge,
   .btn,
   .nav-link,
@@ -1392,7 +1546,8 @@ textarea.form-control {
     );
   }
 
-  .tooltip {
+  .tooltip,
+  body .tooltip.viz-readout {
     font-weight: if(
       style(--corner-shape: round): 600; else: var(--font-weight-normal)
     );
@@ -1500,6 +1655,9 @@ textarea.form-control {
 svg {
   display: block;
   max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
   height: auto;
 }
 
@@ -1520,6 +1678,25 @@ svg.lucide {
 .text-warning,
 .text-destructive {
   color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
 }
 
 html&gt;body{padding:0}&lt;/style&gt;
@@ -1699,6 +1876,90 @@ html&gt;body{padding:0}&lt;/style&gt;
       apply(postHostMessage, hostPort, [{ type, ...payload }]);
     }
   };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
   const openExternal = ({ href }) =&gt; {
     if (globalThis.navigator.userActivation?.isActive === true) {
       postToHost(&quot;open-external&quot;, { href });
@@ -1793,8 +2054,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   };
   const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
   const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
   const connectorGlobals = {};
-  if (bindingElement != null || mockElement != null) {
+  if (bindingElement != null || mockElement != null || fileElement != null) {
     const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
     bindingElement?.remove();
     const values = new Map();
@@ -1809,19 +2071,43 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
       }
     }
+    const updates = [];
     if (mockElement != null) {
       const mocks = Object.entries(parse(mockElement.textContent));
       mockElement.remove();
-      connectorGlobals.visualizationData = {
-        updates: mocks.map(([name, value]) =&gt; ({
-          name,
-          revision: 1,
-          state: &quot;ready&quot;,
-          value: { type: &quot;json&quot;, value },
-        })),
-      };
-      for (const [name, value] of mocks) values.set(name, value);
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
     }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
     connectorGlobals.visualization = {
       get bindings() {
         return bindings;
@@ -3215,6 +3501,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   root.addEventListener(&#x27;submit&#x27;,e=&gt;{if(e.target.id===&#x27;ed-audit-filter&#x27;&amp;&amp;role!==&#x27;sales&#x27;){e.preventDefault();auditPage=1;const fd=new FormData(e.target);auditQuery=String(fd.get(&#x27;query&#x27;)||&#x27;&#x27;).trim();auditAction=String(fd.get(&#x27;action&#x27;)||&#x27;&#x27;);renderAudit();}});
 
+  const mediaLimitSeconds=60;
+  const mediaLimitTip=&#x27;每个音频或视频文件最多解析前 &#x27;+mediaLimitSeconds+&#x27; 秒。&#x27;;
+  const mediaExcerpt=&#x27;仅解析前 &#x27;+mediaLimitSeconds+&#x27; 秒&#x27;;
   const attachmentAccept=&#x27;.pdf,.docx,.pptx,.txt,.png,.jpg,.jpeg,.webp,.bmp,.gif,.wav,.mp3,.m4a,.aac,.ogg,.flac,.mp4,.mov,.webm,.m4v&#x27;;
   const imageType=/\.(png|jpe?g|webp|bmp|gif)$/i,videoType=/\.(mp4|mov|webm|m4v)$/i;
   function timeLimit(promise,ms,message){
@@ -3302,9 +3591,11 @@ html&gt;body{padding:0}&lt;/style&gt;
     progressJob(j,&#x27;正在读取音轨…&#x27;);
     const decoder=new OfflineAudioContext(1,1,16000);
     const audio=await decoder.decodeAudioData(await file.arrayBuffer()).catch(()=&gt;{throw new Error(&#x27;未检测到可解码音轨，请尝试 WAV 或 MP3。&#x27;);});
-    if(audio.duration&gt;1800)throw new Error(&#x27;音轨超过 30 分钟，请分段上传。&#x27;);
-    const samples=audio.getChannelData(0);
-    if(!samples.some(x=&gt;Math.abs(x)&gt;.001))throw new Error(&#x27;音轨静音，未检测到语音。&#x27;);
+    const track=audio.getChannelData(0);
+    const samples=track.subarray(0,mediaLimitSeconds*16000);
+    const duration=samples.length/16000,limited=samples.length&lt;track.length;
+
+    if(!samples.some(x=&gt;Math.abs(x)&gt;.001))throw new Error(limited?mediaExcerpt+&#x27;，未检测到语音。&#x27;:&#x27;音轨静音，未检测到语音。&#x27;);
     const model=await (speechEngine??=createSpeech(j)).catch(e=&gt;{speechEngine=null;throw e||new Error(&#x27;中文识别启动失败。&#x27;);});
     const rec=new model.KaldiRecognizer(16000),results=[];
     try{
@@ -3316,15 +3607,15 @@ html&gt;body{padding:0}&lt;/style&gt;
           if(finish)return resolve();
           if(end===samples.length){finish=true;rec.retrieveFinalResult();return;}
           const start=end;end=Math.min(end+32000,samples.length);
-          progressJob(j,&#x27;中文转写 &#x27;+mediaTime(start/16000)+&#x27; / &#x27;+mediaTime(audio.duration));
+          progressJob(j,&#x27;中文转写 &#x27;+mediaTime(start/16000)+&#x27; / &#x27;+mediaTime(duration));
           rec.acceptWaveformFloat(samples.slice(start,end),16000);
         };
         rec.on(&#x27;result&#x27;,advance);rec.on(&#x27;partialresult&#x27;,advance);rec.on(&#x27;error&#x27;,()=&gt;reject(new Error(&#x27;音轨转写失败，请重试。&#x27;)));
         advance();
       });
-      await timeLimit(run,Math.max(60000,audio.duration*2000),&#x27;语音识别超时，请分段上传。&#x27;);
-      if(!results.length)throw new Error(&#x27;未识别到清晰的普通话语音。&#x27;);
-      return {text:results.join(&#x27;\n&#x27;),location:&#x27;中文语音转写 · &#x27;+mediaTime(audio.duration)};
+      await timeLimit(run,Math.max(60000,duration*2000),&#x27;语音识别超时，请分段上传。&#x27;);
+      if(!results.length)throw new Error((limited?mediaExcerpt+&#x27;，&#x27;:&#x27;&#x27;)+&#x27;未识别到清晰的普通话语音。&#x27;);
+      return {text:results.join(&#x27;\n&#x27;),location:&#x27;中文语音转写 · &#x27;+(limited?mediaExcerpt:mediaTime(duration)),limited};
     }finally{rec.remove();}
   }
   async function videoText(file,j){
@@ -3333,11 +3624,12 @@ html&gt;body{padding:0}&lt;/style&gt;
     function waitFor(event,action){
       return timeLimit(new Promise((resolve,reject)=&gt;{video[&#x27;on&#x27;+event]=resolve;video.onerror=()=&gt;reject(new Error(&#x27;浏览器无法解码视频画面。&#x27;));action();}),15000,&#x27;视频画面读取超时。&#x27;);
     }
-    let count=0;
+    let count=0,limited=false;
     try{
       await waitFor(&#x27;loadeddata&#x27;,()=&gt;{video.src=url;});
       if(!video.videoWidth)throw new Error(&#x27;未检测到视频画面。&#x27;);
-      const duration=video.duration;
+      limited=video.duration&gt;mediaLimitSeconds;
+      const duration=Math.min(video.duration,mediaLimitSeconds);
       const frames=Number.isFinite(duration)?Math.max(1,Math.min(8,Math.ceil(duration/4))):1;
       const c=document.createElement(&#x27;canvas&#x27;),scale=Math.min(2,1920/Math.max(video.videoWidth,video.videoHeight));
       c.width=video.videoWidth*scale;c.height=video.videoHeight*scale;
@@ -3352,10 +3644,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     }catch(e){notes.push(e.message);}
     finally{video.removeAttribute(&#x27;src&#x27;);video.load();URL.revokeObjectURL(url);}
     if(count&amp;&amp;!parts.length)notes.push(&#x27;抽取的画面中未识别到文字。&#x27;);
-    try{const track=await speechText(file,j);parts.unshift(&#x27;【&#x27;+track.location+&#x27;】\n&#x27;+track.text);}
+    try{const track=await speechText(file,j);limited=limited||track.limited;parts.unshift(&#x27;【&#x27;+track.location+&#x27;】\n&#x27;+track.text);}
     catch(e){notes.push(e.message);}
     if(!parts.length)throw new Error(notes.join(&#x27; &#x27;)||&#x27;视频未识别到文字或语音。&#x27;);
-    return {text:parts.join(&#x27;\n\n&#x27;),location:&#x27;视频解析 · 抽取 &#x27;+count+&#x27; 帧&#x27;,notes};
+    return {text:parts.join(&#x27;\n\n&#x27;),location:&#x27;视频解析 · 抽取 &#x27;+count+&#x27; 帧&#x27;+(limited?&#x27; · &#x27;+mediaExcerpt:&#x27;&#x27;),notes};
   }
 
   async function readOfficeText(file,kind,j){
@@ -3575,7 +3867,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function bulkChoice(name,title,values,value){return `&lt;label class=&quot;ed-field&quot;&gt;${label(title)}&lt;select data-bulk-config=&quot;${name}&quot;&gt;&lt;option value=&quot;&quot;&gt;${[&#x27;category&#x27;,&#x27;brand&#x27;,&#x27;bu&#x27;].includes(name)?&#x27;保留各文件识别结果&#x27;:&#x27;请选择&#x27;}&lt;/option&gt;${values.map(v=&gt;`&lt;option ${value===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${esc(v)}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`;}
   function batchHeaderHtml(){
     const counts=bulkCounts(),picked=bulkSelected(),editable=picked.filter(bulkEditable).length,review=picked.filter(a=&gt;a.status===&#x27;review&#x27;).length;
-    return `&lt;div class=&quot;ed-section&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;div&gt;&lt;h2&gt;批量导入与自动分类&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;文件名 + 正文匹配分类 → 批量设置公共信息 → 批量提交 / 审核&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag blue&quot;&gt;规则 V${rulesVersion}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-bulk-counts&quot;&gt;${[[&#x27;ready&#x27;,&#x27;已归类，待提交&#x27;,counts.ready],[&#x27;exceptions&#x27;,&#x27;异常待处理&#x27;,counts.exceptions],[&#x27;review&#x27;,&#x27;待审批&#x27;,counts.review],[&#x27;active&#x27;,&#x27;已入库&#x27;,counts.active]].map(([v,t,n])=&gt;`&lt;button type=&quot;button&quot; data-action=&quot;bulk-filter&quot; data-filter=&quot;${v}&quot; aria-pressed=&quot;${bulkView===v}&quot;&gt;&lt;strong&gt;${n}&lt;/strong&gt;&lt;span&gt;${t}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;分类明确的资料无需逐份打开。品牌、BU、产品线为补充信息；未标版本的文件按入库初版 V1.0 管理，不代表原文件修订号。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;本地演示最多 10,000 份、合计 150 MB、单份 30 MB。支持图片、PDF、Word、PPTX、TXT、音频和视频。图片文字和普通话语音在浏览器识别。&lt;/p&gt;&lt;div class=&quot;ed-actions ed-bulk-queue-actions&quot;&gt;${button(icon(&#x27;files&#x27;)+&#x27;继续添加文件&#x27;,&#x27;workspace-upload&#x27;)}${button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)}${batchRunning?button(&#x27;暂停队列&#x27;,&#x27;wf-batch-pause&#x27;):batchJobs.some(j=&gt;j.state===&#x27;queued&#x27;)?button(&#x27;继续处理队列&#x27;,&#x27;wf-batch-resume&#x27;,true):&#x27;&#x27;}${button(&#x27;载入分类演示样例&#x27;,&#x27;wf-batch-start&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;${liveBatchCount()?`&lt;div class=&quot;ed-bulk-controls&quot;&gt;&lt;div class=&quot;ed-actions&quot;&gt;&lt;strong&gt;批量操作 · 已选 ${picked.length} 份&lt;/strong&gt;${button(&#x27;选择全部已归类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;ready&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${button(&#x27;选择未分类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;exceptions&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${role===&#x27;admin&#x27;?button(&#x27;选择全部待审批&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;review&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)):&#x27;&#x27;}${button(&#x27;取消选择&#x27;,&#x27;bulk-clear&#x27;)}&lt;/div&gt;&lt;details class=&quot;ed-bulk-settings&quot; ${editable||review?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary&gt;公共信息与批量确认&lt;/summary&gt;&lt;fieldset ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;legend&gt;公共信息仅应用到选中的待提交资料&lt;/legend&gt;&lt;div class=&quot;ed-bulk-fields&quot;&gt;${bulkChoice(&#x27;security&#x27;,&#x27;安全等级（批次必选）&#x27;,[&#x27;Public&#x27;,&#x27;内部&#x27;],bulkConfig.security)}${bulkChoice(&#x27;source&#x27;,&#x27;内容来源（批次必选）&#x27;,[&#x27;中国区原创&#x27;,&#x27;内部资料&#x27;,&#x27;Global DAM&#x27;,&#x27;官网公开资料&#x27;],bulkConfig.source)}${bulkChoice(&#x27;category&#x27;,&#x27;统一分类（可选）&#x27;,categoryOptions,bulkConfig.category)}${bulkChoice(&#x27;brand&#x27;,&#x27;统一品牌（选填）&#x27;,[&#x27;MicroMotion&#x27;,&#x27;Rosemount&#x27;,&#x27;Fisher&#x27;,&#x27;Emerson&#x27;,&#x27;其他&#x27;],bulkConfig.brand)}${bulkChoice(&#x27;bu&#x27;,&#x27;统一业务单元（选填）&#x27;,buOptions,bulkConfig.bu)}&lt;/div&gt;&lt;div id=&quot;ed-bulk-channels&quot; ${bulkConfig.security!==&#x27;Public&#x27;?&#x27;hidden&#x27;:&#x27;&#x27;}&gt;&lt;p class=&quot;ed-field-label&quot;&gt;Public 资料的允许使用渠道（必选）&lt;/p&gt;&lt;div class=&quot;ed-checks&quot;&gt;${channels.map(c=&gt;`&lt;label class=&quot;ed-check&quot;&gt;&lt;input type=&quot;checkbox&quot; data-bulk-channel=&quot;${esc(c)}&quot; ${bulkConfig.channels.includes(c)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;${esc(c)}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;权限仅批量设置一次；审核通过后再按需同步。普通附件不可直接作为微信推文。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;应用公共信息&#x27;,&#x27;bulk-apply&#x27;,false,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;&lt;label class=&quot;ed-check&quot;&gt;&lt;input id=&quot;ed-bulk-confirm&quot; type=&quot;checkbox&quot; ${bulkConfig.confirmed?&#x27;checked&#x27;:&#x27;&#x27;}&gt;我已确认选中资料的分类、内容来源与使用范围，按此批次提交 / 审核。&lt;/label&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;批量提交审批（&#x27;+editable+&#x27;）&#x27;,&#x27;bulk-submit&#x27;,true,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}${role===&#x27;admin&#x27;?button(&#x27;批量审核通过（&#x27;+review+&#x27;）&#x27;,&#x27;bulk-approve&#x27;,false,!review?&#x27;disabled&#x27;:&#x27;&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/fieldset&gt;&lt;/details&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;p class=&quot;ed-bulk-message&quot; role=&quot;status&quot;&gt;${esc(bulkMessage)}&lt;/p&gt;&lt;/div&gt;`;
+    return `&lt;div class=&quot;ed-section&quot;&gt;&lt;div class=&quot;ed-section-title&quot;&gt;&lt;div&gt;&lt;h2&gt;批量导入与自动分类&lt;/h2&gt;&lt;p class=&quot;ed-sub&quot;&gt;文件名 + 正文匹配分类 → 批量设置公共信息 → 批量提交 / 审核&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;ed-tag blue&quot;&gt;规则 V${rulesVersion}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ed-bulk-counts&quot;&gt;${[[&#x27;ready&#x27;,&#x27;已归类，待提交&#x27;,counts.ready],[&#x27;exceptions&#x27;,&#x27;异常待处理&#x27;,counts.exceptions],[&#x27;review&#x27;,&#x27;待审批&#x27;,counts.review],[&#x27;active&#x27;,&#x27;已入库&#x27;,counts.active]].map(([v,t,n])=&gt;`&lt;button type=&quot;button&quot; data-action=&quot;bulk-filter&quot; data-filter=&quot;${v}&quot; aria-pressed=&quot;${bulkView===v}&quot;&gt;&lt;strong&gt;${n}&lt;/strong&gt;&lt;span&gt;${t}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;分类明确的资料无需逐份打开。品牌、BU、产品线为补充信息；未标版本的文件按入库初版 V1.0 管理，不代表原文件修订号。&lt;/p&gt;&lt;p class=&quot;ed-sub&quot;&gt;本地演示最多 10,000 份、合计 150 MB、单份 30 MB。支持图片、PDF、Word、PPTX、TXT、音频和视频。${mediaLimitTip}图片文字和普通话语音在浏览器识别。&lt;/p&gt;&lt;div class=&quot;ed-actions ed-bulk-queue-actions&quot;&gt;${button(icon(&#x27;files&#x27;)+&#x27;继续添加文件&#x27;,&#x27;workspace-upload&#x27;)}${button(icon(&#x27;folder-up&#x27;)+&#x27;上传文件夹&#x27;,&#x27;workspace-folder&#x27;)}${batchRunning?button(&#x27;暂停队列&#x27;,&#x27;wf-batch-pause&#x27;):batchJobs.some(j=&gt;j.state===&#x27;queued&#x27;)?button(&#x27;继续处理队列&#x27;,&#x27;wf-batch-resume&#x27;,true):&#x27;&#x27;}${button(&#x27;载入分类演示样例&#x27;,&#x27;wf-batch-start&#x27;,false,batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;${liveBatchCount()?`&lt;div class=&quot;ed-bulk-controls&quot;&gt;&lt;div class=&quot;ed-actions&quot;&gt;&lt;strong&gt;批量操作 · 已选 ${picked.length} 份&lt;/strong&gt;${button(&#x27;选择全部已归类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;ready&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${button(&#x27;选择未分类资料&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;exceptions&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;))}${role===&#x27;admin&#x27;?button(&#x27;选择全部待审批&#x27;,&#x27;bulk-select&#x27;,false,&#x27;data-scope=&quot;review&quot; &#x27;+(batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;)):&#x27;&#x27;}${button(&#x27;取消选择&#x27;,&#x27;bulk-clear&#x27;)}&lt;/div&gt;&lt;details class=&quot;ed-bulk-settings&quot; ${editable||review?&#x27;open&#x27;:&#x27;&#x27;}&gt;&lt;summary&gt;公共信息与批量确认&lt;/summary&gt;&lt;fieldset ${batchRunning?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;&lt;legend&gt;公共信息仅应用到选中的待提交资料&lt;/legend&gt;&lt;div class=&quot;ed-bulk-fields&quot;&gt;${bulkChoice(&#x27;security&#x27;,&#x27;安全等级（批次必选）&#x27;,[&#x27;Public&#x27;,&#x27;内部&#x27;],bulkConfig.security)}${bulkChoice(&#x27;source&#x27;,&#x27;内容来源（批次必选）&#x27;,[&#x27;中国区原创&#x27;,&#x27;内部资料&#x27;,&#x27;Global DAM&#x27;,&#x27;官网公开资料&#x27;],bulkConfig.source)}${bulkChoice(&#x27;category&#x27;,&#x27;统一分类（可选）&#x27;,categoryOptions,bulkConfig.category)}${bulkChoice(&#x27;brand&#x27;,&#x27;统一品牌（选填）&#x27;,[&#x27;MicroMotion&#x27;,&#x27;Rosemount&#x27;,&#x27;Fisher&#x27;,&#x27;Emerson&#x27;,&#x27;其他&#x27;],bulkConfig.brand)}${bulkChoice(&#x27;bu&#x27;,&#x27;统一业务单元（选填）&#x27;,buOptions,bulkConfig.bu)}&lt;/div&gt;&lt;div id=&quot;ed-bulk-channels&quot; ${bulkConfig.security!==&#x27;Public&#x27;?&#x27;hidden&#x27;:&#x27;&#x27;}&gt;&lt;p class=&quot;ed-field-label&quot;&gt;Public 资料的允许使用渠道（必选）&lt;/p&gt;&lt;div class=&quot;ed-checks&quot;&gt;${channels.map(c=&gt;`&lt;label class=&quot;ed-check&quot;&gt;&lt;input type=&quot;checkbox&quot; data-bulk-channel=&quot;${esc(c)}&quot; ${bulkConfig.channels.includes(c)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;${esc(c)}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;ed-sub&quot;&gt;权限仅批量设置一次；审核通过后再按需同步。普通附件不可直接作为微信推文。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;应用公共信息&#x27;,&#x27;bulk-apply&#x27;,false,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}&lt;/div&gt;&lt;label class=&quot;ed-check&quot;&gt;&lt;input id=&quot;ed-bulk-confirm&quot; type=&quot;checkbox&quot; ${bulkConfig.confirmed?&#x27;checked&#x27;:&#x27;&#x27;}&gt;我已确认选中资料的分类、内容来源与使用范围，按此批次提交 / 审核。&lt;/label&gt;&lt;div class=&quot;ed-actions&quot;&gt;${button(&#x27;批量提交审批（&#x27;+editable+&#x27;）&#x27;,&#x27;bulk-submit&#x27;,true,!editable?&#x27;disabled&#x27;:&#x27;&#x27;)}${role===&#x27;admin&#x27;?button(&#x27;批量审核通过（&#x27;+review+&#x27;）&#x27;,&#x27;bulk-approve&#x27;,false,!review?&#x27;disabled&#x27;:&#x27;&#x27;):&#x27;&#x27;}&lt;/div&gt;&lt;/fieldset&gt;&lt;/details&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;p class=&quot;ed-bulk-message&quot; role=&quot;status&quot;&gt;${esc(bulkMessage)}&lt;/p&gt;&lt;/div&gt;`;
   }
   function batchRowsHtml(){
     const entries=batchJobs.map((j,i)=&gt;({j,i})).filter(({j})=&gt;{if(j.state===&#x27;deleted&#x27;)return false;const a=bulkFind(j.asset);return bulkView===&#x27;all&#x27;||(bulkView===&#x27;exceptions&#x27;?bulkException(j):bulkView===&#x27;ready&#x27;?bulkEditable(a)&amp;&amp;a.type:a?.status===bulkView);});
@@ -3728,9 +4020,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;/label&gt;
         &lt;div class=&quot;ed-field&quot;&gt;
           &lt;span class=&quot;ed-field-label&quot; id=&quot;ed-create-files-label&quot;&gt;上传附件&lt;/span&gt;
-          &lt;input hidden type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; aria-labelledby=&quot;ed-create-files-label&quot;&gt;
-          &lt;button type=&quot;button&quot; class=&quot;ed-create-file&quot;&gt;${icon(&#x27;upload-cloud&#x27;)}&lt;span&gt;&lt;strong&gt;选择文件&lt;/strong&gt; 或拖拽到此处&lt;/span&gt;&lt;/button&gt;
-          &lt;span class=&quot;ed-sub&quot;&gt;支持图片、PDF、Word、PPT、TXT、音频和视频。最多 20 份，单份不超过 30 MB。&lt;/span&gt;
+          &lt;input hidden type=&quot;file&quot; multiple accept=&quot;${attachmentAccept}&quot; aria-labelledby=&quot;ed-create-files-label&quot; aria-describedby=&quot;ed-create-help&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;ed-create-file&quot; aria-describedby=&quot;ed-create-help&quot;&gt;${icon(&#x27;upload-cloud&#x27;)}&lt;span&gt;&lt;strong&gt;选择文件&lt;/strong&gt; 或拖拽到此处&lt;/span&gt;&lt;/button&gt;
+          &lt;span id=&quot;ed-create-help&quot; class=&quot;ed-sub&quot;&gt;支持图片、PDF、Word、PPT、TXT、音频和视频。最多 20 份，单份不超过 30 MB。&lt;br&gt;&lt;strong&gt;${mediaLimitTip}&lt;/strong&gt;&lt;/span&gt;
           &lt;div class=&quot;ed-create-attachments&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -4496,29 +4788,51 @@ html&gt;body{padding:0}&lt;/style&gt;
 })();
 &lt;/script&gt;
 
-
-
 &lt;script&gt;
 (() =&gt; {
-  if (window.FloatingUIDOM == null) {
-    return;
-  }
-  const { autoUpdate, computePosition, flip, offset, shift, size } =
-    window.FloatingUIDOM;
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
   const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
   const tooltipId = `codex-visualization-tooltip-${
     window.crypto?.randomUUID?.() ?? Date.now().toString(36)
   }`;
   const tooltipGap = 5;
-  const hoverDelay = 700;
-  const skipDelay = 300;
   let activeTrigger = null;
-  let pendingTrigger = null;
   let tooltip = null;
-  let openTimeout = null;
   let autoUpdateCleanup = null;
   let positionRequest = 0;
-  let skipDelayUntil = 0;
   let lastPointerWasTouch = false;
   let pinnedByTouch = false;
 
@@ -4565,15 +4879,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
     }
   };
-  const clearOpenTimeout = () =&gt; {
-    if (openTimeout != null) {
-      window.clearTimeout(openTimeout);
-      openTimeout = null;
-    }
-    pendingTrigger = null;
-  };
-  const closeTooltip = (activateSkipDelay = true) =&gt; {
-    clearOpenTimeout();
+  const closeTooltip = () =&gt; {
     pinnedByTouch = false;
     positionRequest += 1;
     autoUpdateCleanup?.();
@@ -4584,11 +4890,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     setDescribedBy(activeTrigger, false);
     activeTrigger = null;
     tooltip?.remove();
-    if (activateSkipDelay) {
-      skipDelayUntil = Date.now() + skipDelay;
-    }
   };
-  const updatePosition = (trigger, floating) =&gt; {
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
     const request = ++positionRequest;
     void computePosition(trigger, floating, {
       middleware: [
@@ -4622,7 +4925,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       })
       .catch(() =&gt; {
         if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
-          closeTooltip(false);
+          closeTooltip();
         }
       });
   };
@@ -4631,7 +4934,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (!trigger.isConnected || content.length === 0) {
       return;
     }
-    clearOpenTimeout();
     if (activeTrigger === trigger) {
       return;
     }
@@ -4643,33 +4945,15 @@ html&gt;body{padding:0}&lt;/style&gt;
     document.body.appendChild(floating);
     activeTrigger = trigger;
     setDescribedBy(trigger, true);
-    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
-      updatePosition(trigger, floating);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip();
     });
-  };
-  const requestOpen = (trigger, immediate = false) =&gt; {
-    if (
-      getContent(trigger).length === 0 ||
-      activeTrigger === trigger ||
-      pendingTrigger === trigger
-    ) {
-      return;
-    }
-    clearOpenTimeout();
-    pendingTrigger = trigger;
-    const delay =
-      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
-        ? 0
-        : hoverDelay;
-    if (delay === 0) {
-      openTooltip(trigger);
-      return;
-    }
-    openTimeout = window.setTimeout(() =&gt; {
-      openTimeout = null;
-      pendingTrigger = null;
-      openTooltip(trigger);
-    }, delay);
   };
   const handlePointerOpen = (event) =&gt; {
     if (event.pointerType === &quot;touch&quot;) {
@@ -4679,7 +4963,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
       return;
     }
-    requestOpen(trigger);
+    openTooltip(trigger);
   };
   const handlePointer = (event) =&gt; {
     lastPointerWasTouch =
@@ -4707,7 +4991,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     pinnedByTouch = activeTrigger === trigger;
     window.setTimeout(() =&gt; {
       if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
-        closeTooltip(false);
+        closeTooltip();
       }
     }, 0);
   };
@@ -4719,14 +5003,14 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
       return;
     }
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
+    if (activeTrigger === trigger) {
       closeTooltip();
     }
   };
   const handleFocusIn = (event) =&gt; {
     const trigger = getTrigger(event);
     if (trigger?.matches(&quot;:focus-visible&quot;)) {
-      requestOpen(trigger, true);
+      openTooltip(trigger);
     }
   };
   const handleKeyDown = (event) =&gt; {
@@ -4737,7 +5021,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const handleContextMenu = (event) =&gt; {
     lastPointerWasTouch = false;
     const trigger = getTrigger(event);
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
+    if (activeTrigger === trigger) {
       closeTooltip();
     }
   };
@@ -4759,17 +5043,81 @@ html&gt;body{padding:0}&lt;/style&gt;
     handledEvents.add(event);
     handlers[event.type](event);
   };
-  const discoverRoots = (node) =&gt; {
-    if (node.shadowRoot) listen(node.shadowRoot);
-    for (const element of node.querySelectorAll(&quot;*&quot;)) {
-      if (element.shadowRoot) listen(element.shadowRoot);
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
     }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
   };
   const listen = (root) =&gt; {
     if (roots.has(root)) return;
     for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
     const observer = new window.MutationObserver((records) =&gt; {
-      for (const { addedNodes } of records) {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
         for (const node of addedNodes) {
           if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
         }
@@ -4780,9 +5128,9 @@ html&gt;body{padding:0}&lt;/style&gt;
           roots.delete(root);
         }
       }
-      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
     });
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
     roots.set(root, () =&gt; {
       observer.disconnect();
       for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
@@ -4790,7 +5138,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     discoverRoots(root);
   };
   const destroy = () =&gt; {
-    closeTooltip(false);
+    closeTooltip();
     lastPointerWasTouch = false;
     for (const cleanup of roots.values()) cleanup();
     roots.clear();
@@ -4799,7 +5147,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   // Events between children of one shadow root never reach the document.
   listen(document);
-  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
 })();
 &lt;/script&gt;
 &lt;script id=&quot;codex-visualization-tabs&quot;&gt;
@@ -4863,10 +5214,11 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   document.addEventListener(&quot;click&quot;, interact);
   document.addEventListener(&quot;keydown&quot;, interact);
-  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
     document.removeEventListener(&quot;click&quot;, interact);
     document.removeEventListener(&quot;keydown&quot;, interact);
-  }, { once: true });
+  });
 })();
 &lt;/script&gt;
 &lt;script id=&quot;codex-visualization-carousel&quot;&gt;
@@ -5049,17 +5401,14 @@ html&gt;body{padding:0}&lt;/style&gt;
       document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
       document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
       window.addEventListener(&quot;blur&quot;, endPointerSelection);
-      window.addEventListener(
-        &quot;pagehide&quot;,
-        () =&gt; {
-          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
-          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
-          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
-          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
-          window.removeEventListener(&quot;resize&quot;, sizePicker);
-        },
-        { once: true },
-      );
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
       root.append(controls, status);
       select(0);
     }
@@ -5186,7 +5535,74 @@ lucide.createIcons({icons});\``);if(typeof c&gt;&quot;u&quot;)throw new Error(&q
   if (isShare) {
     globalThis.addEventListener("pagehide", persistSize);
   }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
   const initialGlobals = {
+    copyCapability,
     widgetState: state,
     statePersistence: storage == null ? "none" : "local",
   };
